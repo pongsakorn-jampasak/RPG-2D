@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { applySkillAction, buildCombatState, executeEnemyTurn } from '../../src/engine/combat';
+import {
+  applyMoveAction,
+  applyPassAction,
+  applySkillAction,
+  buildCombatState,
+  canUseSkill,
+  executeEnemyTurn,
+} from '../../src/engine/combat';
 import {
   finalizePartyWipe,
   resolveCombatAftermath,
@@ -8,6 +15,7 @@ import {
 } from '../../src/engine/dungeon';
 import { createSeededRng } from '../../src/engine/rng';
 import {
+  createHero,
   createInitialGameState,
   getRecruitCost,
   recruitHero,
@@ -17,9 +25,12 @@ import {
 describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => {
   it('triggers Death\'s Door at 0 HP first, decays Deathblow Res on survive, and rescues via Healing Tide', () => {
     const rng = createSeededRng(303);
-    const state = createInitialGameState(rng);
-    const heroes = state.roster;
-    let combat = buildCombatState(1, heroes, {}, ['goblin_fighter'], rng);
+    const tank = createHero('tank', 'Tank', rng);
+    const mage1 = createHero('mage', 'Mage1', rng);
+    const mage2 = createHero('mage', 'Mage2', rng);
+    const healer = createHero('healer', 'Healer', rng);
+    healer.skillLevels['healing_tide'] = 1;
+    let combat = buildCombatState(1, [tank, mage1, mage2, healer], {}, ['goblin_fighter'], rng);
 
     // Put Tank at 5 HP and make enemy super strong to drop him to 0 HP
     const tankId = combat.heroes[0].id;
@@ -29,10 +40,16 @@ describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => 
       ...combat,
       heroes: combat.heroes.map((h) =>
         h.id === tankId
-          ? { ...h, hp: 5, buffs: [{ id: 't', label: 'ยั่วยุ', turns: 2, taunt: true }] }
+          ? {
+              ...h,
+              hp: 5,
+              dodge: 0,
+              moveRes: 85,
+              buffs: [{ id: 't', label: 'ยั่วยุ', turns: 2, taunt: true }],
+            }
           : h
       ),
-      enemies: combat.enemies.map((e) => ({ ...e, atk: 500 })),
+      enemies: combat.enemies.map((e) => ({ ...e, dmgMin: 400, dmgMax: 500, atk: 450, accMod: 100 })),
       turnOrder: [enemyId, healerId],
       activeUnitIndex: 0,
     };
@@ -44,8 +61,54 @@ describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => 
     expect(tankDD.isDeathsDoor).toBe(true);
     expect(tankDD.isDead).toBe(false);
 
+    // Regression test for Bug #5: Hero in Death's Door CAN still use in-rank skills & advance turn!
+    const ddAtRank1 = {
+      ...combat,
+      heroes: combat.heroes.map((h) =>
+        h.id === tankId ? { ...h, rank: 1 } : h.rank === 1 ? { ...h, rank: 2 } : h
+      ),
+      turnOrder: [tankId, enemyId],
+      activeUnitIndex: 0,
+    };
+    expect(canUseSkill(ddAtRank1, ddAtRank1.heroes.find((h) => h.id === tankId)!, 'shield_bash').ok).toBe(true);
+    const afterDdCast = applySkillAction(ddAtRank1, tankId, 'shield_bash', enemyId, {
+      rng,
+      guaranteedHit: true,
+    });
+    expect(afterDdCast.activeUnitIndex).toBe(1);
+
+    // Even if Death's Door Tank is pushed out of skill range (Rank 3), he can Move Forward or Pass without freezing!
+    const ddAtRank3 = {
+      ...combat,
+      heroes: combat.heroes.map((h) =>
+        h.id === tankId ? { ...h, rank: 3 } : h.rank === 3 ? { ...h, rank: 1 } : h
+      ),
+      turnOrder: [tankId, enemyId],
+      activeUnitIndex: 0,
+    };
+    const afterMove = applyMoveAction(ddAtRank3, tankId, 'forward', rng);
+    expect(afterMove.heroes.find((h) => h.id === tankId)!.rank).toBe(2);
+    const afterPass = applyPassAction(ddAtRank3, tankId, rng);
+    expect(afterPass.activeUnitIndex).toBe(1);
+
     // Hit 2 while at Death's Door with roll 0.1 (< 65% Deathblow Res): survives, penalty increases +10
-    combat = { ...combat, turnOrder: [enemyId, healerId], activeUnitIndex: 0 };
+    combat = {
+      ...combat,
+      heroes: combat.heroes.map((h) =>
+        h.id === tankId
+          ? {
+              ...h,
+              rank: 1,
+              dodge: 0,
+              buffs: [{ id: 't_hit2', label: 'ยั่วยุ', turns: 2, taunt: true }],
+            }
+          : h.rank === 1
+            ? { ...h, rank: 2 }
+            : h
+      ),
+      turnOrder: [enemyId, healerId],
+      activeUnitIndex: 0,
+    };
     combat = executeEnemyTurn(combat, () => 0.1);
     const tankSurvived = combat.heroes.find((h) => h.id === tankId)!;
     expect(tankSurvived.isDead).toBe(false);
@@ -58,7 +121,13 @@ describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => 
     expect(tankRescued.hp).toBeGreaterThan(0);
     expect(tankRescued.isDeathsDoor).toBe(false);
 
-    // Hit with roll 0.99 while Tank is at Rank 1 in Death's Door -> Deathblow kills Tank!
+    // Hit with roll 0.99 on deathblow check while Tank is at Rank 1 in Death's Door -> Deathblow kills Tank!
+    let rollIdx = 0;
+    const riggedRng = () => {
+      // 1st call: hitRoll (0.05 -> hits), 2nd call: critRoll (0.9 -> no crit), 3rd call: dmgRoll (0.5), 4th call: deathblowRoll (0.99 -> DIES!)
+      const seq = [0.05, 0.9, 0.5, 0.99];
+      return seq[Math.min(rollIdx++, seq.length - 1)];
+    };
     combat = {
       ...combat,
       heroes: combat.heroes.map((h) =>
@@ -67,6 +136,7 @@ describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => 
               ...h,
               rank: 1,
               hp: 0,
+              dodge: 0,
               isDeathsDoor: true,
               buffs: [{ id: 't2', label: 'ยั่วยุ', turns: 2, taunt: true }],
             }
@@ -77,7 +147,7 @@ describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => 
       turnOrder: [enemyId],
       activeUnitIndex: 0,
     };
-    combat = executeEnemyTurn(combat, () => 0.99);
+    combat = executeEnemyTurn(combat, riggedRng);
     expect(combat.heroes.find((h) => h.id === tankId)!.isDead).toBe(true);
   });
 
@@ -129,7 +199,14 @@ describe('Death\'s Door, Voluntary Retreat, Party Wipe & Anti Soft-Lock', () => 
   it('on Party Wipe (all 4 dead): permanently deletes heroes + all run/equipped gear, keeps Stash & Checkpoint, enables FREE novice recruit', () => {
     const rng = createSeededRng(505);
     let state = createInitialGameState(rng);
-    state.unlockedCheckpoint = 5;
+    const extraMage = createHero('mage', 'ExtraMage', rng);
+    state = {
+      ...state,
+      unlockedCheckpoint: 5,
+      roster: [...state.roster, extraMage],
+      partyIds: [...state.partyIds, extraMage.id],
+      stash: [createHero('tank', 'Temp', rng).equipment.weapon!],
+    };
     const stashCountBefore = state.stash.length;
     const townGoldBefore = state.gold;
 

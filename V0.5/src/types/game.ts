@@ -17,7 +17,26 @@ export type HeroTraitId =
   | 'reckless'
   | 'sturdy'
   | 'greedy';
-export type AffixStat = 'atk' | 'maxHp' | 'def' | 'speed' | 'fireRes' | 'waterRes';
+
+export type AffixStat =
+  | 'dmg'
+  | 'maxHp'
+  | 'prot'
+  | 'dodge'
+  | 'speed'
+  | 'accMod'
+  | 'crit'
+  | 'fireRes'
+  | 'waterRes';
+
+export type TargetScope =
+  | 'enemy_single'
+  | 'enemy_pair'
+  | 'enemy_back3'
+  | 'enemy_all'
+  | 'ally_single'
+  | 'ally_all'
+  | 'self';
 
 export interface HeroTraitDef {
   id: HeroTraitId;
@@ -28,21 +47,15 @@ export interface HeroTraitDef {
   goldPct?: number;
   maxHpPct?: number;
   atkPct?: number;
-  defPct?: number;
+  protFlat?: number;
+  dodgeFlat?: number;
+  accModFlat?: number;
+  critFlat?: number;
   speedFlat?: number;
   fireResFlat?: number;
   waterResFlat?: number;
   deathblowResFlat?: number;
 }
-
-export type TargetScope =
-  | 'enemy_single'
-  | 'enemy_pair'
-  | 'enemy_back3'
-  | 'enemy_all'
-  | 'ally_single'
-  | 'ally_all'
-  | 'self';
 
 export interface Affix {
   stat: AffixStat;
@@ -65,12 +78,18 @@ export interface EquipmentItem {
 
 export interface ComputedStats {
   maxHp: number;
-  atk: number;
-  def: number;
-  speed: number;
+  dmgMin: number;
+  dmgMax: number;
+  atk: number; // midpoint of dmgMin..dmgMax for heal/shield scaling
+  prot: number; // % damage reduction (0..75)
+  dodge: number; // dodge rating (0..70)
+  speed: number; // SPD
+  accMod: number; // bonus accuracy added to skill base ACC
+  crit: number; // crit chance % (0..80), crit deals 2.0x damage
   fireRes: number; // clamped -50 to 75
   waterRes: number; // clamped -50 to 75
   deathblowRes: number; // clamped 15 to 85
+  moveRes: number; // clamped 0 to 85
 }
 
 export interface ClassDef {
@@ -81,9 +100,14 @@ export interface ClassDef {
   preferredRanks: number[];
   baseStats: {
     maxHp: number;
-    atk: number;
-    def: number;
+    dmgMin: number;
+    dmgMax: number;
+    prot: number;
+    dodge: number;
     speed: number;
+    accMod: number;
+    crit: number;
+    moveRes: number;
   };
   accentColor: string;
 }
@@ -100,7 +124,9 @@ export interface SkillDef {
   targetScope: TargetScope;
   targetRanks?: number[];
   cooldown: number;
-  multiplier: number;
+  multiplier: number; // e.g. 1.0 = full DMG, 0.85 = -15% DMG mod
+  accuracy: number; // Base Accuracy (e.g. 85..100)
+  critMod?: number; // Extra CRIT % for this skill
   isHeal?: boolean;
   push?: number;
   pushChance?: number;
@@ -114,13 +140,19 @@ export interface SkillDef {
   buff?: {
     turns: number;
     atkPct?: number;
-    defPct?: number;
+    protFlat?: number;
+    dodgeFlat?: number;
+    accModFlat?: number;
+    critFlat?: number;
     speedFlat?: number;
     allResFlat?: number;
     deathblowResFlat?: number;
   };
   cleanse?: boolean;
   unlockedAtStart?: boolean;
+  parentSkillId?: string;
+  branchLabel?: string;
+  treePos: { x: number; y: number };
 }
 
 export interface StatusBuff {
@@ -128,7 +160,10 @@ export interface StatusBuff {
   label: string;
   turns: number;
   atkPct?: number;
-  defPct?: number;
+  protFlat?: number;
+  dodgeFlat?: number;
+  accModFlat?: number;
+  critFlat?: number;
   speedFlat?: number;
   allResFlat?: number;
   deathblowResFlat?: number;
@@ -146,13 +181,13 @@ export interface Hero {
   id: string;
   name: string;
   primaryClassId: ClassId;
-  secondaryClassId: ClassId | null; // Future V1+ expansion slot
+  secondaryClassId: ClassId | null;
   rarity: HeroRarity;
   traits: HeroTraitId[];
   level: number;
   exp: number;
   skillPoints: number;
-  skillLevels: Record<string, number>; // 0 = locked, 1..3 = unlocked & upgraded
+  skillLevels: Record<string, number>;
   equipment: Record<EquipmentSlot, EquipmentItem | null>;
   status: 'alive' | 'dead_in_temple';
   deathCount: number;
@@ -169,26 +204,32 @@ export interface RecruitCandidate {
 
 export interface CombatUnit {
   id: string;
-  sourceId: string; // Hero.id or MonsterDef.id
+  sourceId: string;
   name: string;
   side: 'hero' | 'enemy';
   classId?: ClassId;
   monsterId?: string;
-  rank: number; // 1..4 (frontmost rank occupied)
-  size: 1 | 2; // Boss occupies 2 ranks (e.g. Rank 1-2)
+  rank: number;
+  size: 1 | 2;
   hp: number;
   maxHp: number;
   shield: number;
+  dmgMin: number;
+  dmgMax: number;
   atk: number;
-  def: number;
+  prot: number;
+  dodge: number;
   speed: number;
+  accMod: number;
+  crit: number;
   fireRes: number;
   waterRes: number;
+  moveRes: number;
   baseDeathblowRes: number;
   deathblowResPenalty: number;
   isDeathsDoor: boolean;
   isDead: boolean;
-  ultimateGauge: number; // 0..100
+  ultimateGauge: number;
   cooldowns: Record<string, number>;
   aura: { element: ElementAura; turns: number } | null;
   burn: BurnEffect | null;
@@ -204,10 +245,12 @@ export interface MonsterSkillDef {
   targetScope: 'enemy_single' | 'enemy_pair' | 'enemy_all' | 'self';
   targetRanks?: number[];
   multiplier: number;
+  accuracy: number;
+  critMod?: number;
   applyAura?: ElementAura;
   push?: number;
   tauntTurns?: number;
-  defPct?: number;
+  protFlat?: number;
 }
 
 export interface MonsterDef {
@@ -222,11 +265,16 @@ export interface MonsterDef {
   preferredRanks: number[];
   stats: {
     maxHp: number;
-    atk: number;
-    def: number;
+    dmgMin: number;
+    dmgMax: number;
+    prot: number;
+    dodge: number;
     speed: number;
+    accMod: number;
+    crit: number;
     fireRes: number;
     waterRes: number;
+    moveRes: number;
   };
   expReward: number;
   goldReward: number;
@@ -237,7 +285,7 @@ export interface CombatEventFX {
   id: string;
   actorId: string;
   targetIds: string[];
-  kind: 'hit' | 'heal' | 'buff' | 'vaporize' | 'deaths_door' | 'death' | 'push';
+  kind: 'hit' | 'crit' | 'dodge' | 'heal' | 'buff' | 'vaporize' | 'deaths_door' | 'death' | 'push';
   element: ElementType;
   valueText?: string;
 }
@@ -247,7 +295,7 @@ export interface CombatState {
   round: number;
   heroes: CombatUnit[];
   enemies: CombatUnit[];
-  turnOrder: string[]; // unit ids for current round
+  turnOrder: string[];
   activeUnitIndex: number;
   logs: string[];
   status: 'ongoing' | 'victory' | 'defeat' | 'fled';
@@ -278,9 +326,9 @@ export interface RunBag {
 
 export interface ActiveRunState {
   startCheckpoint: 1 | 5;
-  currentFloor: number; // 1..10
+  currentFloor: number;
   phase: 'combat' | 'event' | 'post_room' | 'checkpoint_choice' | 'party_wipe' | 'victory_demo';
-  partyHeroIds: string[]; // ordered Rank 1..4
+  partyHeroIds: string[];
   heroSnapshots: Record<
     string,
     {
@@ -291,8 +339,8 @@ export interface ActiveRunState {
       expGained: number;
     }
   >;
-  potionsLeft: number; // max 3 per run
-  elementBuffFloorsLeft: number; // +20% fire/water dmg from shrine
+  potionsLeft: number;
+  elementBuffFloorsLeft: number;
   bag: RunBag;
   combat: CombatState | null;
   currentEvent: RoomEventDef | null;
@@ -311,7 +359,7 @@ export interface GameState {
   highestFloorCleared: number;
   demoCleared: boolean;
   roster: Hero[];
-  partyIds: string[]; // up to 4 living hero ids in Rank 1..4 order
+  partyIds: string[];
   recruitBoard: RecruitCandidate[];
   stash: EquipmentItem[];
   activeRun: ActiveRunState | null;

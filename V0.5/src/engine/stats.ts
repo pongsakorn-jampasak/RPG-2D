@@ -30,6 +30,32 @@ export function getEffectiveItemBaseStats(item: EquipmentItem): Partial<Record<A
   return result;
 }
 
+export function getItemTotalStats(item: EquipmentItem): Record<AffixStat, number> {
+  const totals: Record<AffixStat, number> = {
+    dmg: 0,
+    maxHp: 0,
+    prot: 0,
+    dodge: 0,
+    speed: 0,
+    accMod: 0,
+    crit: 0,
+    fireRes: 0,
+    waterRes: 0,
+  };
+  const scaledBase = getEffectiveItemBaseStats(item);
+  for (const [k, v] of Object.entries(scaledBase)) {
+    if (typeof v === 'number' && k in totals) {
+      totals[k as AffixStat] += v;
+    }
+  }
+  for (const affix of item.affixes) {
+    if (affix.stat in totals) {
+      totals[affix.stat] += affix.value;
+    }
+  }
+  return totals;
+}
+
 export function getHeroExpMultiplier(hero: Pick<Hero, 'traits'>): number {
   let expPct = 0;
   for (const traitId of hero.traits ?? []) {
@@ -55,45 +81,48 @@ export function computeHeroStats(hero: Hero): ComputedStats {
   const rarityCfg = HERO_RARITIES[hero.rarity ?? 'common'];
 
   let maxHp = Math.round(cls.baseStats.maxHp * rarityCfg.statScale);
-  let atk = Math.round(cls.baseStats.atk * rarityCfg.statScale);
-  let def = Math.round(cls.baseStats.def * rarityCfg.statScale);
+  let dmgMin = Math.round(cls.baseStats.dmgMin * rarityCfg.statScale);
+  let dmgMax = Math.round(cls.baseStats.dmgMax * rarityCfg.statScale);
+  let prot = Math.round(cls.baseStats.prot * rarityCfg.statScale);
+  let dodge = cls.baseStats.dodge;
   let speed = cls.baseStats.speed + rarityCfg.bonusSpeed;
+  let accMod = cls.baseStats.accMod;
+  let crit = cls.baseStats.crit + rarityCfg.bonusCrit;
   let fireRes = 0;
   let waterRes = 0;
   let deathblowRes = BASE_DEATHBLOW_RES;
+  const moveRes = cls.baseStats.moveRes;
 
   for (const slot of EQUIPMENT_SLOTS) {
     const item = hero.equipment[slot];
     if (!item) continue;
 
-    const scaledBase = getEffectiveItemBaseStats(item);
-    maxHp += scaledBase.maxHp ?? 0;
-    atk += scaledBase.atk ?? 0;
-    def += scaledBase.def ?? 0;
-    speed += scaledBase.speed ?? 0;
-    fireRes += scaledBase.fireRes ?? 0;
-    waterRes += scaledBase.waterRes ?? 0;
-
-    for (const affix of item.affixes) {
-      if (affix.stat === 'maxHp') maxHp += affix.value;
-      if (affix.stat === 'atk') atk += affix.value;
-      if (affix.stat === 'def') def += affix.value;
-      if (affix.stat === 'speed') speed += affix.value;
-      if (affix.stat === 'fireRes') fireRes += affix.value;
-      if (affix.stat === 'waterRes') waterRes += affix.value;
-    }
+    const itemTotals = getItemTotalStats(item);
+    maxHp += itemTotals.maxHp;
+    // Flat DMG bonus adds cleanly to both min & max (slightly wider top-end)
+    dmgMin += Math.round(itemTotals.dmg * 0.85);
+    dmgMax += Math.round(itemTotals.dmg * 1.15);
+    prot += itemTotals.prot;
+    dodge += itemTotals.dodge;
+    speed += itemTotals.speed;
+    accMod += itemTotals.accMod;
+    crit += itemTotals.crit;
+    fireRes += itemTotals.fireRes;
+    waterRes += itemTotals.waterRes;
   }
 
   // Apply personality trait modifiers
   let maxHpPct = 0;
   let atkPct = 0;
-  let defPct = 0;
   for (const traitId of hero.traits ?? []) {
     const defTrait = HERO_TRAITS[traitId];
     if (!defTrait) continue;
     maxHpPct += defTrait.maxHpPct ?? 0;
     atkPct += defTrait.atkPct ?? 0;
-    defPct += defTrait.defPct ?? 0;
+    prot += defTrait.protFlat ?? 0;
+    dodge += defTrait.dodgeFlat ?? 0;
+    accMod += defTrait.accModFlat ?? 0;
+    crit += defTrait.critFlat ?? 0;
     speed += defTrait.speedFlat ?? 0;
     fireRes += defTrait.fireResFlat ?? 0;
     waterRes += defTrait.waterResFlat ?? 0;
@@ -101,18 +130,24 @@ export function computeHeroStats(hero: Hero): ComputedStats {
   }
 
   maxHp = Math.max(20, Math.round(maxHp * (1 + maxHpPct / 100)));
-  atk = Math.max(5, Math.round(atk * (1 + atkPct / 100)));
-  def = Math.max(0, Math.round(def * (1 + defPct / 100)));
-  speed = Math.max(1, speed);
+  dmgMin = Math.max(3, Math.round(dmgMin * (1 + atkPct / 100)));
+  dmgMax = Math.max(dmgMin + 2, Math.round(dmgMax * (1 + atkPct / 100)));
+  const atk = Math.round((dmgMin + dmgMax) / 2);
 
   return {
     maxHp,
+    dmgMin,
+    dmgMax,
     atk,
-    def,
-    speed,
+    prot: clamp(prot, 0, 75),
+    dodge: clamp(dodge, 0, 70),
+    speed: Math.max(1, speed),
+    accMod,
+    crit: clamp(crit, 0, 80),
     fireRes: clamp(fireRes, -50, 75),
     waterRes: clamp(waterRes, -50, 75),
     deathblowRes: clamp(deathblowRes, 15, 85),
+    moveRes: clamp(moveRes, 0, 85),
   };
 }
 

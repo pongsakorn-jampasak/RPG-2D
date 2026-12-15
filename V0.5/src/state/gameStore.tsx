@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
 import {
   applyMoveAction,
+  applyPassAction,
   applySkillAction,
   executeEnemyTurn,
   getActiveUnit,
@@ -9,6 +10,7 @@ import {
   enterFloor,
   equipRunBagItem,
   finalizePartyWipe,
+  reorderRunPartyRank,
   resolveCombatAftermath,
   resolveRoomEventChoice,
   retreatFromDungeon,
@@ -23,11 +25,13 @@ import {
 import {
   buyPotionInTown,
   createInitialGameState,
+  dismissHeroFromGuild,
   equipStashItem,
   hireCandidateFromBoard,
   movePartyMemberRank,
   recruitHero,
   refreshRecruitBoard,
+  renameHeroInTown,
   resurrectHeroInTemple,
   salvageStashItem,
   sellStashItem,
@@ -52,14 +56,18 @@ export type GameAction =
   | { type: 'SELL_ITEM'; itemId: string }
   | { type: 'BUY_POTION' }
   | { type: 'RESURRECT_HERO'; heroId: string }
+  | { type: 'RENAME_HERO'; heroId: string; newName: string }
+  | { type: 'DISMISS_HERO'; heroId: string }
   | { type: 'START_RUN'; checkpoint: 1 | 5 }
   | { type: 'COMBAT_USE_SKILL'; actorId: string; skillId: string; targetId?: string }
   | { type: 'COMBAT_MOVE'; actorId: string; direction: 'forward' | 'back' }
+  | { type: 'COMBAT_PASS'; actorId: string }
   | { type: 'COMBAT_USE_POTION'; targetHeroUnitId: string }
   | { type: 'COMBAT_FLEE' }
   | { type: 'COMBAT_STEP_ENEMY' }
   | { type: 'EVENT_CHOOSE'; choiceId: string }
   | { type: 'RUN_EQUIP_ITEM'; heroId: string; itemId: string }
+  | { type: 'RUN_REORDER_RANK'; heroId: string; direction: 'front' | 'back' }
   | { type: 'PROCEED_NEXT_FLOOR' }
   | { type: 'RETREAT_TO_TOWN'; isSafeReturn?: boolean }
   | { type: 'FINALIZE_PARTY_WIPE' }
@@ -103,6 +111,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return buyPotionInTown(state);
     case 'RESURRECT_HERO':
       return resurrectHeroInTemple(state, action.heroId);
+    case 'RENAME_HERO':
+      return renameHeroInTown(state, action.heroId, action.newName);
+    case 'DISMISS_HERO':
+      return dismissHeroFromGuild(state, action.heroId);
     case 'START_RUN':
       return startDungeonRun(state, action.checkpoint);
     case 'COMBAT_USE_SKILL': {
@@ -124,6 +136,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const run = state.activeRun;
       if (!run?.combat) return state;
       const nextCombat = applyMoveAction(run.combat, action.actorId, action.direction);
+      return syncCombatCompletion({
+        ...state,
+        activeRun: { ...run, combat: nextCombat },
+      });
+    }
+    case 'COMBAT_PASS': {
+      const run = state.activeRun;
+      if (!run?.combat) return state;
+      const nextCombat = applyPassAction(run.combat, action.actorId);
       return syncCombatCompletion({
         ...state,
         activeRun: { ...run, combat: nextCombat },
@@ -158,6 +179,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return resolveRoomEventChoice(state, action.choiceId);
     case 'RUN_EQUIP_ITEM':
       return equipRunBagItem(state, action.heroId, action.itemId);
+    case 'RUN_REORDER_RANK':
+      return reorderRunPartyRank(state, action.heroId, action.direction);
     case 'PROCEED_NEXT_FLOOR': {
       const run = state.activeRun;
       if (!run) return state;
@@ -188,6 +211,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
 interface GameContextValue {
   state: GameState;
   dispatch: React.Dispatch<GameAction>;
+  combatSpeed: 1 | 2;
+  toggleCombatSpeed: () => void;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -198,26 +223,36 @@ function initGameState(): GameState {
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(gameReducer, undefined, initGameState);
+  const [combatSpeed, setCombatSpeed] = React.useState<1 | 2>(1);
+
+  const toggleCombatSpeed = React.useCallback(() => {
+    setCombatSpeed((s) => (s === 1 ? 2 : 1));
+  }, []);
 
   // Auto-save whenever state changes
   useEffect(() => {
     saveStateToLocalStorage(state);
   }, [state]);
 
-  // Automatically step enemy turns with short readable delay
+  // Automatically step enemy turns with readable delay (1x = 620ms, 2x = 260ms)
   useEffect(() => {
     const combat = state.activeRun?.combat;
     if (!combat || combat.status !== 'ongoing') return;
     const active = getActiveUnit(combat);
     if (active && active.side === 'enemy') {
+      const delay = combatSpeed === 1 ? 620 : 260;
       const timer = window.setTimeout(() => {
         dispatch({ type: 'COMBAT_STEP_ENEMY' });
-      }, 360);
+      }, delay);
       return () => window.clearTimeout(timer);
     }
-  }, [state.activeRun?.combat]);
+  }, [state.activeRun?.combat, combatSpeed]);
 
-  return <GameContext.Provider value={{ state, dispatch }}>{children}</GameContext.Provider>;
+  return (
+    <GameContext.Provider value={{ state, dispatch, combatSpeed, toggleCombatSpeed }}>
+      {children}
+    </GameContext.Provider>
+  );
 };
 
 export function useGame(): GameContextValue {

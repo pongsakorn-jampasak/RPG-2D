@@ -1,5 +1,5 @@
 import { MONSTERS } from '../data/monsters';
-import { SKILLS } from '../data/skills';
+import { getScaledSkill, getSkillsByClass, SKILLS } from '../data/skills';
 import type {
   CombatEventFX,
   CombatState,
@@ -11,7 +11,7 @@ import type {
   SkillDef,
 } from '../types/game';
 import { defaultRng, makeId, pickRandom, randInt, type RngFn } from './rng';
-import { clamp, computeHeroStats, getSkillLevelMultiplier } from './stats';
+import { clamp, computeHeroStats } from './stats';
 
 export interface HeroRunSnapshot {
   hp: number;
@@ -20,47 +20,100 @@ export interface HeroRunSnapshot {
   isDeathsDoor: boolean;
 }
 
-export function getUnitEffectiveStats(unit: CombatUnit): {
+export interface UnitEffectiveStats {
+  dmgMin: number;
+  dmgMax: number;
   atk: number;
-  def: number;
+  prot: number;
+  dodge: number;
   speed: number;
+  accMod: number;
+  crit: number;
   fireRes: number;
   waterRes: number;
+  moveRes: number;
   deathblowRes: number;
-} {
+}
+
+export interface SkillTargetPreview {
+  hitChance: number;
+  critChance: number;
+  minDamage: number;
+  maxDamage: number;
+  willVaporize: boolean;
+  vaporizeMult: number;
+  isHeal: boolean;
+  healAmount: number;
+}
+
+function safeNum(val: unknown, fallback: number): number {
+  return typeof val === 'number' && Number.isFinite(val) ? val : fallback;
+}
+
+export function getUnitEffectiveStats(unit: CombatUnit): UnitEffectiveStats {
   let atkPct = 0;
-  let defPct = 0;
+  let protFlat = 0;
+  let dodgeFlat = 0;
+  let accModFlat = 0;
+  let critFlat = 0;
   let speedFlat = 0;
   let allResFlat = 0;
   let deathblowResFlat = 0;
 
-  for (const buff of unit.buffs) {
-    atkPct += buff.atkPct ?? 0;
-    defPct += buff.defPct ?? 0;
-    speedFlat += buff.speedFlat ?? 0;
-    allResFlat += buff.allResFlat ?? 0;
-    deathblowResFlat += buff.deathblowResFlat ?? 0;
+  for (const buff of unit.buffs ?? []) {
+    atkPct += safeNum(buff.atkPct, 0);
+    protFlat += safeNum(buff.protFlat, 0);
+    dodgeFlat += safeNum(buff.dodgeFlat, 0);
+    accModFlat += safeNum(buff.accModFlat, 0);
+    critFlat += safeNum(buff.critFlat, 0);
+    speedFlat += safeNum(buff.speedFlat, 0);
+    allResFlat += safeNum(buff.allResFlat, 0);
+    deathblowResFlat += safeNum(buff.deathblowResFlat, 0);
   }
 
   if (unit.isDeathsDoor) {
     atkPct -= 15;
     speedFlat -= 2;
+    dodgeFlat -= 5;
   }
 
+  const baseAtk = safeNum(unit.atk, 20);
+  const rawMin = safeNum(unit.dmgMin, Math.max(1, Math.round(baseAtk * 0.85)));
+  const rawMax = safeNum(unit.dmgMax, Math.max(rawMin, Math.round(baseAtk * 1.15)));
+  const dmgMin = Math.max(1, Math.round(rawMin * (1 + atkPct / 100)));
+  const dmgMax = Math.max(dmgMin, Math.round(rawMax * (1 + atkPct / 100)));
+
   return {
-    atk: Math.max(1, Math.round(unit.atk * (1 + atkPct / 100))),
-    def: Math.max(0, Math.round(unit.def * (1 + defPct / 100))),
-    speed: Math.max(1, unit.speed + speedFlat),
-    fireRes: clamp(unit.fireRes + allResFlat, -50, 75),
-    waterRes: clamp(unit.waterRes + allResFlat, -50, 75),
+    dmgMin,
+    dmgMax,
+    atk: Math.round((dmgMin + dmgMax) / 2),
+    prot: clamp(safeNum(unit.prot, 0) + protFlat, 0, 75),
+    dodge: clamp(safeNum(unit.dodge, 5) + dodgeFlat, 0, 70),
+    speed: Math.max(1, safeNum(unit.speed, 5) + speedFlat),
+    accMod: safeNum(unit.accMod, 0) + accModFlat,
+    crit: clamp(safeNum(unit.crit, 5) + critFlat, 0, 85),
+    fireRes: clamp(safeNum(unit.fireRes, 0) + allResFlat, -50, 75),
+    waterRes: clamp(safeNum(unit.waterRes, 0) + allResFlat, -50, 75),
+    moveRes: clamp(safeNum(unit.moveRes, 20), 0, 85),
     deathblowRes: clamp(
-      unit.baseDeathblowRes + deathblowResFlat - unit.deathblowResPenalty,
+      safeNum(unit.baseDeathblowRes, 65) + deathblowResFlat - safeNum(unit.deathblowResPenalty, 0),
       15,
       85
     ),
   };
 }
 
+export function hasUnlockedUltimate(unit: CombatUnit): boolean {
+  if (unit.side !== 'hero' || !unit.classId) return false;
+  return getSkillsByClass(unit.classId).some(
+    (s) => s.kind === 'ultimate' && (unit.skillLevels[s.id] ?? 0) >= 1
+  );
+}
+
+function addUltimateGaugeIfUnlocked(unit: CombatUnit, delta: number): number {
+  if (!hasUnlockedUltimate(unit)) return 0;
+  return clamp(unit.ultimateGauge + delta, 0, 100);
+}
 export function unitOccupiesRank(unit: CombatUnit, rank: number): boolean {
   if (unit.isDead) return false;
   return rank >= unit.rank && rank < unit.rank + unit.size;
@@ -131,11 +184,17 @@ export function buildCombatState(
       hp: isDead ? 0 : hp,
       maxHp: stats.maxHp,
       shield: 0,
+      dmgMin: stats.dmgMin,
+      dmgMax: stats.dmgMax,
       atk: stats.atk,
-      def: stats.def,
+      prot: stats.prot,
+      dodge: stats.dodge,
       speed: stats.speed,
+      accMod: stats.accMod,
+      crit: stats.crit,
       fireRes: stats.fireRes,
       waterRes: stats.waterRes,
+      moveRes: stats.moveRes,
       baseDeathblowRes: stats.deathblowRes,
       deathblowResPenalty: 0,
       isDeathsDoor,
@@ -162,6 +221,8 @@ export function buildCombatState(
     const hpScale = isFixedBoss ? 1 : hpFloorScale;
     const statScale = isFixedBoss ? 1 : statFloorScale;
     const maxHp = Math.round(def.stats.maxHp * hpScale);
+    const dmgMin = Math.round(def.stats.dmgMin * statScale);
+    const dmgMax = Math.round(def.stats.dmgMax * statScale);
 
     enemies.push({
       id: makeId(`enemy_${mId}`, rng),
@@ -174,11 +235,17 @@ export function buildCombatState(
       hp: maxHp,
       maxHp,
       shield: 0,
-      atk: Math.round(def.stats.atk * statScale),
-      def: Math.round(def.stats.def * statScale),
+      dmgMin,
+      dmgMax,
+      atk: Math.round((dmgMin + dmgMax) / 2),
+      prot: clamp(Math.round(def.stats.prot + (isFixedBoss ? 0 : (floor - 1) * 1.5)), 0, 60),
+      dodge: clamp(Math.round(def.stats.dodge + (isFixedBoss ? 0 : (floor - 1) * 1)), 0, 50),
       speed: def.stats.speed,
+      accMod: def.stats.accMod + (isFixedBoss ? 0 : Math.floor((floor - 1) / 2)),
+      crit: def.stats.crit,
       fireRes: def.stats.fireRes,
       waterRes: def.stats.waterRes,
+      moveRes: def.stats.moveRes,
       baseDeathblowRes: 0,
       deathblowResPenalty: 0,
       isDeathsDoor: false,
@@ -224,19 +291,40 @@ export function getActiveUnit(state: CombatState): CombatUnit | undefined {
   return id ? findUnit(state, id) : undefined;
 }
 
+export function calculateHitChance(
+  skillAccuracy: number,
+  attackerAccMod: number,
+  targetDodge: number
+): number {
+  return clamp(Math.round(skillAccuracy + attackerAccMod - targetDodge), 5, 95);
+}
+
+/**
+ * Darkest Dungeon-inspired damage formula with PROT %, Elemental Res %,
+ * Vaporize combo multiplier, and 2.0x CRIT multiplier.
+ */
 export function calculateDamage(
-  atk: number,
+  baseDmg: number,
   skillMult: number,
-  def: number,
+  targetProtPct: number,
   elemRes: number,
   vaporizeMult: number,
-  extraElemBonusPct = 0
+  extraElemBonusPct = 0,
+  isCrit = false
 ): number {
-  const defMitigation = 100 / (100 + Math.max(0, def));
+  const protMitigation = 1 - clamp(targetProtPct, 0, 75) / 100;
   const clampedRes = clamp(elemRes, -50, 75) / 100;
   const elemMultiplier = 1 - clampedRes;
   const buffMultiplier = 1 + extraElemBonusPct / 100;
-  const raw = atk * skillMult * defMitigation * elemMultiplier * vaporizeMult * buffMultiplier;
+  const critMultiplier = isCrit ? 2.0 : 1.0;
+  const raw =
+    baseDmg *
+    skillMult *
+    protMitigation *
+    elemMultiplier *
+    vaporizeMult *
+    buffMultiplier *
+    critMultiplier;
   return Math.max(1, Math.round(raw));
 }
 
@@ -254,6 +342,69 @@ export function getVaporizeMultiplier(
     return { triggered: true, multiplier: 1.75 };
   }
   return { triggered: false, multiplier: 1.0 };
+}
+
+export function previewSkillOnTarget(
+  actor: CombatUnit,
+  skill: SkillDef,
+  target: CombatUnit,
+  elementBuffActive = false
+): SkillTargetPreview {
+  const actorEff = getUnitEffectiveStats(actor);
+  const skillLv = actor.skillLevels[skill.id] ?? 1;
+  const scaled = getScaledSkill(skill, skillLv);
+
+  if (skill.isHeal) {
+    return {
+      hitChance: 100,
+      critChance: 0,
+      minDamage: 0,
+      maxDamage: 0,
+      willVaporize: false,
+      vaporizeMult: 1.0,
+      isHeal: true,
+      healAmount: Math.max(1, Math.round(actorEff.atk * scaled.multiplier)),
+    };
+  }
+
+  const targetEff = getUnitEffectiveStats(target);
+  const hitChance = calculateHitChance(scaled.accuracy, actorEff.accMod, targetEff.dodge);
+  const critChance = clamp(actorEff.crit + scaled.critMod, 0, 85);
+  const res =
+    skill.element === 'fire'
+      ? targetEff.fireRes
+      : skill.element === 'water'
+        ? targetEff.waterRes
+        : 0;
+  const vap = getVaporizeMultiplier(target.aura?.element ?? null, skill.element);
+  const extraElem = elementBuffActive && skill.element !== 'physical' ? 20 : 0;
+
+  return {
+    hitChance,
+    critChance,
+    minDamage: calculateDamage(
+      actorEff.dmgMin,
+      scaled.multiplier,
+      targetEff.prot,
+      res,
+      vap.multiplier,
+      extraElem,
+      false
+    ),
+    maxDamage: calculateDamage(
+      actorEff.dmgMax,
+      scaled.multiplier,
+      targetEff.prot,
+      res,
+      vap.multiplier,
+      extraElem,
+      false
+    ),
+    willVaporize: vap.triggered,
+    vaporizeMult: vap.multiplier,
+    isHeal: false,
+    healAmount: 0,
+  };
 }
 
 export function getValidTargetIds(
@@ -299,12 +450,16 @@ export function canUseSkill(
   actor: CombatUnit,
   skillId: string
 ): { ok: boolean; reason?: string } {
+  if (actor.isDead) return { ok: false, reason: 'ตัวละครเสียชีวิตแล้ว' };
   const skill = SKILLS[skillId];
   if (!skill) return { ok: false, reason: 'ไม่พบสกิล' };
   const lv = actor.skillLevels[skillId] ?? 0;
   if (lv <= 0) return { ok: false, reason: 'ยังไม่ปลดล็อกสกิลนี้' };
   if (!unitMatchesAnyRank(actor, skill.launchRanks)) {
-    return { ok: false, reason: `ต้องยืน Rank ${skill.launchRanks.join(', ')}` };
+    return {
+      ok: false,
+      reason: `ต้องยืน Rank ${skill.launchRanks.join(', ')} (ตอนนี้ยืน Rank ${actor.rank})`,
+    };
   }
   const cd = actor.cooldowns[skillId] ?? 0;
   if (cd > 0) return { ok: false, reason: `ติด Cooldown ${cd} เทิร์น` };
@@ -359,7 +514,7 @@ function applyDamageToUnit(
 
   if (remaining > 0) {
     if (target.side === 'hero') {
-      ultimateGauge = clamp(ultimateGauge + 15, 0, 100);
+      ultimateGauge = addUltimateGaugeIfUnlocked(target, 15);
       if (isDeathsDoor) {
         const eff = getUnitEffectiveStats(target);
         const roll = rng() * 100;
@@ -473,9 +628,8 @@ function processTurnStartForActiveUnit(state: CombatState, rng: RngFn): CombatSt
   let round = state.round;
   const logs = [...state.logs];
 
-  // Find next living unit (starting new round if needed)
   let safety = 0;
-  while (safety < 20) {
+  while (safety < 24) {
     safety += 1;
     if (activeUnitIndex >= turnOrder.length) {
       round += 1;
@@ -493,7 +647,6 @@ function processTurnStartForActiveUnit(state: CombatState, rng: RngFn): CombatSt
       continue;
     }
 
-    // Tick cooldowns (-1), buffs (-1), aura (-1)
     const nextCooldowns: Record<string, number> = {};
     for (const [k, v] of Object.entries(current.cooldowns)) {
       nextCooldowns[k] = Math.max(0, v - 1);
@@ -503,7 +656,7 @@ function processTurnStartForActiveUnit(state: CombatState, rng: RngFn): CombatSt
       .map((b) => ({ ...b, turns: b.turns - 1 }))
       .filter((b) => b.turns > 0);
 
-    let nextAura = current.aura
+    const nextAura = current.aura
       ? current.aura.turns - 1 > 0
         ? { ...current.aura, turns: current.aura.turns - 1 }
         : null
@@ -516,7 +669,6 @@ function processTurnStartForActiveUnit(state: CombatState, rng: RngFn): CombatSt
       aura: nextAura,
     };
 
-    // Process Fire Wall burn DoT at start of unit's turn & refresh Fire aura
     if (updatedUnit.burn) {
       const burnDmg = updatedUnit.burn.damage;
       const burnRemaining = updatedUnit.burn.turns - 1;
@@ -592,7 +744,7 @@ export function applySkillAction(
   actorId: string,
   skillId: string,
   primaryTargetId?: string,
-  options: { rng?: RngFn; elementBuffActive?: boolean } = {}
+  options: { rng?: RngFn; elementBuffActive?: boolean; guaranteedHit?: boolean } = {}
 ): CombatState {
   const rng = options.rng ?? defaultRng;
   const actor = findUnit(state, actorId);
@@ -608,28 +760,29 @@ export function applySkillAction(
 
   const actorEff = getUnitEffectiveStats(actor);
   const skillLv = actor.skillLevels[skillId] ?? 1;
-  const scaledMult = getSkillLevelMultiplier(skill.multiplier, skillLv);
+  const scaled = getScaledSkill(skill, skillLv);
+  const scaledMult = scaled.multiplier;
   const extraElemBonus =
     options.elementBuffActive && skill.element !== 'physical' ? 20 : 0;
 
-  let ultGain = skill.kind === 'ultimate' ? 0 : 20;
-  const nextUlt = skill.kind === 'ultimate' ? 0 : clamp(actor.ultimateGauge + ultGain, 0, 100);
+  const ultGain = skill.kind === 'ultimate' ? 0 : 20;
+  const nextUlt =
+    skill.kind === 'ultimate' ? 0 : addUltimateGaugeIfUnlocked(actor, ultGain);
   const nextCooldowns = { ...actor.cooldowns };
-  if (skill.cooldown > 0) {
-    nextCooldowns[skill.id] = skill.cooldown + 1; // decrements on next own turn
+  if (scaled.cooldown > 0) {
+    nextCooldowns[skill.id] = scaled.cooldown + 1;
   }
 
-  let updatedActor: CombatUnit = {
+  const updatedActor: CombatUnit = {
     ...actor,
     ultimateGauge: nextUlt,
     cooldowns: nextCooldowns,
   };
 
-  let lists = updateUnitInLists(heroes, enemies, updatedActor);
+  const lists = updateUnitInLists(heroes, enemies, updatedActor);
   heroes = lists.heroes;
   enemies = lists.enemies;
 
-  // Determine actual target list
   let targetIds: string[] = [];
   if (skill.targetScope === 'self') {
     targetIds = [actor.id];
@@ -662,7 +815,6 @@ export function applySkillAction(
     element: skill.element,
   };
 
-  // Non-damage utility/heal skills
   if (skill.isHeal) {
     const healAmount = Math.max(1, Math.round(actorEff.atk * scaledMult));
     for (const tId of targetIds) {
@@ -670,16 +822,17 @@ export function applySkillAction(
       if (!target || target.isDead) continue;
       const wasDD = target.isDeathsDoor;
       const nextHp = clamp(target.hp + healAmount, 0, target.maxHp);
-      const nextBuffs = skill.buff
+      const nextBuffs = scaled.buff
         ? [
             ...target.buffs,
             {
               id: makeId('buff', rng),
               label: skill.name,
-              turns: skill.buff.turns,
-              allResFlat: skill.buff.allResFlat,
-              atkPct: skill.buff.atkPct,
-              speedFlat: skill.buff.speedFlat,
+              turns: scaled.buff.turns,
+              allResFlat: scaled.buff.allResFlat,
+              dodgeFlat: scaled.buff.dodgeFlat,
+              atkPct: scaled.buff.atkPct,
+              speedFlat: scaled.buff.speedFlat,
             },
           ]
         : target.buffs;
@@ -701,13 +854,12 @@ export function applySkillAction(
     }
     lastFx = { ...lastFx, kind: 'heal', valueText: `+${healAmount}` };
   } else if (skill.multiplier === 0) {
-    // Pure buff / taunt / guard / shield
-    if (skill.shieldAllRatio) {
-      const shieldVal = Math.round(actor.maxHp * skill.shieldAllRatio);
+    if (scaled.shieldAllRatio) {
+      const shieldVal = Math.round(actor.maxHp * scaled.shieldAllRatio);
       heroes = heroes.map((h) => (h.isDead ? h : { ...h, shield: h.shield + shieldVal }));
-      logs.push(`🛡️ ${actor.name} ใช้ [${skill.name}] มอบเกราะ +${shieldVal} ให้เพื่อนทั้งทีม!`);
+      logs.push(`🛡️ ${actor.name} ใช้ [${skill.name} LV.${skillLv}] มอบเกราะ +${shieldVal} ให้เพื่อนทั้งทีม!`);
       lastFx = { ...lastFx, kind: 'buff', valueText: `เกราะ +${shieldVal}` };
-    } else if (skill.tauntTurns) {
+    } else if (scaled.tauntTurns) {
       const self = heroes.find((h) => h.id === actor.id);
       if (self) {
         const buffed: CombatUnit = {
@@ -717,42 +869,59 @@ export function applySkillAction(
             {
               id: makeId('buff', rng),
               label: 'ยั่วยุ',
-              turns: skill.tauntTurns,
+              turns: scaled.tauntTurns,
               taunt: true,
-              defPct: skill.buff?.defPct,
-              deathblowResFlat: skill.buff?.deathblowResFlat,
+              protFlat: scaled.buff?.protFlat,
+              deathblowResFlat: scaled.buff?.deathblowResFlat,
             },
           ],
         };
         heroes = heroes.map((h) => (h.id === actor.id ? buffed : h));
-        logs.push(`🛡️ ${actor.name} ใช้ [${skill.name}] ยั่วยุศัตรู +30% DEF!`);
+        logs.push(
+          `🛡️ ${actor.name} ใช้ [${skill.name} LV.${skillLv}] บังคับศัตรูเล็งตนเอง +${scaled.buff?.protFlat ?? 18}% PROT (${scaled.tauntTurns} เทิร์น)!`
+        );
       }
-      lastFx = { ...lastFx, kind: 'buff', valueText: 'Taunt +DEF' };
-    } else if (skill.guardAllyTurns && targetIds[0]) {
+      lastFx = { ...lastFx, kind: 'buff', valueText: `ยั่วยุ +${scaled.buff?.protFlat ?? 18}% PROT` };
+    } else if (scaled.guardAllyTurns && targetIds[0]) {
       const tId = targetIds[0];
-      heroes = heroes.map((h) =>
-        h.id === tId
-          ? {
-              ...h,
-              buffs: [
-                ...h.buffs,
-                {
-                  id: makeId('guard', rng),
-                  label: `คุ้มครองโดย ${actor.name}`,
-                  turns: skill.guardAllyTurns!,
-                  guardedByHeroId: actor.id,
-                },
-              ],
-            }
-          : h
-      );
+      heroes = heroes.map((h) => {
+        if (h.id === tId) {
+          return {
+            ...h,
+            buffs: [
+              ...h.buffs,
+              {
+                id: makeId('guard', rng),
+                label: `คุ้มครองโดย ${actor.name}`,
+                turns: scaled.guardAllyTurns!,
+                guardedByHeroId: actor.id,
+              },
+            ],
+          };
+        }
+        if (h.id === actor.id && scaled.guardSelfProtFlat > 0) {
+          return {
+            ...h,
+            buffs: [
+              ...h.buffs,
+              {
+                id: makeId('guardprot', rng),
+                label: 'โล่คุ้มครอง',
+                turns: scaled.guardAllyTurns!,
+                protFlat: scaled.guardSelfProtFlat,
+              },
+            ],
+          };
+        }
+        return h;
+      });
       if (skill.selfForward) {
         heroes = moveUnitForward(heroes, actor.id, skill.selfForward);
       }
       const guarded = heroes.find((h) => h.id === tId);
-      logs.push(`🛡️ ${actor.name} เข้าคุ้มครอง ${guarded?.name ?? 'เพื่อน'} และขยับขึ้นแนวหน้า!`);
+      logs.push(`🛡️ ${actor.name} เข้าคุ้มครอง ${guarded?.name ?? 'เพื่อน'} (${scaled.guardAllyTurns} เทิร์น) และขยับขึ้นแนวหน้า!`);
       lastFx = { ...lastFx, kind: 'buff', valueText: 'Guard' };
-    } else if (skill.buff) {
+    } else if (scaled.buff) {
       for (const tId of targetIds) {
         heroes = heroes.map((h) =>
           h.id === tId
@@ -763,11 +932,14 @@ export function applySkillAction(
                   {
                     id: makeId('buff', rng),
                     label: skill.name,
-                    turns: skill.buff!.turns,
-                    atkPct: skill.buff!.atkPct,
-                    defPct: skill.buff!.defPct,
-                    speedFlat: skill.buff!.speedFlat,
-                    allResFlat: skill.buff!.allResFlat,
+                    turns: scaled.buff!.turns,
+                    atkPct: scaled.buff!.atkPct,
+                    protFlat: scaled.buff!.protFlat,
+                    dodgeFlat: scaled.buff!.dodgeFlat,
+                    accModFlat: scaled.buff!.accModFlat,
+                    critFlat: scaled.buff!.critFlat,
+                    speedFlat: scaled.buff!.speedFlat,
+                    allResFlat: scaled.buff!.allResFlat,
                   },
                 ],
               }
@@ -775,12 +947,13 @@ export function applySkillAction(
         );
       }
       const targetName = heroes.find((h) => h.id === targetIds[0])?.name ?? 'เพื่อน';
-      logs.push(`✨ ${actor.name} ใช้ [${skill.name}] เสริมพลังให้ ${targetName}!`);
-      lastFx = { ...lastFx, kind: 'buff', valueText: '+ATK +SPD' };
+      logs.push(`✨ ${actor.name} ใช้ [${skill.name} LV.${skillLv}] เสริมพลังให้ ${targetName}!`);
+      lastFx = { ...lastFx, kind: 'buff', valueText: `+${scaled.buff.atkPct ?? 25}% DMG` };
     }
   } else {
-    // Offensive skill
     let vaporizeTriggeredAny = false;
+    let critTriggeredAny = false;
+    let hitAny = false;
     let maxDmgShown = 0;
 
     for (const tId of targetIds) {
@@ -788,6 +961,15 @@ export function applySkillAction(
       if (!target || target.isDead) continue;
 
       const tEff = getUnitEffectiveStats(target);
+      const hitChance = calculateHitChance(scaled.accuracy, actorEff.accMod, tEff.dodge);
+      const hitRoll = rng() * 100;
+
+      if (!options.guaranteedHit && hitRoll >= hitChance) {
+        logs.push(`💨 ${target.name} หลบ [${skill.name}] ของ ${actor.name} ได้! (DODGE)`);
+        continue;
+      }
+
+      hitAny = true;
       const res =
         skill.element === 'fire'
           ? tEff.fireRes
@@ -796,28 +978,34 @@ export function applySkillAction(
             : 0;
 
       const vaporize = getVaporizeMultiplier(target.aura?.element ?? null, skill.element);
+      const critChance = clamp(actorEff.crit + scaled.critMod, 0, 85);
+      const isCrit = rng() * 100 < critChance;
+      if (isCrit) critTriggeredAny = true;
+
+      const baseRoll = randInt(actorEff.dmgMin, actorEff.dmgMax, rng);
       const dmg = calculateDamage(
-        actorEff.atk,
+        baseRoll,
         scaledMult,
-        tEff.def,
+        tEff.prot,
         res,
         vaporize.multiplier,
-        extraElemBonus
+        extraElemBonus,
+        isCrit
       );
       maxDmgShown = Math.max(maxDmgShown, dmg);
 
       let nextAura = target.aura;
       if (vaporize.triggered) {
-        nextAura = null; // consume aura on reaction
+        nextAura = null;
         vaporizeTriggeredAny = true;
       } else if (skill.applyAura) {
         nextAura = { element: skill.applyAura, turns: 2 };
       }
 
       let nextBurn = target.burn;
-      if (skill.burnDotTurns && skill.burnDotMultiplier) {
-        const dotDmg = Math.max(2, Math.round(actorEff.atk * skill.burnDotMultiplier));
-        nextBurn = { turns: skill.burnDotTurns, damage: dotDmg, sourceName: skill.name };
+      if (scaled.burnDotTurns && scaled.burnDotMultiplier) {
+        const dotDmg = Math.max(2, Math.round(actorEff.atk * scaled.burnDotMultiplier));
+        nextBurn = { turns: scaled.burnDotTurns, damage: dotDmg, sourceName: skill.name };
       }
 
       let targetAfter: CombatUnit = {
@@ -826,20 +1014,18 @@ export function applySkillAction(
         burn: nextBurn,
       };
 
-      logs.push(
-        `${vaporize.triggered ? '💥 ระเหย (VAPORIZE ' + vaporize.multiplier + '×)! ' : ''}${
-          actor.name
-        } ใช้ [${skill.name}] โจมตี ${target.name} ${dmg} ดาเมจ`
-      );
+      const prefix = `${vaporize.triggered ? '💥 ระเหย (VAPORIZE ' + vaporize.multiplier + '×)! ' : ''}${
+        isCrit ? '⚡ CRIT 2×! ' : ''
+      }`;
+      logs.push(`${prefix}${actor.name} ใช้ [${skill.name}] โจมตี ${target.name} ${dmg} ดาเมจ`);
 
       const dmgRes = applyDamageToUnit(targetAfter, dmg, rng, logs);
       targetAfter = dmgRes.unit;
       enemies = enemies.map((e) => (e.id === tId ? targetAfter : e));
 
-      // Push check
       if (!targetAfter.isDead && skill.push) {
-        const chance = skill.pushChance ?? 1.0;
-        if (rng() < chance) {
+        const pushChance = clamp((skill.pushChance ?? 1.0) * 100 - tEff.moveRes * 0.5, 15, 95);
+        if (rng() * 100 < pushChance) {
           const beforeRank = targetAfter.rank;
           enemies = pushUnitBack(enemies, tId, skill.push);
           const afterRank = enemies.find((e) => e.id === tId)?.rank ?? beforeRank;
@@ -850,22 +1036,30 @@ export function applySkillAction(
       }
     }
 
-    // Bonus Ultimate +15% if Vaporize triggered
-    if (vaporizeTriggeredAny && skill.kind !== 'ultimate') {
+    if ((vaporizeTriggeredAny || critTriggeredAny) && skill.kind !== 'ultimate') {
+      const bonusUlt = (vaporizeTriggeredAny ? 15 : 0) + (critTriggeredAny ? 10 : 0);
       heroes = heroes.map((h) =>
         h.id === actor.id
-          ? { ...h, ultimateGauge: clamp(h.ultimateGauge + 15, 0, 100) }
+          ? { ...h, ultimateGauge: addUltimateGaugeIfUnlocked(h, bonusUlt) }
           : h
       );
-      logs.push(`⚡ ${actor.name} ได้รับโบนัส Ultimate +15% จากการปิดคอมโบระเหย!`);
+      if (vaporizeTriggeredAny && hasUnlockedUltimate(actor)) {
+        logs.push(`⚡ ${actor.name} ได้รับโบนัส Ultimate +15% จากการปิดคอมโบระเหย!`);
+      }
     }
 
     enemies = compressRanks(enemies);
-    lastFx = {
-      ...lastFx,
-      kind: vaporizeTriggeredAny ? 'vaporize' : 'hit',
-      valueText: vaporizeTriggeredAny ? `ระเหย! -${maxDmgShown}` : `-${maxDmgShown}`,
-    };
+    lastFx = !hitAny
+      ? { ...lastFx, kind: 'dodge', valueText: 'DODGE!' }
+      : {
+          ...lastFx,
+          kind: vaporizeTriggeredAny ? 'vaporize' : critTriggeredAny ? 'crit' : 'hit',
+          valueText: vaporizeTriggeredAny
+            ? `ระเหย! -${maxDmgShown}`
+            : critTriggeredAny
+              ? `CRIT! -${maxDmgShown}`
+              : `-${maxDmgShown}`,
+        };
   }
 
   const nextState: CombatState = {
@@ -895,10 +1089,7 @@ export function applyMoveAction(
       : pushUnitBack(state.heroes, actorId, 1);
 
   const newRank = updatedHeroes.find((h) => h.id === actorId)?.rank ?? actor.rank;
-  const logs = [
-    ...state.logs,
-    `👣 ${actor.name} ขยับตำแหน่งไปยัง Rank ${newRank}`,
-  ].slice(-40);
+  const logs = [...state.logs, `👣 ${actor.name} ขยับตำแหน่งไปยัง Rank ${newRank}`].slice(-40);
 
   return advanceTurn(
     {
@@ -912,6 +1103,36 @@ export function applyMoveAction(
         kind: 'push',
         element: 'physical',
         valueText: `Rank ${newRank}`,
+      },
+    },
+    rng
+  );
+}
+
+/**
+ * Pass Turn fallback so combat can NEVER freeze even if a lone hero is out of skill range
+ */
+export function applyPassAction(
+  state: CombatState,
+  actorId: string,
+  rng: RngFn = defaultRng
+): CombatState {
+  if (state.status !== 'ongoing') return state;
+  const actor = state.heroes.find((h) => h.id === actorId);
+  if (!actor || actor.isDead) return state;
+
+  const logs = [...state.logs, `⏭ ${actor.name} ตั้งหลักรอจังหวะ (ข้ามเทิร์น)`].slice(-40);
+  return advanceTurn(
+    {
+      ...state,
+      logs,
+      lastFx: {
+        id: makeId('fx', rng),
+        actorId,
+        targetIds: [actorId],
+        kind: 'buff',
+        element: 'physical',
+        valueText: 'ตั้งหลัก',
       },
     },
     rng
@@ -987,11 +1208,10 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
       logs.push(`👣 ${enemy.name} ขยับเข้าใกล้แนวหน้า`);
       return advanceTurn({ ...state, enemies, logs: logs.slice(-40) }, rng);
     }
-    // Lone out-of-rank enemy performs a desperation attack so combat never stalls
     const eEff = getUnitEffectiveStats(enemy);
     const target = livingHeroes[0];
     const tEff = getUnitEffectiveStats(target);
-    const dmg = calculateDamage(eEff.atk, 0.75, tEff.def, 0, 1.0);
+    const dmg = calculateDamage(eEff.atk, 0.75, tEff.prot, 0, 1.0);
     logs.push(`⚔️ ${enemy.name} ใช้ [โจมตีฉุกเฉิน] ใส่ ${target.name} ${dmg} ดาเมจ`);
     const resDmg = applyDamageToUnit(target, dmg, rng, logs);
     heroes = compressRanks(heroes.map((h) => (h.id === target.id ? resDmg.unit : h)));
@@ -1013,7 +1233,6 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     );
   }
 
-  // Smarter AI: prefer a skill that can trigger Vaporize on a living hero in range
   let skill: MonsterSkillDef | undefined = usableSkills.find((s) => {
     if (s.targetScope === 'self' || s.element === 'physical') return false;
     const allowed = s.targetRanks ?? [1, 2, 3, 4];
@@ -1035,16 +1254,16 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
               ...e.buffs,
               {
                 id: makeId('ebuff', rng),
-                label: skill.name,
-                turns: skill.tauntTurns ?? 2,
-                taunt: Boolean(skill.tauntTurns),
-                defPct: skill.defPct,
+                label: skill!.name,
+                turns: skill!.tauntTurns ?? 2,
+                taunt: Boolean(skill!.tauntTurns),
+                protFlat: skill!.protFlat,
               },
             ],
           }
         : e
     );
-    logs.push(`🛡️ ${enemy.name} ใช้ [${skill.name}] เสริมเกราะและยั่วยุ!`);
+    logs.push(`🛡️ ${enemy.name} ใช้ [${skill.name}] เสริมเกราะ +${skill.protFlat ?? 15}% PROT!`);
     return advanceTurn(
       {
         ...state,
@@ -1056,45 +1275,53 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
           targetIds: [enemy.id],
           kind: 'buff',
           element: 'physical',
-          valueText: 'DEF+',
+          valueText: 'PROT+',
         },
       },
       rng
     );
   }
 
+  // Global Taunt enforcement: if ANY living hero is taunting, enemies MUST focus that Tank!
+  const globalTaunters = livingHeroes.filter((h) => h.buffs.some((b) => b.taunt));
+
   let targetHeroes: CombatUnit[] = [];
   if (skill.targetScope === 'enemy_all') {
     targetHeroes = livingHeroes;
   } else if (skill.targetScope === 'enemy_pair') {
-    const allowed = skill.targetRanks ?? [1, 2];
-    const inRange = livingHeroes.filter((h) => unitMatchesAnyRank(h, allowed));
-    targetHeroes = (inRange.length > 0 ? inRange : livingHeroes).slice(0, 2);
+    if (globalTaunters.length > 0) {
+      // Force pair attack to center on the Taunting Tank (and 1 adjacent ally if alive)
+      const taunter = pickRandom(globalTaunters, rng);
+      const tIdx = livingHeroes.findIndex((h) => h.id === taunter.id);
+      const neighbor = livingHeroes[tIdx + 1] ?? livingHeroes[tIdx - 1];
+      targetHeroes = neighbor ? [taunter, neighbor] : [taunter];
+    } else {
+      const allowed = skill.targetRanks ?? [1, 2];
+      const inRange = livingHeroes.filter((h) => unitMatchesAnyRank(h, allowed));
+      targetHeroes = (inRange.length > 0 ? inRange : livingHeroes).slice(0, 2);
+    }
   } else {
     const allowed = skill.targetRanks ?? [1, 2, 3, 4];
     const inRange = livingHeroes.filter((h) => unitMatchesAnyRank(h, allowed));
     const pool = inRange.length > 0 ? inRange : livingHeroes;
-    const taunters = pool.filter((h) => h.buffs.some((b) => b.taunt));
 
     let chosen: CombatUnit;
-    if (taunters.length > 0) {
-      chosen = pickRandom(taunters, rng);
+    if (globalTaunters.length > 0) {
+      // Always redirect single-target attacks onto a Taunting Tank regardless of Rank!
+      chosen = pickRandom(globalTaunters, rng);
     } else {
-      // Prioritize triggering Vaporize on an aura-primed hero first
       const vapTargets = pool.filter(
-        (h) => getVaporizeMultiplier(h.aura?.element ?? null, skill.element).triggered
+        (h) => getVaporizeMultiplier(h.aura?.element ?? null, skill!.element).triggered
       );
       if (vapTargets.length > 0) {
         chosen = vapTargets[0];
       } else if (rng() < 0.65) {
-        // Focus-fire lower-HP / vulnerable heroes if Tank is not taunting
         chosen = [...pool].sort((a, b) => a.hp - b.hp)[0];
       } else {
         chosen = pickRandom(pool, rng);
       }
     }
 
-    // Redirect if guarded by a living Tank
     const guardBuff = chosen.buffs.find((b) => b.guardedByHeroId);
     if (guardBuff?.guardedByHeroId) {
       const guardian = livingHeroes.find((h) => h.id === guardBuff.guardedByHeroId);
@@ -1108,6 +1335,8 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
 
   let maxDmg = 0;
   let vaporized = false;
+  let critAny = false;
+  let hitAny = false;
   let anyDied = false;
   let anyDD = false;
 
@@ -1116,6 +1345,14 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     if (!currentT || currentT.isDead) continue;
 
     const tEff = getUnitEffectiveStats(currentT);
+    const hitChance = calculateHitChance(skill.accuracy, eEff.accMod, tEff.dodge);
+    // Notice: if hero is at Death's Door with deterministic tests or normal rolls, still roll hit vs dodge
+    if (rng() * 100 >= hitChance) {
+      logs.push(`💨 ${currentT.name} หลบ [${skill.name}] ของ ${enemy.name} ได้! (DODGE)`);
+      continue;
+    }
+
+    hitAny = true;
     const res =
       skill.element === 'fire'
         ? tEff.fireRes
@@ -1123,7 +1360,11 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
           ? tEff.waterRes
           : 0;
     const vap = getVaporizeMultiplier(currentT.aura?.element ?? null, skill.element);
-    const dmg = calculateDamage(eEff.atk, skill.multiplier, tEff.def, res, vap.multiplier);
+    const isCrit = rng() * 100 < clamp(eEff.crit + (skill.critMod ?? 0), 0, 75);
+    if (isCrit) critAny = true;
+
+    const baseRoll = randInt(eEff.dmgMin, eEff.dmgMax, rng);
+    const dmg = calculateDamage(baseRoll, skill.multiplier, tEff.prot, res, vap.multiplier, 0, isCrit);
     maxDmg = Math.max(maxDmg, dmg);
 
     let nextAura = currentT.aura;
@@ -1135,9 +1376,9 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     }
 
     logs.push(
-      `${vap.triggered ? '💥 ศัตรูปิดคอมโบระเหย! ' : ''}${enemy.name} ใช้ [${skill.name}] ใส่ ${
-        currentT.name
-      } ${dmg} ดาเมจ`
+      `${vap.triggered ? '💥 ศัตรูปิดคอมโบระเหย! ' : ''}${isCrit ? '⚡ CRIT 2×! ' : ''}${
+        enemy.name
+      } ใช้ [${skill.name}] ใส่ ${currentT.name} ${dmg} ดาเมจ`
     );
 
     const resDmg = applyDamageToUnit({ ...currentT, aura: nextAura }, dmg, rng, logs);
@@ -1146,19 +1387,43 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     heroes = heroes.map((h) => (h.id === currentT.id ? resDmg.unit : h));
 
     if (!resDmg.unit.isDead && skill.push) {
-      heroes = pushUnitBack(heroes, currentT.id, skill.push);
+      const pushChance = clamp(85 - tEff.moveRes, 15, 90);
+      if (rng() * 100 < pushChance) {
+        heroes = pushUnitBack(heroes, currentT.id, skill.push);
+      }
     }
   }
 
   heroes = compressRanks(heroes);
-  const lastFx: CombatEventFX = {
-    id: makeId('fx', rng),
-    actorId: enemy.id,
-    targetIds: targetHeroes.map((t) => t.id),
-    kind: anyDied ? 'death' : anyDD ? 'deaths_door' : vaporized ? 'vaporize' : 'hit',
-    element: skill.element,
-    valueText: vaporized ? `ระเหย! -${maxDmg}` : `-${maxDmg}`,
-  };
+  const lastFx: CombatEventFX = !hitAny
+    ? {
+        id: makeId('fx', rng),
+        actorId: enemy.id,
+        targetIds: targetHeroes.map((t) => t.id),
+        kind: 'dodge',
+        element: skill.element,
+        valueText: 'DODGE!',
+      }
+    : {
+        id: makeId('fx', rng),
+        actorId: enemy.id,
+        targetIds: targetHeroes.map((t) => t.id),
+        kind: anyDied
+          ? 'death'
+          : anyDD
+            ? 'deaths_door'
+            : vaporized
+              ? 'vaporize'
+              : critAny
+                ? 'crit'
+                : 'hit',
+        element: skill.element,
+        valueText: vaporized
+          ? `ระเหย! -${maxDmg}`
+          : critAny
+            ? `CRIT! -${maxDmg}`
+            : `-${maxDmg}`,
+      };
 
   return advanceTurn(
     {

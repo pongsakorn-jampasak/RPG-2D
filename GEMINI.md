@@ -22,27 +22,28 @@
 - ตรวจสอบสภาพแวดล้อมเครื่องพัฒนา (มี Node.js & npm พร้อมใช้งาน) จึงเลือก **Electron + Vite + React + TypeScript** พร้อมแยก Pure Game Engine (`src/engine/`) ออกจาก UI
 - จัดทำและได้รับอนุมัติแผนงาน (`implementation_plan.md`) ก่อนเริ่มเขียนโค้ด
 
-### Phase 2: Implementation (`V0.5/` — รวมอัปเดต V0.5.1)
+### Phase 2: Implementation (`V0.5/` — รวมอัปเดต V0.5.1 – V0.5.5)
 - **Desktop Shell (`V0.5/electron/`):** `main.cjs` (หน้าต่าง PC `1280×800`, ปิด menu bar, โหลด Vite dev หรือ `dist/index.html`) และ `preload.cjs`
 - **Data-Driven Configs (`V0.5/src/types/`, `V0.5/src/data/`):**
-  - `game.ts` — Data Models รองรับการขยายเป็น V1 (`secondaryClassId: null`, Array-based classes/slots/elements) พร้อม `HeroRarity`, `HeroTraitId`, `RecruitCandidate`
-  - `classes.ts`, `skills.ts`, `traits.ts` — 3 อาชีพหลัก (แทงก์, นักเวท, หมอ) × 5 สกิล พร้อมระบบผสมสกิลข้ามธาตุอิสระ (*กำแพงไฟ + บอลน้ำ*), **3 ระดับความแรร์ตัวละคร (`Common / Rare / Epic`)** และ **10 นิสัยเฉพาะตัว** (เช่น *เรียนรู้ช้า `-25% EXP`*, *หัวไว `+25% EXP`*, *บ้าเลือด*, *ร่างยักษ์*, *นักล่าสมบัติ*)
-  - `items.ts` — อุปกรณ์ 3 ช่อง (อาวุธ/เกราะ/เครื่องประดับ), 3 ระดับ (Normal/Magic/Rare), 6 Affix Pools (Tier 1/2), ตีบวก `+1..+5`
-  - `monsters.ts`, `events.ts` — มอนสเตอร์ 5 ชนิด + มินิบอสชั้น 5 + บอสชั้น 10 (ขนาด 2 ช่อง) ปรับสมดุลให้ท้าทายขึ้น (+13% HP / +10% ATK-DEF ต่อชั้น, ชั้น 1 เริ่ม 3 ตัว, AI เล็งปิดคอมโบระเหยและโฟกัสแถวหลัง) และอีเวนต์ในห้อง 3 แบบ
+  - `game.ts` — Data Models รองรับการขยายเป็น V1 (`secondaryClassId: null`, Array-based classes/slots/elements) พร้อม 7 สเตตัสต่อสู้ (`MAX HP, DODGE, PROT%, SPD, ACC MOD, CRIT 2×, DMG min–max`), `HeroRarity`, `HeroTraitId`, `RecruitCandidate`, `parentSkillId`, `treePos`
+  - `classes.ts`, `skills.ts`, `traits.ts` — 3 อาชีพหลัก (แทงก์, นักเวท, หมอ) เริ่มต้นที่ **Node กายภาพแกนกลาง (`กระแทกโล่` / `หวดคทาเวท` / `ฟาดคทาแสง`)**, สเกลสกิล `LV.1 → LV.3` ครบทุกสกิล (`getScaledSkill`: +20% DMG/Heal, +4 ACC, +3% CRIT, เพิ่ม PROT%/Shield%/Duration และลด CD ที่ LV.3), **3 ระดับความแรร์ตัวละคร (`Common / Rare / Epic`)** และ **10 นิสัยเฉพาะตัว**
+  - `items.ts` — อุปกรณ์ 3 ช่อง (เริ่มต้นทุกตัวมีแค่อาวุธ ไม่มีเกราะ/ประดับ), 3 ระดับ (Normal/Magic/Rare), 9 Affix Pools (`DMG, MAX HP, PROT%, DODGE, SPD, ACC MOD, CRIT%, Fire Res, Water Res`), ตีบวก `+1..+5`
+  - `monsters.ts`, `events.ts` — มอนสเตอร์ 5 ชนิด + มินิบอสชั้น 5 + บอสชั้น 10 (ขนาด 2 ช่อง) มีครบ 7 สเตตัสและ `moveRes`, ปรับสมดุล CRIT ต้นเกม, AI เล็งปิดคอมโบระเหย/เคารพ Global Taunt และอีเวนต์ในห้อง 3 แบบ
 - **Pure Game Engine (`V0.5/src/engine/`, `V0.5/src/state/`):**
-  - `rng.ts`, `stats.ts` (คำนวณ Rarity + Traits + EXP/Gold modifier), `items.ts`, `combat.ts` (4v4 Rank 1–4, Push/Move, Cooldown, Ultimate, คอมโบ **ระเหย Vaporize 1.5× / 1.75×**, Death's Door & Deathblow Res decay, Smarter Enemy AI + ท่าโจมตีฉุกเฉินกัน AI ค้าง), `dungeon.ts` (10 ชั้น, Checkpoint ชั้น 5, **สวมใส่ของดรอปทันทีในหน้าหลังจบห้อง `equipRunBagItem`**, Retreat เก็บของ+EXP ครบ vs Party Wipe ลบตัวและของถาวร), `town.ts` (**บอร์ดรับสมัครฮีโร่ 4 คนพร้อมรีเฟรช**, จ้างมือใหม่ฟรีกัน Soft-lock, ตีบวก/ย่อย/ขาย, วิหารชุบชีวิตคง LV./EXP เดิม), `storage.ts` (Auto-save + JSON Schema Validation + Auto-migration เซฟ V0.5.0)
+  - `rng.ts` (session-salted unique ID), `stats.ts` (คำนวณ 7 สเตตัส + `getItemTotalStats`), `items.ts`, `combat.ts` (4v4 Rank 1–4, **Hit vs DODGE, PROT%, CRIT 2.0×, DMG min–max, Hover Forecast `previewSkillOnTarget`, Global Taunt**, ซ่อนเกจ Ultimate จนกว่าจะปลดล็อก, Death's Door + **`applyPassAction` ข้ามเทิร์นป้องกันค้าง 100%**), `dungeon.ts` (10 ชั้น, Checkpoint ชั้น 5, พักหายใจ `+12% HP` หลังจบห้อง, `equipRunBagItem` + `reorderRunPartyRank`), `town.ts` (เริ่มด้วยแทงก์ 1 ตัว + 300 ทอง + บอร์ดเริ่มต้นการันตีนักเวท/หมอ Common, เปลี่ยนชื่อ/ไล่ออก, Prerequisite ผังสกิล, จ้างฟรีฉุกเฉินกัน Soft-lock), `storage.ts` (Auto-save + JSON Schema Validation + Auto-migration `atk→dmg`, `def→prot`, `activeRun.combat` กัน NaN)
 - **PC UI & SVG Visuals (`V0.5/src/components/`, `V0.5/src/styles/main.css`):**
-  - `TopBar.tsx`, `ItemTooltip.tsx`, `Icons.tsx`, `UnitSprite.tsx` (แยกจุดสลับเป็น PNG Sprite ในอนาคต)
-  - เมือง 3 เมนู: `TownScreen.tsx`, `GuildPanel.tsx` (บอร์ดรับสมัครแสดงความแรร์และนิสัย), `ForgeShopPanel.tsx`, `TemplePanel.tsx`
-  - ดันเจี้ยน & สนามรบ 4v4: `DungeonScreen.tsx`, `CombatArena.tsx`, `EventModal.tsx`, `RunModals.tsx` (โซนสวมใส่อุปกรณ์ดรอปทันทีในหน้าหลังจบห้อง & Checkpoint)
+  - ธีม **Illuminated Obsidian Grimoire & Sunlit Brass** + พื้นหลังป่าแสงอรุณ SVG Diorama พร้อมลำแสง
+  - คอมโพเนนต์กลาง: **`HeroDetailModal.tsx` (หน้าต่างตัวละครสไตล์ Darkest Dungeon)**, **`ItemCompareCard.tsx`**, **`RankDots.tsx`**
+  - เมือง 3 เมนู: `TownScreen.tsx`, `GuildPanel.tsx`, **`SkillTreeView.tsx` (ผังสกิลรูปเพชรพร้อมพรีวิวการอัป LV.)**, `ForgeShopPanel.tsx`, `TemplePanel.tsx`
+  - ดันเจี้ยน & สนามรบ 4v4: `DungeonScreen.tsx`, **`CombatArena.tsx` (โชว์เฉพาะสกิลที่ปลดแล้ว + ป้าย Cooldown ชัดเจน + จุด Rank + Forecast HIT/CRIT/DMG + ปุ่มความเร็ว 1×/2× + สี Combat Log + ปุ่มข้ามเทิร์น)**, `EventModal.tsx`, **`RunModals.tsx` (3 แท็บหลังจบห้อง: กระเป๋า Drag & Drop เทียบของเก่า-ใหม่ / อัปสกิลกลางดัน / จัดแถว Rank 1–4)**
 
-### Phase 3: Testing & Verification (ผลการทดสอบจริงบน Windows PowerShell — V0.5.1)
+### Phase 3: Testing & Verification (ผลการทดสอบจริงบน Windows PowerShell — V0.5.5)
 
 | รายการทดสอบ | คำสั่งที่ใช้รัน | ผลลัพธ์ |
 | :--- | :--- | :--- |
-| **TypeScript Strict Check + Production Build** | `npm run build` (`tsc --noEmit && vite build`) | **PASSED** (0 errors, 53 modules, `dist/` พร้อมใช้) |
+| **TypeScript Strict Check + Production Build** | `npm run build` (`tsc --noEmit && vite build`) | **PASSED** (0 errors, 57 modules, `dist/` พร้อมใช้) |
 | **Electron Script Syntax Check** | `node --check electron/main.cjs; node --check electron/preload.cjs` | **PASSED** (exit code 0) |
-| **Unit & Integration Tests (Vitest)** | `npm test` (`vitest run`) | **PASSED — 6/6 files, 22/22 tests** |
+| **Unit & Integration Tests (Vitest)** | `npm test` (`vitest run`) | **PASSED — 6/6 files, 29/29 tests** |
 | **UI & E2E Tests (Playwright Headless)** | `npm run test:e2e` (`playwright test`) | **PASSED — 3/3 tests, 0 console/page errors** |
 
 **ชุดทดสอบที่ผ่านทั้งหมด:**

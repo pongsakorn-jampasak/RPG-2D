@@ -266,11 +266,24 @@ export function resolveCombatAftermath(state: GameState, rng: RngFn = defaultRng
     expEarned: run.bag.expEarned + expGain,
   };
 
+  // Post-room breather: surviving heroes recover +12% Max HP to keep early dungeon attrition fair
+  for (const h of livingHeroes) {
+    const stats = computeHeroStats(h);
+    const snap = nextSnapshots[h.id];
+    if (snap && !snap.isDead) {
+      const breather = Math.max(4, Math.round(stats.maxHp * 0.12));
+      nextSnapshots[h.id] = {
+        ...snap,
+        hp: clamp(snap.hp + breather, 1, stats.maxHp),
+      };
+    }
+  }
+
   const deadCount = Object.values(nextSnapshots).filter((s) => s.isDead).length;
   const rewardSummary = [
     `ชนะชั้นที่ ${run.currentFloor}! ได้รับ +${goldGain} ทอง${
       goldBonusPct > 0 ? ` (โบนัสนิสัย +${goldBonusPct}%)` : ''
-    }, +${shardsGain} หินตีบวก, พื้นฐาน +${expGain} EXP`,
+    }, +${shardsGain} หินตีบวก, พื้นฐาน +${expGain} EXP (พักหายใจ +12% HP)`,
     traitExpNotes.length > 0 ? `ผลจากนิสัย EXP: ${traitExpNotes.join(', ')}` : '',
     droppedItems.length > 0 ? `ดรอปอุปกรณ์: ${droppedItems.map((i) => i.name).join(', ')}` : '',
     phoenixTearsGain > 0 ? `ได้รับไอเทมหายาก: หยดน้ำตาฟีนิกซ์ +${phoenixTearsGain}!` : '',
@@ -335,6 +348,34 @@ export function resolveCombatAftermath(state: GameState, rng: RngFn = defaultRng
       combat: null,
       recentDrops: droppedItems,
       lastRoomSummary: rewardSummary,
+    },
+  };
+}
+
+export function reorderRunPartyRank(
+  state: GameState,
+  heroId: string,
+  direction: 'front' | 'back'
+): GameState {
+  const run = state.activeRun;
+  if (!run || (run.phase !== 'post_room' && run.phase !== 'checkpoint_choice')) return state;
+
+  const idx = run.partyHeroIds.indexOf(heroId);
+  if (idx === -1) return state;
+  const targetIdx = direction === 'front' ? idx - 1 : idx + 1;
+  if (targetIdx < 0 || targetIdx >= run.partyHeroIds.length) return state;
+
+  const nextRunParty = [...run.partyHeroIds];
+  const temp = nextRunParty[idx];
+  nextRunParty[idx] = nextRunParty[targetIdx];
+  nextRunParty[targetIdx] = temp;
+
+  return {
+    ...state,
+    partyIds: nextRunParty,
+    activeRun: {
+      ...run,
+      partyHeroIds: nextRunParty,
     },
   };
 }

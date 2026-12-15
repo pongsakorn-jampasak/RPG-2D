@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
 import { CLASS_ORDER, CLASSES } from '../../data/classes';
 import { EQUIPMENT_SLOTS, SLOT_LABELS } from '../../data/items';
-import { getSkillsByClass } from '../../data/skills';
 import { HERO_RARITIES, HERO_TRAITS } from '../../data/traits';
 import { canEquipItem } from '../../engine/items';
 import { computeHeroStats, getExpToNextLevel, MAX_HERO_LEVEL } from '../../engine/stats';
-import { MAX_SKILL_LEVEL, RECRUIT_REFRESH_COST } from '../../engine/town';
+import { needsEmergencyFreeRecruit, RECRUIT_REFRESH_COST } from '../../engine/town';
 import { useGame } from '../../state/gameStore';
+import { HeroDetailModal } from '../common/HeroDetailModal';
 import { ItemCard } from '../common/ItemTooltip';
-import { ElementIcon } from '../visuals/Icons';
 import { UnitSprite } from '../visuals/UnitSprite';
+import { SkillTreeView } from './SkillTreeView';
+
+type InspectorSubTab = 'skills' | 'gear';
 
 export const GuildPanel: React.FC = () => {
   const { state, dispatch } = useGame();
@@ -17,10 +19,12 @@ export const GuildPanel: React.FC = () => {
   const [selectedHeroId, setSelectedHeroId] = useState<string>(
     () => state.partyIds[0] ?? livingRoster[0]?.id ?? ''
   );
+  const [inspectorTab, setInspectorTab] = useState<InspectorSubTab>('skills');
+  const [modalHeroId, setModalHeroId] = useState<string | null>(null);
 
   const selectedHero =
     livingRoster.find((h) => h.id === selectedHeroId) ?? livingRoster[0] ?? null;
-  const needsEmergencyRecruit = livingRoster.length < 4;
+  const isEmergency = needsEmergencyFreeRecruit(state);
 
   const partyHeroes = state.partyIds
     .map((id) => livingRoster.find((h) => h.id === id))
@@ -28,12 +32,12 @@ export const GuildPanel: React.FC = () => {
 
   return (
     <div className="guild-grid">
-      {/* Left column: Active Party Rank 1-4 + Guild Recruit Board + Roster */}
+      {/* Left column: Party Formation + Recruit Board + Roster */}
       <div className="panel-column">
-        <div className="panel-block">
+        <div className="panel-block ornate-panel">
           <div className="panel-head">
-            <h2>จัดแถวปาร์ตี้ 4 คน (Rank 1 หน้าสุด — Rank 4 หลังสุด)</h2>
-            <span className="muted-tag">{partyHeroes.length} / 4 คน</span>
+            <h2>แถวปาร์ตี้ 4 ตำแหน่ง (Rank 1 หน้าสุด — Rank 4 หลังสุด)</h2>
+            <span className="gold-counter">{partyHeroes.length} / 4 คน</span>
           </div>
 
           <div className="party-rank-strip" data-testid="party-rank-strip">
@@ -43,8 +47,9 @@ export const GuildPanel: React.FC = () => {
               if (!hero) {
                 return (
                   <div key={rank} className="rank-slot rank-slot-empty">
-                    <span className="rank-pill">Rank {rank}</span>
-                    <span className="muted-text">ช่องว่าง</span>
+                    <span className="rank-pill">R{rank}</span>
+                    <span className="empty-diamond">◇</span>
+                    <span className="muted-text">ว่าง · จ้างเพิ่ม</span>
                   </div>
                 );
               }
@@ -66,7 +71,7 @@ export const GuildPanel: React.FC = () => {
                       {rarityCfg.label}
                     </span>
                   </div>
-                  <UnitSprite kind="hero" classId={hero.primaryClassId} size={60} />
+                  <UnitSprite kind="hero" classId={hero.primaryClassId} size={58} />
                   <div className="rank-hero-name">{hero.name}</div>
                   <div className="rank-hero-class" style={{ color: cls.accentColor }}>
                     {cls.name} · LV.{hero.level}
@@ -74,7 +79,7 @@ export const GuildPanel: React.FC = () => {
                   <div className="rank-controls">
                     <button
                       type="button"
-                      className="btn btn-xs btn-ghost"
+                      className="btn btn-xs btn-ghost rank-move-btn"
                       disabled={idx === 0}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -82,11 +87,11 @@ export const GuildPanel: React.FC = () => {
                       }}
                       title="เลื่อนไปข้างหน้า"
                     >
-                      ◀ หน้า
+                      ◀
                     </button>
                     <button
                       type="button"
-                      className="btn btn-xs btn-ghost"
+                      className="btn btn-xs btn-ghost rank-move-btn"
                       disabled={idx === partyHeroes.length - 1}
                       onClick={(e) => {
                         e.stopPropagation();
@@ -94,7 +99,7 @@ export const GuildPanel: React.FC = () => {
                       }}
                       title="เลื่อนไปข้างหลัง"
                     >
-                      หลัง ▶
+                      ▶
                     </button>
                   </div>
                 </div>
@@ -103,10 +108,10 @@ export const GuildPanel: React.FC = () => {
           </div>
         </div>
 
-        {/* Guild Recruit Board with Rarity & Personality Traits */}
-        <div className="panel-block" data-testid="recruit-board">
+        {/* Guild Recruit Board */}
+        <div className="panel-block ornate-panel" data-testid="recruit-board">
           <div className="panel-head">
-            <h2>บอร์ดรับสมัครฮีโร่ (ความแรร์ & นิสัยเฉพาะตัว)</h2>
+            <h2>บอร์ดรับสมัครฮีโร่ (เลือกซื้อจัดปาร์ตี้)</h2>
             <button
               type="button"
               className="btn btn-xs btn-secondary"
@@ -114,13 +119,13 @@ export const GuildPanel: React.FC = () => {
               onClick={() => dispatch({ type: 'REFRESH_RECRUIT_BOARD' })}
               data-testid="btn-refresh-board"
             >
-              รีเฟรชรายชื่อ ({RECRUIT_REFRESH_COST} ทอง)
+              รีเฟรชรายชื่อ ({RECRUIT_REFRESH_COST}G)
             </button>
           </div>
 
-          {needsEmergencyRecruit && (
+          {isEmergency && (
             <div className="emergency-recruit-bar" data-testid="emergency-recruit-bar">
-              <span>ทีมไม่ครบ 4 คน — จ้างมือใหม่ Common LV.1 ฟรี (กันเกมตัน):</span>
+              <span>กองทุนกิลด์ฉุกเฉิน — จ้างมือใหม่ Common LV.1 ฟรี (กันเกมตัน):</span>
               <div className="recruit-row-inline">
                 {CLASS_ORDER.map((cid) => (
                   <button
@@ -147,7 +152,7 @@ export const GuildPanel: React.FC = () => {
                 const cls = CLASSES[cand.classId];
                 const rarityCfg = HERO_RARITIES[cand.rarity];
                 const effectiveCost =
-                  needsEmergencyRecruit && cand.rarity === 'common' ? 0 : cand.cost;
+                  isEmergency && cand.rarity === 'common' ? 0 : cand.cost;
                 return (
                   <div
                     key={cand.id}
@@ -165,8 +170,8 @@ export const GuildPanel: React.FC = () => {
                     </div>
                     <div className="recruit-card-bonus">
                       {cand.rarity === 'common'
-                        ? 'Base Stats ปกติ'
-                        : `Base Stats +${Math.round((rarityCfg.statScale - 1) * 100)}%, +${rarityCfg.bonusSpeed} Speed`}
+                        ? 'Base Stats ปกติ · อาวุธเริ่มต้น 1 ชิ้น'
+                        : `Base Stats +${Math.round((rarityCfg.statScale - 1) * 100)}%, +${rarityCfg.bonusSpeed} SPD`}
                     </div>
                     <div className="trait-pills-row">
                       {cand.traits.map((tId) => {
@@ -200,7 +205,7 @@ export const GuildPanel: React.FC = () => {
           )}
         </div>
 
-        <div className="panel-block">
+        <div className="panel-block ornate-panel">
           <div className="panel-head">
             <h2>คลังฮีโร่ในกิลด์ (Roster)</h2>
             <span className="muted-tag">{livingRoster.length} คนพร้อมสู้</span>
@@ -233,7 +238,7 @@ export const GuildPanel: React.FC = () => {
                       </span>
                     ))}
                     {hero.skillPoints > 0 && (
-                      <span className="sp-badge">+{hero.skillPoints} แต้ม</span>
+                      <span className="sp-badge">+{hero.skillPoints} SP</span>
                     )}
                   </div>
                   <button
@@ -254,15 +259,14 @@ export const GuildPanel: React.FC = () => {
         </div>
       </div>
 
-      {/* Right column: Selected Hero Inspector (Stats + Traits + Skills + 3 Equipment Slots) */}
+      {/* Right column: Selected Hero Grimoire Sheet (Stats + Diamond Skill Tree / 3-Slot Gear) */}
       <div className="panel-column">
         {selectedHero ? (
-          <div className="panel-block hero-inspector" data-testid="hero-inspector">
+          <div className="panel-block ornate-panel hero-inspector" data-testid="hero-inspector">
             {(() => {
               const stats = computeHeroStats(selectedHero);
               const cls = CLASSES[selectedHero.primaryClassId];
               const rarityCfg = HERO_RARITIES[selectedHero.rarity ?? 'common'];
-              const classSkills = getSkillsByClass(selectedHero.primaryClassId);
               const equippableStash = state.stash.filter((item) =>
                 canEquipItem(selectedHero.primaryClassId, item)
               );
@@ -271,7 +275,9 @@ export const GuildPanel: React.FC = () => {
                 <>
                   <div className="inspector-head">
                     <div className="inspector-identity">
-                      <UnitSprite kind="hero" classId={selectedHero.primaryClassId} size={72} />
+                      <div className="portrait-medallion">
+                        <UnitSprite kind="hero" classId={selectedHero.primaryClassId} size={68} />
+                      </div>
                       <div>
                         <div className="inspector-name-row">
                           <h2>
@@ -285,6 +291,14 @@ export const GuildPanel: React.FC = () => {
                           >
                             {rarityCfg.label}
                           </span>
+                          <button
+                            type="button"
+                            className="btn btn-xs btn-secondary"
+                            onClick={() => setModalHeroId(selectedHero.id)}
+                            data-testid="btn-open-hero-sheet"
+                          >
+                            🔍 ดูข้อมูลตัวละคร
+                          </button>
                         </div>
                         <p className="muted-text">{cls.role}</p>
                         <div className="exp-line">
@@ -294,9 +308,6 @@ export const GuildPanel: React.FC = () => {
                               ? ` · EXP ${selectedHero.exp}/${getExpToNextLevel(selectedHero.level)}`
                               : ' · MAX'}
                           </span>
-                          <strong className="sp-highlight" data-testid="selected-hero-sp">
-                            แต้มสกิลคงเหลือ: {selectedHero.skillPoints}
-                          </strong>
                         </div>
                         <div className="trait-pills-row" data-testid="selected-hero-traits">
                           {selectedHero.traits.length === 0 ? (
@@ -316,144 +327,129 @@ export const GuildPanel: React.FC = () => {
                     </div>
 
                     <div className="stats-summary-grid">
-                      <div><span>Max HP</span><strong>{stats.maxHp}</strong></div>
-                      <div><span>ATK</span><strong>{stats.atk}</strong></div>
-                      <div><span>DEF</span><strong>{stats.def}</strong></div>
-                      <div><span>Speed</span><strong>{stats.speed}</strong></div>
-                      <div><span>ต้านไฟ</span><strong>{stats.fireRes}%</strong></div>
-                      <div><span>ต้านน้ำ</span><strong>{stats.waterRes}%</strong></div>
+                      <div><span>MAX HP</span><strong>{stats.maxHp}</strong></div>
+                      <div><span>DMG</span><strong>{stats.dmgMin}–{stats.dmgMax}</strong></div>
+                      <div><span>PROT</span><strong>{stats.prot}%</strong></div>
+                      <div><span>DODGE</span><strong>{stats.dodge}</strong></div>
+                      <div><span>SPD</span><strong>{stats.speed}</strong></div>
+                      <div><span>ACC / CRIT</span><strong>+{stats.accMod} / {stats.crit}%</strong></div>
                     </div>
                   </div>
 
-                  {/* Skill Mixing Section */}
-                  <div className="sub-section">
-                    <h3>สกิลอาชีพ (ปลดล็อก/อัปขั้นผสมข้ามธาตุได้อย่างอิสระ)</h3>
-                    <div className="skills-list">
-                      {classSkills.map((skill) => {
-                        const lv = selectedHero.skillLevels[skill.id] ?? 0;
-                        const canUpgrade =
-                          selectedHero.skillPoints > 0 && lv < MAX_SKILL_LEVEL;
-                        return (
-                          <div key={skill.id} className={`skill-row ${lv === 0 ? 'is-locked' : ''}`}>
-                            <div className="skill-row-main">
-                              <div className="skill-title-line">
-                                <ElementIcon element={skill.element} size={15} />
-                                <strong>{skill.name}</strong>
-                                <span className="muted-tag">
-                                  {lv === 0 ? 'ยังไม่ปลดล็อก' : `LV.${lv}/${MAX_SKILL_LEVEL}`}
-                                </span>
-                                <span className="muted-tag">
-                                  Rank {skill.launchRanks.join(',')} ·{' '}
-                                  {skill.kind === 'ultimate'
-                                    ? 'Ultimate 100%'
-                                    : `CD ${skill.cooldown}`}
-                                </span>
-                              </div>
-                              <p className="skill-desc">{skill.description}</p>
+                  {/* Inspector Sub-Tabs: Skill Constellation vs 3-Slot Equipment */}
+                  <div className="inspector-subtabs">
+                    <button
+                      type="button"
+                      className={`subtab-btn ${inspectorTab === 'skills' ? 'is-active' : ''}`}
+                      onClick={() => setInspectorTab('skills')}
+                      data-testid="subtab-skills"
+                    >
+                      ✦ ผังสกิลธาตุ (Skill Tree) {selectedHero.skillPoints > 0 ? `· +${selectedHero.skillPoints} SP` : ''}
+                    </button>
+                    <button
+                      type="button"
+                      className={`subtab-btn ${inspectorTab === 'gear' ? 'is-active' : ''}`}
+                      onClick={() => setInspectorTab('gear')}
+                      data-testid="subtab-gear"
+                    >
+                      ⚔ อุปกรณ์สวมใส่ 3 ช่อง {equippableStash.length > 0 ? `(${equippableStash.length} ในคลัง)` : ''}
+                    </button>
+                  </div>
+
+                  {inspectorTab === 'skills' ? (
+                    <SkillTreeView
+                      hero={selectedHero}
+                      onUpgradeSkill={(skillId) =>
+                        dispatch({
+                          type: 'UPGRADE_SKILL',
+                          heroId: selectedHero.id,
+                          skillId,
+                        })
+                      }
+                    />
+                  ) : (
+                    <div className="sub-section" data-testid="hero-gear-section">
+                      <h3>อุปกรณ์สวมใส่ 3 ช่อง (เริ่มต้นมีแค่อาวุธ — เกราะและประดับหาจากดันเจี้ยน)</h3>
+                      <div className="equip-slots-grid">
+                        {EQUIPMENT_SLOTS.map((slot) => {
+                          const item = selectedHero.equipment[slot];
+                          return (
+                            <div key={slot} className="equip-slot-box">
+                              <div className="equip-slot-label">{SLOT_LABELS[slot]}</div>
+                              {item ? (
+                                <ItemCard
+                                  item={item}
+                                  compact
+                                  actions={
+                                    <button
+                                      type="button"
+                                      className="btn btn-xs btn-ghost"
+                                      onClick={() =>
+                                        dispatch({
+                                          type: 'UNEQUIP_ITEM',
+                                          heroId: selectedHero.id,
+                                          slot,
+                                        })
+                                      }
+                                    >
+                                      ถอดเก็บคลัง
+                                    </button>
+                                  }
+                                />
+                              ) : (
+                                <div className="empty-slot-placeholder">ยังไม่ได้สวมใส่</div>
+                              )}
                             </div>
-                            <button
-                              type="button"
-                              className="btn btn-xs btn-gold"
-                              disabled={!canUpgrade}
-                              onClick={() =>
-                                dispatch({
-                                  type: 'UPGRADE_SKILL',
-                                  heroId: selectedHero.id,
-                                  skillId: skill.id,
-                                })
-                              }
-                              data-testid={`btn-upgrade-skill-${skill.id}`}
-                            >
-                              {lv === 0
-                                ? 'ปลดล็อก (1 แต้ม)'
-                                : lv >= MAX_SKILL_LEVEL
-                                  ? 'เต็ม'
-                                  : 'อัปขั้น (1 แต้ม)'}
-                            </button>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
+                          );
+                        })}
+                      </div>
 
-                  {/* 3 Equipment Slots */}
-                  <div className="sub-section">
-                    <h3>อุปกรณ์สวมใส่ 3 ช่อง (PoE-Lite)</h3>
-                    <div className="equip-slots-grid">
-                      {EQUIPMENT_SLOTS.map((slot) => {
-                        const item = selectedHero.equipment[slot];
-                        return (
-                          <div key={slot} className="equip-slot-box">
-                            <div className="equip-slot-label">{SLOT_LABELS[slot]}</div>
-                            {item ? (
+                      {equippableStash.length > 0 && (
+                        <div className="quick-equip-block">
+                          <h4>สวมใส่จากคลังเมือง ({equippableStash.length} ชิ้นที่ใช้ได้)</h4>
+                          <div className="stash-mini-grid">
+                            {equippableStash.map((item) => (
                               <ItemCard
+                                key={item.id}
                                 item={item}
                                 compact
                                 actions={
                                   <button
                                     type="button"
-                                    className="btn btn-xs btn-ghost"
+                                    className="btn btn-xs btn-primary"
                                     onClick={() =>
                                       dispatch({
-                                        type: 'UNEQUIP_ITEM',
+                                        type: 'EQUIP_ITEM',
                                         heroId: selectedHero.id,
-                                        slot,
+                                        itemId: item.id,
                                       })
                                     }
+                                    data-testid={`btn-equip-${item.id}`}
                                   >
-                                    ถอดเก็บคลัง
+                                    สวมใส่ให้ {selectedHero.name}
                                   </button>
                                 }
                               />
-                            ) : (
-                              <div className="empty-slot-placeholder">ยังไม่ได้สวมใส่</div>
-                            )}
+                            ))}
                           </div>
-                        );
-                      })}
-                    </div>
-
-                    {equippableStash.length > 0 && (
-                      <div className="quick-equip-block">
-                        <h4>สวมใส่จากคลังเมือง ({equippableStash.length} ชิ้นที่ใช้ได้)</h4>
-                        <div className="stash-mini-grid">
-                          {equippableStash.map((item) => (
-                            <ItemCard
-                              key={item.id}
-                              item={item}
-                              compact
-                              actions={
-                                <button
-                                  type="button"
-                                  className="btn btn-xs btn-primary"
-                                  onClick={() =>
-                                    dispatch({
-                                      type: 'EQUIP_ITEM',
-                                      heroId: selectedHero.id,
-                                      itemId: item.id,
-                                    })
-                                  }
-                                  data-testid={`btn-equip-${item.id}`}
-                                >
-                                  สวมใส่ให้ {selectedHero.name}
-                                </button>
-                              }
-                            />
-                          ))}
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  )}
                 </>
               );
             })()}
           </div>
         ) : (
-          <div className="panel-block empty-state">
+          <div className="panel-block ornate-panel empty-state">
             <p>ไม่มีฮีโร่ที่ยังมีชีวิต กรุณาจ้างฮีโร่มือใหม่ฟรีทางซ้ายมือ</p>
           </div>
         )}
       </div>
+
+      {modalHeroId && (
+        <HeroDetailModal heroId={modalHeroId} onClose={() => setModalHeroId(null)} />
+      )}
     </div>
   );
 };

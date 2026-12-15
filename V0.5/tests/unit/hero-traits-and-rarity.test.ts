@@ -1,15 +1,74 @@
 import { describe, expect, it } from 'vitest';
+import { getRootSkillId, getSkillsByClass } from '../../src/data/skills';
 import { createSeededRng } from '../../src/engine/rng';
 import { applyExpToHero, computeHeroStats, getPartyGoldBonusPct } from '../../src/engine/stats';
 import {
   createHero,
   createInitialGameState,
+  dismissHeroFromGuild,
   hireCandidateFromBoard,
   RECRUIT_REFRESH_COST,
   refreshRecruitBoard,
+  renameHeroInTown,
+  upgradeHeroSkill,
 } from '../../src/engine/town';
 
-describe('Hero Rarity, Personality Traits & Guild Recruit Board', () => {
+describe('Starter Rules, Hero Rarity, Personality Traits, Skill Tree & Recruit Board', () => {
+  it('starts a new game with ONLY 1 Tank + 300 Gold, weapon-only gear (no armor), and physical root skill only', () => {
+    const rng = createSeededRng(11);
+    const state = createInitialGameState(rng);
+
+    expect(state.roster).toHaveLength(1);
+    expect(state.partyIds).toHaveLength(1);
+    expect(state.roster[0].primaryClassId).toBe('tank');
+    expect(state.gold).toBe(300);
+    expect(state.stash).toHaveLength(0);
+    // Starter board guarantees affordable Common Mage & Common Healer
+    expect(
+      state.recruitBoard.some((c) => c.classId === 'mage' && c.rarity === 'common' && c.cost === 45)
+    ).toBe(true);
+    expect(
+      state.recruitBoard.some((c) => c.classId === 'healer' && c.rarity === 'common' && c.cost === 45)
+    ).toBe(true);
+
+    // Weapon only, NO armor, NO accessory for every class
+    for (const cid of ['tank', 'mage', 'healer'] as const) {
+      const hero = createHero(cid, undefined, rng);
+      expect(hero.equipment.weapon).not.toBeNull();
+      expect(hero.equipment.armor).toBeNull();
+      expect(hero.equipment.accessory).toBeNull();
+
+      // Only the center physical root skill is unlocked at LV.1
+      const unlocked = getSkillsByClass(cid).filter((s) => (hero.skillLevels[s.id] ?? 0) >= 1);
+      expect(unlocked).toHaveLength(1);
+      expect(unlocked[0].id).toBe(getRootSkillId(cid));
+      expect(unlocked[0].element).toBe('physical');
+    }
+  });
+
+  it('enforces center-outward skill tree prerequisites while allowing free dual-element branching', () => {
+    const rng = createSeededRng(12);
+    let state = createInitialGameState(rng);
+    const mage = createHero('mage', 'ไลรา', rng);
+    mage.skillPoints = 3;
+    state = { ...state, roster: [...state.roster, mage] };
+
+    // Cannot unlock Fire Wall directly before Fire Bolt
+    const blocked = upgradeHeroSkill(state, mage.id, 'fire_wall');
+    expect(blocked.roster.find((h) => h.id === mage.id)!.skillLevels['fire_wall']).toBe(0);
+
+    // Unlock Fire Bolt (from center arcane_strike) -> Fire Wall -> AND Water Ball (dual-element!)
+    state = upgradeHeroSkill(state, mage.id, 'fire_bolt');
+    state = upgradeHeroSkill(state, mage.id, 'fire_wall');
+    state = upgradeHeroSkill(state, mage.id, 'water_ball');
+
+    const updated = state.roster.find((h) => h.id === mage.id)!;
+    expect(updated.skillLevels['arcane_strike']).toBe(1);
+    expect(updated.skillLevels['fire_bolt']).toBe(1);
+    expect(updated.skillLevels['fire_wall']).toBe(1);
+    expect(updated.skillLevels['water_ball']).toBe(1);
+    expect(updated.skillPoints).toBe(0);
+  });
   it('scales base stats cleanly by Hero Rarity (Common < Rare < Epic)', () => {
     const common = createHero('tank', 'C', createSeededRng(1), { rarity: 'common', traits: [] });
     const rare = createHero('tank', 'R', createSeededRng(1), { rarity: 'rare', traits: [] });
@@ -70,11 +129,26 @@ describe('Hero Rarity, Personality Traits & Guild Recruit Board', () => {
     const sGreedy = computeHeroStats(greedy);
 
     expect(sReck.atk).toBeGreaterThan(sBase.atk);
-    expect(sReck.def).toBeLessThan(sBase.def);
+    expect(sReck.crit).toBeGreaterThan(sBase.crit);
+    expect(sReck.prot).toBeLessThan(sBase.prot);
     expect(sSturdy.maxHp).toBeGreaterThan(sBase.maxHp);
     expect(sSturdy.speed).toBe(sBase.speed - 1);
     expect(sGreedy.fireRes).toBe(-10);
     expect(getPartyGoldBonusPct([base, greedy])).toBe(20);
+  });
+
+  it('supports renaming and dismissing heroes (returning equipped gear to Town Stash)', () => {
+    const rng = createSeededRng(77);
+    let state = createInitialGameState(rng);
+    const heroId = state.roster[0].id;
+    const weaponId = state.roster[0].equipment.weapon!.id;
+
+    state = renameHeroInTown(state, heroId, 'อัศวินแสงอรุณ');
+    expect(state.roster[0].name).toBe('อัศวินแสงอรุณ');
+
+    state = dismissHeroFromGuild(state, heroId);
+    expect(state.roster).toHaveLength(0);
+    expect(state.stash.some((i) => i.id === weaponId)).toBe(true);
   });
 
   it('generates 4 Recruit Board candidates, allows hiring with preserved rarity/traits, and refreshes for 20G', () => {

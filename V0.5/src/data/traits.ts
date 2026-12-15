@@ -3,8 +3,9 @@ import type { HeroRarity, HeroTraitDef, HeroTraitId } from '../types/game';
 export interface HeroRarityConfig {
   id: HeroRarity;
   label: string;
-  statScale: number; // multiplier on class base HP/ATK/DEF
+  statScale: number;
   bonusSpeed: number;
+  bonusCrit: number;
   recruitCost: number;
   traitCount: [number, number];
 }
@@ -15,6 +16,7 @@ export const HERO_RARITIES: Record<HeroRarity, HeroRarityConfig> = {
     label: 'Common',
     statScale: 1.0,
     bonusSpeed: 0,
+    bonusCrit: 0,
     recruitCost: 45,
     traitCount: [1, 1],
   },
@@ -23,6 +25,7 @@ export const HERO_RARITIES: Record<HeroRarity, HeroRarityConfig> = {
     label: 'Rare',
     statScale: 1.12,
     bonusSpeed: 1,
+    bonusCrit: 3,
     recruitCost: 110,
     traitCount: [1, 2],
   },
@@ -31,6 +34,7 @@ export const HERO_RARITIES: Record<HeroRarity, HeroRarityConfig> = {
     label: 'Epic',
     statScale: 1.25,
     bonusSpeed: 2,
+    bonusCrit: 6,
     recruitCost: 220,
     traitCount: [2, 2],
   },
@@ -48,22 +52,25 @@ export const HERO_TRAITS: Record<HeroTraitId, HeroTraitDef> = {
     id: 'steadfast',
     name: 'จิตใจมั่นคง',
     polarity: 'positive',
-    summary: 'ต้านทาน Deathblow +15%',
+    summary: 'ต้าน Deathblow +15%, PROT +4%',
     deathblowResFlat: 15,
+    protFlat: 4,
   },
   fireborn: {
     id: 'fireborn',
     name: 'ต้านเพลิงโดยกำเนิด',
     polarity: 'positive',
-    summary: 'ต้านไฟ +18%',
+    summary: 'ต้านไฟ +18%, CRIT +3%',
     fireResFlat: 18,
+    critFlat: 3,
   },
   tideblessed: {
     id: 'tideblessed',
     name: 'สายน้ำเอื้ออาทร',
     polarity: 'positive',
-    summary: 'ต้านน้ำ +18%',
+    summary: 'ต้านน้ำ +18%, DODGE +5',
     waterResFlat: 18,
+    dodgeFlat: 5,
   },
   slow_learner: {
     id: 'slow_learner',
@@ -76,31 +83,35 @@ export const HERO_TRAITS: Record<HeroTraitId, HeroTraitDef> = {
     id: 'timid',
     name: 'ขี้ขลาด',
     polarity: 'negative',
-    summary: 'ATK -10%, ต้าน Deathblow -15%',
+    summary: 'DMG -10%, ACC -5, ต้าน Deathblow -15%',
     atkPct: -10,
+    accModFlat: -5,
     deathblowResFlat: -15,
   },
   sluggish: {
     id: 'sluggish',
     name: 'เชื่องช้า',
     polarity: 'negative',
-    summary: 'Speed -2',
+    summary: 'SPD -2, DODGE -4',
     speedFlat: -2,
+    dodgeFlat: -4,
   },
   reckless: {
     id: 'reckless',
     name: 'บ้าเลือด',
     polarity: 'tradeoff',
-    summary: 'ATK +18%, DEF -15%',
+    summary: 'DMG +18%, CRIT +5%, PROT -8%',
     atkPct: 18,
-    defPct: -15,
+    critFlat: 5,
+    protFlat: -8,
   },
   sturdy: {
     id: 'sturdy',
     name: 'ร่างยักษ์',
     polarity: 'tradeoff',
-    summary: 'Max HP +20%, Speed -1',
+    summary: 'MAX HP +20%, PROT +5%, SPD -1',
     maxHpPct: 20,
+    protFlat: 5,
     speedFlat: -1,
   },
   greedy: {

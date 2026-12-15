@@ -11,16 +11,27 @@ import {
 import { generateEquipment } from '../../src/engine/items';
 import { createSeededRng } from '../../src/engine/rng';
 import { computeHeroStats } from '../../src/engine/stats';
-import { createInitialGameState, upgradeHeroSkill } from '../../src/engine/town';
+import { createHero, createInitialGameState, upgradeHeroSkill } from '../../src/engine/town';
 
 describe('Integration: V0.5 10-Floor Progression, Events, Checkpoint 5 & Boss Floor 10', () => {
   it('supports free skill mixing, resolves all 3 room events, unlocks Checkpoint 5, and clears Boss Floor 10', () => {
     const rng = createSeededRng(12345);
     let state = createInitialGameState(rng);
 
-    // 1. Mage unlocks Fire Wall while already owning Water Ball
-    const mage = state.roster.find((h) => h.primaryClassId === 'mage')!;
+    // Add Mage (with 3 SP) and Healer to test full party progression & healer event
+    const mage = createHero('mage', 'ไลรา', rng);
+    mage.skillPoints = 3;
+    const healer = createHero('healer', 'ไอริส', rng);
+    state = {
+      ...state,
+      roster: [...state.roster, mage, healer],
+      partyIds: [...state.partyIds, mage.id, healer.id],
+    };
+
+    // 1. Mage unlocks Fire Bolt -> Fire Wall AND Water Ball outward from physical center
+    state = upgradeHeroSkill(state, mage.id, 'fire_bolt');
     state = upgradeHeroSkill(state, mage.id, 'fire_wall');
+    state = upgradeHeroSkill(state, mage.id, 'water_ball');
     const updatedMage = state.roster.find((h) => h.id === mage.id)!;
     expect(updatedMage.skillLevels['fire_wall']).toBe(1);
     expect(updatedMage.skillLevels['water_ball']).toBe(1);
@@ -112,34 +123,36 @@ describe('Integration: V0.5 10-Floor Progression, Events, Checkpoint 5 & Boss Fl
     const rng = createSeededRng(65432);
     let state = createInitialGameState(rng);
     const tank = state.roster[0];
-    const oldArmorId = tank.equipment.armor!.id;
+    // Starter hero has NO armor initially
+    expect(tank.equipment.armor).toBeNull();
     const oldMaxHp = computeHeroStats(tank).maxHp;
 
     state = startDungeonRun(state, 1, rng);
-    const rareArmor = generateEquipment(8, {
-      forcedRarity: 'rare',
-      forcedSlot: 'armor',
-      rng,
-    });
+    const armor1 = generateEquipment(4, { forcedRarity: 'magic', forcedSlot: 'armor', rng });
+    const armor2 = generateEquipment(8, { forcedRarity: 'rare', forcedSlot: 'armor', rng });
 
-    // Put run in post_room with dropped rare armor in bag & recentDrops
+    // Put run in post_room with dropped armors in bag & recentDrops
     state = {
       ...state,
       activeRun: {
         ...state.activeRun!,
         phase: 'post_room',
         combat: null,
-        bag: { ...state.activeRun!.bag, items: [rareArmor] },
-        recentDrops: [rareArmor],
+        bag: { ...state.activeRun!.bag, items: [armor1, armor2] },
+        recentDrops: [armor1, armor2],
       },
     };
 
-    state = equipRunBagItem(state, tank.id, rareArmor.id);
+    // First equip fills empty armor slot
+    state = equipRunBagItem(state, tank.id, armor1.id);
+    expect(state.roster.find((h) => h.id === tank.id)!.equipment.armor?.id).toBe(armor1.id);
 
+    // Second equip swaps armor1 back to run bag and equips armor2!
+    state = equipRunBagItem(state, tank.id, armor2.id);
     const updatedTank = state.roster.find((h) => h.id === tank.id)!;
-    expect(updatedTank.equipment.armor?.id).toBe(rareArmor.id);
-    expect(state.activeRun!.bag.items.some((i) => i.id === oldArmorId)).toBe(true);
-    expect(state.activeRun!.bag.items.some((i) => i.id === rareArmor.id)).toBe(false);
+    expect(updatedTank.equipment.armor?.id).toBe(armor2.id);
+    expect(state.activeRun!.bag.items.some((i) => i.id === armor1.id)).toBe(true);
+    expect(state.activeRun!.bag.items.some((i) => i.id === armor2.id)).toBe(false);
     expect(computeHeroStats(updatedTank).maxHp).toBeGreaterThan(oldMaxHp);
     expect(state.activeRun!.heroSnapshots[tank.id].hp).toBeGreaterThan(oldMaxHp);
   });

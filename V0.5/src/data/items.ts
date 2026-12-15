@@ -15,12 +15,15 @@ export const RARITY_LABELS: Record<ItemRarity, string> = {
 };
 
 export const AFFIX_LABELS: Record<AffixStat, { label: string; suffix: string }> = {
-  atk: { label: 'ATK', suffix: '' },
-  maxHp: { label: 'Max HP', suffix: '' },
-  def: { label: 'DEF', suffix: '' },
-  speed: { label: 'Speed', suffix: '' },
-  fireRes: { label: 'ต้านไฟ (Fire Res)', suffix: '%' },
-  waterRes: { label: 'ต้านน้ำ (Water Res)', suffix: '%' },
+  dmg: { label: 'DMG', suffix: '' },
+  maxHp: { label: 'MAX HP', suffix: '' },
+  prot: { label: 'PROT', suffix: '%' },
+  dodge: { label: 'DODGE', suffix: '' },
+  speed: { label: 'SPD', suffix: '' },
+  accMod: { label: 'ACC MOD', suffix: '' },
+  crit: { label: 'CRIT', suffix: '%' },
+  fireRes: { label: 'ต้านไฟ', suffix: '%' },
+  waterRes: { label: 'ต้านน้ำ', suffix: '%' },
 };
 
 export interface AffixRange {
@@ -30,10 +33,13 @@ export interface AffixRange {
 }
 
 export const AFFIX_POOL: AffixRange[] = [
-  { stat: 'atk', tier2: [3, 8], tier1: [9, 18] },
+  { stat: 'dmg', tier2: [3, 8], tier1: [9, 18] },
   { stat: 'maxHp', tier2: [15, 35], tier1: [40, 80] },
-  { stat: 'def', tier2: [3, 8], tier1: [9, 16] },
+  { stat: 'prot', tier2: [4, 9], tier1: [10, 18] },
+  { stat: 'dodge', tier2: [4, 9], tier1: [10, 18] },
   { stat: 'speed', tier2: [1, 2], tier1: [2, 4] },
+  { stat: 'accMod', tier2: [4, 9], tier1: [10, 18] },
+  { stat: 'crit', tier2: [3, 7], tier1: [8, 15] },
   { stat: 'fireRes', tier2: [8, 18], tier1: [20, 35] },
   { stat: 'waterRes', tier2: [8, 18], tier1: [20, 35] },
 ];
@@ -47,18 +53,64 @@ export interface BaseTemplate {
 
 export const BASE_ITEM_TEMPLATES: BaseTemplate[] = [
   // Weapons (class-specific)
-  { name: 'โล่ดาบเหล็กกล้า', slot: 'weapon', classRestriction: 'tank', baseStats: { atk: 8, def: 4 } },
-  { name: 'โล่หอคอยแสงอรุณ', slot: 'weapon', classRestriction: 'tank', baseStats: { atk: 12, def: 7 } },
-  { name: 'ไม้เท้าผลึกเวท', slot: 'weapon', classRestriction: 'mage', baseStats: { atk: 14 } },
-  { name: 'ไม้เท้าเพลิงวารี', slot: 'weapon', classRestriction: 'mage', baseStats: { atk: 20 } },
-  { name: 'คทาพรแห่งป่า', slot: 'weapon', classRestriction: 'healer', baseStats: { atk: 11, maxHp: 10 } },
-  { name: 'คทาศักดิ์สิทธิ์', slot: 'weapon', classRestriction: 'healer', baseStats: { atk: 16, maxHp: 18 } },
+  {
+    name: 'โล่ดาบเหล็กกล้า',
+    slot: 'weapon',
+    classRestriction: 'tank',
+    baseStats: { dmg: 8, prot: 5, accMod: 3 },
+  },
+  {
+    name: 'โล่หอคอยแสงอรุณ',
+    slot: 'weapon',
+    classRestriction: 'tank',
+    baseStats: { dmg: 13, prot: 9, accMod: 6 },
+  },
+  {
+    name: 'ไม้เท้าผลึกเวท',
+    slot: 'weapon',
+    classRestriction: 'mage',
+    baseStats: { dmg: 14, crit: 4, accMod: 4 },
+  },
+  {
+    name: 'ไม้เท้าเพลิงวารี',
+    slot: 'weapon',
+    classRestriction: 'mage',
+    baseStats: { dmg: 21, crit: 8, accMod: 7 },
+  },
+  {
+    name: 'คทาพรแห่งป่า',
+    slot: 'weapon',
+    classRestriction: 'healer',
+    baseStats: { dmg: 11, maxHp: 12, accMod: 4 },
+  },
+  {
+    name: 'คทาศักดิ์สิทธิ์',
+    slot: 'weapon',
+    classRestriction: 'healer',
+    baseStats: { dmg: 17, maxHp: 20, crit: 5, accMod: 7 },
+  },
   // Armor (shared)
-  { name: 'เกราะหนังนักผจญภัย', slot: 'armor', baseStats: { maxHp: 25, def: 6 } },
-  { name: 'เกราะเกล็ดรุ่งอรุณ', slot: 'armor', baseStats: { maxHp: 45, def: 11 } },
+  {
+    name: 'เกราะหนังนักผจญภัย',
+    slot: 'armor',
+    baseStats: { maxHp: 26, prot: 6, dodge: 5 },
+  },
+  {
+    name: 'เกราะเกล็ดรุ่งอรุณ',
+    slot: 'armor',
+    baseStats: { maxHp: 48, prot: 12, dodge: 8 },
+  },
   // Accessory (shared)
-  { name: 'แหวนสายลม', slot: 'accessory', baseStats: { speed: 1, fireRes: 6, waterRes: 6 } },
-  { name: 'จี้คริสตัลธาตุ', slot: 'accessory', baseStats: { speed: 2, fireRes: 10, waterRes: 10 } },
+  {
+    name: 'แหวนสายลม',
+    slot: 'accessory',
+    baseStats: { speed: 1, dodge: 6, crit: 3, fireRes: 6, waterRes: 6 },
+  },
+  {
+    name: 'จี้คริสตัลธาตุ',
+    slot: 'accessory',
+    baseStats: { speed: 2, accMod: 6, crit: 5, fireRes: 10, waterRes: 10 },
+  },
 ];
 
 export const MAGIC_PREFIXES = ['เฉียบคม', 'ว่องไว', 'กันเพลิง', 'กันวารี', 'แกร่งกล้า'];

@@ -1,5 +1,5 @@
 import { CLASS_ORDER, HERO_NAME_POOL } from '../data/classes';
-import { SKILLS, getInitialSkillLevels } from '../data/skills';
+import { canUnlockOrUpgradeSkill, getInitialSkillLevels, SKILLS } from '../data/skills';
 import {
   ALL_TRAIT_IDS,
   HERO_RARITIES,
@@ -121,9 +121,10 @@ export function createHero(
     exp: 0,
     skillPoints: 1,
     skillLevels: getInitialSkillLevels(classId),
+    // Every hero starts with ONLY a weapon — no armor or accessory!
     equipment: {
       weapon: createStarterItem(classId, 'weapon', rng),
-      armor: createStarterItem(classId, 'armor', rng),
+      armor: null,
       accessory: null,
     },
     status: 'alive',
@@ -132,29 +133,43 @@ export function createHero(
 }
 
 export function createInitialGameState(rng: RngFn = defaultRng): GameState {
+  // Start with ONLY 1 Tank + gold so the player recruits and builds their own party!
   const tank = createHero('tank', 'อาร์เธอร์', rng, {
     rarity: 'common',
     traits: ['steadfast'],
   });
-  const mage1 = createHero('mage', 'ไลรา', rng, {
-    rarity: 'rare',
-    traits: ['quick_learner'],
-  });
-  const mage2 = createHero('mage', 'เอลารา', rng, {
-    rarity: 'common',
-    traits: ['slow_learner'],
-  });
-  const healer = createHero('healer', 'ไอริส', rng, {
-    rarity: 'common',
-    traits: ['tideblessed'],
-  });
 
-  const starterAccessory = createStarterItem('mage', 'accessory', rng);
-  const roster = [tank, mage1, mage2, healer];
+  const roster = [tank];
+  // Guarantee starter recruit board ALWAYS includes affordable Mage (Common 45G) & Healer (Common 45G) + 2 random rolls!
+  const usedNames = new Set([tank.name]);
+  const pickUniqueName = (cid: ClassId) => {
+    const pool = HERO_NAME_POOL[cid].filter((n) => !usedNames.has(n));
+    const chosen = pool.length > 0 ? pickRandom(pool, rng) : `${pickRandom(HERO_NAME_POOL[cid], rng)} #2`;
+    usedNames.add(chosen);
+    return chosen;
+  };
+  const guaranteedMage: RecruitCandidate = {
+    id: makeId('cand', rng),
+    name: pickUniqueName('mage'),
+    classId: 'mage',
+    rarity: 'common',
+    traits: rollHeroTraits('common', rng),
+    cost: HERO_RARITIES.common.recruitCost,
+  };
+  const guaranteedHealer: RecruitCandidate = {
+    id: makeId('cand', rng),
+    name: pickUniqueName('healer'),
+    classId: 'healer',
+    rarity: 'common',
+    traits: rollHeroTraits('common', rng),
+    cost: HERO_RARITIES.common.recruitCost,
+  };
+  const extraRolls = generateRecruitBoard(Array.from(usedNames), rng).slice(0, 2);
+  const starterBoard: RecruitCandidate[] = [guaranteedMage, guaranteedHealer, ...extraRolls];
 
   return {
     version: 1,
-    gold: 180,
+    gold: 300,
     shards: 6,
     phoenixTears: 1,
     potionsOwned: 2,
@@ -162,21 +177,23 @@ export function createInitialGameState(rng: RngFn = defaultRng): GameState {
     highestFloorCleared: 0,
     demoCleared: false,
     roster,
-    partyIds: [tank.id, mage1.id, mage2.id, healer.id],
-    recruitBoard: generateRecruitBoard(
-      roster.map((h) => h.name),
-      rng
-    ),
-    stash: [starterAccessory],
+    partyIds: [tank.id],
+    recruitBoard: starterBoard,
+    stash: [],
     activeRun: null,
     townNotice:
-      'ยินดีต้อนรับสู่หอคอยแสงอรุณ! ตรวจสอบนิสัยและระดับความแรร์ของปาร์ตี้ หรือเลือกจ้างสมาชิกใหม่ที่กิลด์ก่อนลงดันเจี้ยน',
+      'เริ่มต้นผจญภัยด้วยแทงก์ 1 คนและทุน 300 ทอง — เลือกจ้างสมาชิกจากบอร์ดกิลด์และปลดล็อกสกิลจากผังธาตุก่อนลงดันเจี้ยน!',
   };
 }
 
-export function getRecruitCost(state: GameState): number {
+export function needsEmergencyFreeRecruit(state: GameState): boolean {
   const livingCount = state.roster.filter((h) => h.status === 'alive').length;
-  return livingCount < 4 ? 0 : RECRUIT_BASE_COST;
+  // Anti Soft-lock: free novice only if 0 living heroes OR (<4 living AND cannot afford a Common recruit)
+  return livingCount === 0 || (livingCount < 4 && state.gold < RECRUIT_BASE_COST);
+}
+
+export function getRecruitCost(state: GameState): number {
+  return needsEmergencyFreeRecruit(state) ? 0 : RECRUIT_BASE_COST;
 }
 
 export function recruitHero(
@@ -219,9 +236,9 @@ export function hireCandidateFromBoard(
   const candidate = state.recruitBoard.find((c) => c.id === candidateId);
   if (!candidate) return state;
 
-  const livingCount = state.roster.filter((h) => h.status === 'alive').length;
+  const isEmergency = needsEmergencyFreeRecruit(state);
   const effectiveCost =
-    livingCount < 4 && candidate.rarity === 'common' ? 0 : candidate.cost;
+    isEmergency && candidate.rarity === 'common' ? 0 : candidate.cost;
 
   if (state.gold < effectiveCost) {
     return {
@@ -310,16 +327,17 @@ export function upgradeHeroSkill(state: GameState, heroId: string, skillId: stri
   const hero = state.roster.find((h) => h.id === heroId);
   const skill = SKILLS[skillId];
   if (!hero || !skill || skill.classId !== hero.primaryClassId) return state;
-  if (hero.skillPoints <= 0) {
-    return { ...state, townNotice: 'ไม่มีแต้มสกิลคงเหลือ' };
+
+  const check = canUnlockOrUpgradeSkill(
+    hero.skillLevels,
+    hero.skillPoints,
+    skillId,
+    MAX_SKILL_LEVEL
+  );
+  if (!check.ok) {
+    return { ...state, townNotice: check.reason ?? 'ไม่สามารถอัปสกิลนี้ได้' };
   }
   const currentLv = hero.skillLevels[skillId] ?? 0;
-  if (currentLv >= MAX_SKILL_LEVEL) {
-    return {
-      ...state,
-      townNotice: `สกิล [${skill.name}] อยู่ที่ระดับสูงสุด (LV.${MAX_SKILL_LEVEL}) แล้ว`,
-    };
-  }
 
   const nextRoster = state.roster.map((h) =>
     h.id === heroId
@@ -501,5 +519,38 @@ export function resurrectHeroInTemple(state: GameState, heroId: string): GameSta
     gold: state.gold - cost.gold,
     roster: nextRoster,
     townNotice: `✨ ชุบชีวิต ${hero.name} (LV.${hero.level}) สำเร็จ! เลเวล สกิล และอุปกรณ์ยังคงเดิมครบถ้วน`,
+  };
+}
+
+export function renameHeroInTown(state: GameState, heroId: string, newName: string): GameState {
+  const trimmed = newName.trim().slice(0, 20);
+  if (!trimmed) return state;
+  const hero = state.roster.find((h) => h.id === heroId);
+  if (!hero) return state;
+  return {
+    ...state,
+    roster: state.roster.map((h) => (h.id === heroId ? { ...h, name: trimmed } : h)),
+    townNotice: `เปลี่ยนชื่อ ${hero.name} เป็น "${trimmed}" แล้ว`,
+  };
+}
+
+export function dismissHeroFromGuild(state: GameState, heroId: string): GameState {
+  if (state.activeRun) return state;
+  const hero = state.roster.find((h) => h.id === heroId);
+  if (!hero) return state;
+
+  // Return equipped items to Town Stash safely before dismissing
+  const returnedItems = (['weapon', 'armor', 'accessory'] as EquipmentSlot[])
+    .map((slot) => hero.equipment[slot])
+    .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  return {
+    ...state,
+    roster: state.roster.filter((h) => h.id !== heroId),
+    partyIds: state.partyIds.filter((id) => id !== heroId),
+    stash: [...state.stash, ...returnedItems],
+    townNotice: `ปลดประจำการ ${hero.name} ออกจากกิลด์แล้ว${
+      returnedItems.length > 0 ? ` (เก็บอุปกรณ์ ${returnedItems.length} ชิ้นคืนคลังเมือง)` : ''
+    }`,
   };
 }
