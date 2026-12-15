@@ -1,0 +1,505 @@
+import { CLASS_ORDER, HERO_NAME_POOL } from '../data/classes';
+import { SKILLS, getInitialSkillLevels } from '../data/skills';
+import {
+  ALL_TRAIT_IDS,
+  HERO_RARITIES,
+  POSITIVE_TRAIT_IDS,
+  TRADEOFF_TRAIT_IDS,
+} from '../data/traits';
+import type {
+  ClassId,
+  EquipmentSlot,
+  GameState,
+  Hero,
+  HeroRarity,
+  HeroTraitId,
+  RecruitCandidate,
+} from '../types/game';
+import {
+  canEquipItem,
+  createStarterItem,
+  salvageEquipmentItem,
+  upgradeEquipmentItem,
+} from './items';
+import { defaultRng, makeId, pickRandom, randInt, type RngFn } from './rng';
+
+export const RECRUIT_BASE_COST = 45;
+export const RECRUIT_REFRESH_COST = 20;
+export const POTION_PRICE = 30;
+export const MAX_SKILL_LEVEL = 3;
+
+export function rollHeroRarity(rng: RngFn = defaultRng): HeroRarity {
+  const r = rng();
+  if (r < 0.6) return 'common';
+  if (r < 0.9) return 'rare';
+  return 'epic';
+}
+
+export function rollHeroTraits(rarity: HeroRarity, rng: RngFn = defaultRng): HeroTraitId[] {
+  const pickWithoutConflict = (pool: HeroTraitId[], chosen: HeroTraitId[]): HeroTraitId | null => {
+    const filtered = pool.filter((id) => {
+      if (chosen.includes(id)) return false;
+      if (id === 'quick_learner' && chosen.includes('slow_learner')) return false;
+      if (id === 'slow_learner' && chosen.includes('quick_learner')) return false;
+      return true;
+    });
+    if (filtered.length === 0) return null;
+    return pickRandom(filtered, rng);
+  };
+
+  if (rarity === 'common') {
+    return [pickRandom(ALL_TRAIT_IDS, rng)];
+  }
+
+  if (rarity === 'rare') {
+    const count = randInt(1, 2, rng);
+    const chosen: HeroTraitId[] = [pickRandom(POSITIVE_TRAIT_IDS, rng)];
+    if (count === 2) {
+      const second = pickWithoutConflict(ALL_TRAIT_IDS, chosen);
+      if (second) chosen.push(second);
+    }
+    return chosen;
+  }
+
+  // epic: 2 strong traits (1 positive + 1 positive or tradeoff)
+  const chosen: HeroTraitId[] = [pickRandom(POSITIVE_TRAIT_IDS, rng)];
+  const second = pickWithoutConflict([...POSITIVE_TRAIT_IDS, ...TRADEOFF_TRAIT_IDS], chosen);
+  if (second) chosen.push(second);
+  return chosen;
+}
+
+export function generateRecruitBoard(
+  existingNames: string[] = [],
+  rng: RngFn = defaultRng
+): RecruitCandidate[] {
+  const used = new Set(existingNames);
+  const classesToRoll: ClassId[] = [...CLASS_ORDER, pickRandom(CLASS_ORDER, rng)];
+
+  return classesToRoll.map((classId) => {
+    const rarity = rollHeroRarity(rng);
+    const traits = rollHeroTraits(rarity, rng);
+    const pool = HERO_NAME_POOL[classId].filter((n) => !used.has(n));
+    const name =
+      pool.length > 0
+        ? pickRandom(pool, rng)
+        : `${pickRandom(HERO_NAME_POOL[classId], rng)} #${randInt(2, 99, rng)}`;
+    used.add(name);
+
+    return {
+      id: makeId('cand', rng),
+      name,
+      classId,
+      rarity,
+      traits,
+      cost: HERO_RARITIES[rarity].recruitCost,
+    };
+  });
+}
+
+export interface CreateHeroOptions {
+  rarity?: HeroRarity;
+  traits?: HeroTraitId[];
+}
+
+export function createHero(
+  classId: ClassId,
+  name?: string,
+  rng: RngFn = defaultRng,
+  options: CreateHeroOptions = {}
+): Hero {
+  const rarity = options.rarity ?? 'common';
+  const traits = options.traits ?? [];
+  const chosenName = name ?? pickRandom(HERO_NAME_POOL[classId], rng);
+  return {
+    id: makeId('hero', rng),
+    name: chosenName,
+    primaryClassId: classId,
+    secondaryClassId: null,
+    rarity,
+    traits,
+    level: 1,
+    exp: 0,
+    skillPoints: 1,
+    skillLevels: getInitialSkillLevels(classId),
+    equipment: {
+      weapon: createStarterItem(classId, 'weapon', rng),
+      armor: createStarterItem(classId, 'armor', rng),
+      accessory: null,
+    },
+    status: 'alive',
+    deathCount: 0,
+  };
+}
+
+export function createInitialGameState(rng: RngFn = defaultRng): GameState {
+  const tank = createHero('tank', 'อาร์เธอร์', rng, {
+    rarity: 'common',
+    traits: ['steadfast'],
+  });
+  const mage1 = createHero('mage', 'ไลรา', rng, {
+    rarity: 'rare',
+    traits: ['quick_learner'],
+  });
+  const mage2 = createHero('mage', 'เอลารา', rng, {
+    rarity: 'common',
+    traits: ['slow_learner'],
+  });
+  const healer = createHero('healer', 'ไอริส', rng, {
+    rarity: 'common',
+    traits: ['tideblessed'],
+  });
+
+  const starterAccessory = createStarterItem('mage', 'accessory', rng);
+  const roster = [tank, mage1, mage2, healer];
+
+  return {
+    version: 1,
+    gold: 180,
+    shards: 6,
+    phoenixTears: 1,
+    potionsOwned: 2,
+    unlockedCheckpoint: 1,
+    highestFloorCleared: 0,
+    demoCleared: false,
+    roster,
+    partyIds: [tank.id, mage1.id, mage2.id, healer.id],
+    recruitBoard: generateRecruitBoard(
+      roster.map((h) => h.name),
+      rng
+    ),
+    stash: [starterAccessory],
+    activeRun: null,
+    townNotice:
+      'ยินดีต้อนรับสู่หอคอยแสงอรุณ! ตรวจสอบนิสัยและระดับความแรร์ของปาร์ตี้ หรือเลือกจ้างสมาชิกใหม่ที่กิลด์ก่อนลงดันเจี้ยน',
+  };
+}
+
+export function getRecruitCost(state: GameState): number {
+  const livingCount = state.roster.filter((h) => h.status === 'alive').length;
+  return livingCount < 4 ? 0 : RECRUIT_BASE_COST;
+}
+
+export function recruitHero(
+  state: GameState,
+  classId: ClassId,
+  rng: RngFn = defaultRng
+): GameState {
+  const cost = getRecruitCost(state);
+  if (state.gold < cost) {
+    return { ...state, townNotice: `ทองไม่พอสำหรับจ้างฮีโร่ (ต้องการ ${cost} ทอง)` };
+  }
+  const existingNames = new Set(state.roster.map((h) => h.name));
+  const pool = HERO_NAME_POOL[classId].filter((n) => !existingNames.has(n));
+  const name =
+    pool.length > 0
+      ? pickRandom(pool, rng)
+      : `${pickRandom(HERO_NAME_POOL[classId], rng)} รุ่นใหม่`;
+  const traits = rollHeroTraits('common', rng);
+  const newHero = createHero(classId, name, rng, { rarity: 'common', traits });
+
+  const nextPartyIds =
+    state.partyIds.length < 4 ? [...state.partyIds, newHero.id] : state.partyIds;
+
+  return {
+    ...state,
+    gold: state.gold - cost,
+    roster: [...state.roster, newHero],
+    partyIds: nextPartyIds,
+    townNotice: `จ้าง ${newHero.name} (Common) เข้ากิลด์สำเร็จ${
+      cost === 0 ? ' (ฟรี — สนับสนุนทีมมือใหม่)' : ` (-${cost} ทอง)`
+    }`,
+  };
+}
+
+export function hireCandidateFromBoard(
+  state: GameState,
+  candidateId: string,
+  rng: RngFn = defaultRng
+): GameState {
+  const candidate = state.recruitBoard.find((c) => c.id === candidateId);
+  if (!candidate) return state;
+
+  const livingCount = state.roster.filter((h) => h.status === 'alive').length;
+  const effectiveCost =
+    livingCount < 4 && candidate.rarity === 'common' ? 0 : candidate.cost;
+
+  if (state.gold < effectiveCost) {
+    return {
+      ...state,
+      townNotice: `ทองไม่พอสำหรับจ้าง ${candidate.name} (ต้องการ ${effectiveCost} ทอง)`,
+    };
+  }
+
+  const newHero = createHero(candidate.classId, candidate.name, rng, {
+    rarity: candidate.rarity,
+    traits: candidate.traits,
+  });
+
+  const nextPartyIds =
+    state.partyIds.length < 4 ? [...state.partyIds, newHero.id] : state.partyIds;
+
+  return {
+    ...state,
+    gold: state.gold - effectiveCost,
+    roster: [...state.roster, newHero],
+    partyIds: nextPartyIds,
+    recruitBoard: state.recruitBoard.filter((c) => c.id !== candidateId),
+    townNotice: `จ้าง ${newHero.name} (${HERO_RARITIES[newHero.rarity].label}) เข้ากิลด์สำเร็จ!${
+      effectiveCost === 0 ? ' (ฟรี — สนับสนุนทีมมือใหม่)' : ` (-${effectiveCost} ทอง)`
+    }`,
+  };
+}
+
+export function refreshRecruitBoard(state: GameState, rng: RngFn = defaultRng): GameState {
+  if (state.gold < RECRUIT_REFRESH_COST) {
+    return {
+      ...state,
+      townNotice: `ทองไม่พอรีเฟรชบอร์ดรับสมัคร (ต้องการ ${RECRUIT_REFRESH_COST} ทอง)`,
+    };
+  }
+
+  return {
+    ...state,
+    gold: state.gold - RECRUIT_REFRESH_COST,
+    recruitBoard: generateRecruitBoard(
+      state.roster.map((h) => h.name),
+      rng
+    ),
+    townNotice: `รีเฟรชรายชื่อผู้สมัครในกิลด์แล้ว (-${RECRUIT_REFRESH_COST} ทอง)`,
+  };
+}
+
+export function toggleHeroInParty(state: GameState, heroId: string): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  if (!hero) return state;
+
+  if (state.partyIds.includes(heroId)) {
+    return {
+      ...state,
+      partyIds: state.partyIds.filter((id) => id !== heroId),
+    };
+  }
+  if (state.partyIds.length >= 4) {
+    return { ...state, townNotice: 'ปาร์ตี้เต็ม 4 คนแล้ว กรุณานำสมาชิกเดิมออกก่อน' };
+  }
+  return {
+    ...state,
+    partyIds: [...state.partyIds, heroId],
+    townNotice: null,
+  };
+}
+
+export function movePartyMemberRank(
+  state: GameState,
+  heroId: string,
+  direction: 'front' | 'back'
+): GameState {
+  const idx = state.partyIds.indexOf(heroId);
+  if (idx === -1) return state;
+  const targetIdx = direction === 'front' ? idx - 1 : idx + 1;
+  if (targetIdx < 0 || targetIdx >= state.partyIds.length) return state;
+
+  const next = [...state.partyIds];
+  const temp = next[idx];
+  next[idx] = next[targetIdx];
+  next[targetIdx] = temp;
+  return { ...state, partyIds: next };
+}
+
+export function upgradeHeroSkill(state: GameState, heroId: string, skillId: string): GameState {
+  const hero = state.roster.find((h) => h.id === heroId);
+  const skill = SKILLS[skillId];
+  if (!hero || !skill || skill.classId !== hero.primaryClassId) return state;
+  if (hero.skillPoints <= 0) {
+    return { ...state, townNotice: 'ไม่มีแต้มสกิลคงเหลือ' };
+  }
+  const currentLv = hero.skillLevels[skillId] ?? 0;
+  if (currentLv >= MAX_SKILL_LEVEL) {
+    return {
+      ...state,
+      townNotice: `สกิล [${skill.name}] อยู่ที่ระดับสูงสุด (LV.${MAX_SKILL_LEVEL}) แล้ว`,
+    };
+  }
+
+  const nextRoster = state.roster.map((h) =>
+    h.id === heroId
+      ? {
+          ...h,
+          skillPoints: h.skillPoints - 1,
+          skillLevels: { ...h.skillLevels, [skillId]: currentLv + 1 },
+        }
+      : h
+  );
+
+  return {
+    ...state,
+    roster: nextRoster,
+    townNotice:
+      currentLv === 0
+        ? `${hero.name} ปลดล็อกสกิล [${skill.name}] สำเร็จ!`
+        : `${hero.name} อัปเกรด [${skill.name}] เป็น LV.${currentLv + 1}!`,
+  };
+}
+
+export function equipStashItem(state: GameState, heroId: string, itemId: string): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  const item = state.stash.find((i) => i.id === itemId);
+  if (!hero || !item) return state;
+
+  if (!canEquipItem(hero.primaryClassId, item)) {
+    return { ...state, townNotice: `อาชีพนี้ไม่สามารถสวมใส่อุปกรณ์ [${item.name}] ได้` };
+  }
+
+  const previous = hero.equipment[item.slot];
+  const nextStash = state.stash.filter((i) => i.id !== itemId);
+  if (previous) nextStash.push(previous);
+
+  const nextRoster = state.roster.map((h) =>
+    h.id === heroId ? { ...h, equipment: { ...h.equipment, [item.slot]: item } } : h
+  );
+
+  return {
+    ...state,
+    roster: nextRoster,
+    stash: nextStash,
+    townNotice: `${hero.name} สวมใส่ ${item.name} แล้ว`,
+  };
+}
+
+export function unequipHeroItem(
+  state: GameState,
+  heroId: string,
+  slot: EquipmentSlot
+): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  if (!hero) return state;
+  const item = hero.equipment[slot];
+  if (!item) return state;
+
+  const nextRoster = state.roster.map((h) =>
+    h.id === heroId ? { ...h, equipment: { ...h.equipment, [slot]: null } } : h
+  );
+
+  return {
+    ...state,
+    roster: nextRoster,
+    stash: [...state.stash, item],
+    townNotice: `ถอด ${item.name} เก็บเข้าคลังเมืองแล้ว`,
+  };
+}
+
+export function upgradeItemInTown(
+  state: GameState,
+  itemId: string,
+  ownerHeroId?: string
+): GameState {
+  if (ownerHeroId) {
+    const hero = state.roster.find((h) => h.id === ownerHeroId);
+    if (!hero) return state;
+    const slot = (['weapon', 'armor', 'accessory'] as EquipmentSlot[]).find(
+      (s) => hero.equipment[s]?.id === itemId
+    );
+    if (!slot || !hero.equipment[slot]) return state;
+    const res = upgradeEquipmentItem(hero.equipment[slot]!, state.gold, state.shards);
+    if (!res.ok) return { ...state, townNotice: res.reason };
+
+    return {
+      ...state,
+      gold: res.gold,
+      shards: res.shards,
+      roster: state.roster.map((h) =>
+        h.id === ownerHeroId
+          ? { ...h, equipment: { ...h.equipment, [slot]: res.item } }
+          : h
+      ),
+      townNotice: `ตีบวก ${res.item.name} เป็น +${res.item.upgradeLevel} สำเร็จ!`,
+    };
+  }
+
+  const item = state.stash.find((i) => i.id === itemId);
+  if (!item) return state;
+  const res = upgradeEquipmentItem(item, state.gold, state.shards);
+  if (!res.ok) return { ...state, townNotice: res.reason };
+
+  return {
+    ...state,
+    gold: res.gold,
+    shards: res.shards,
+    stash: state.stash.map((i) => (i.id === itemId ? res.item : i)),
+    townNotice: `ตีบวก ${res.item.name} เป็น +${res.item.upgradeLevel} สำเร็จ!`,
+  };
+}
+
+export function salvageStashItem(state: GameState, itemId: string): GameState {
+  const item = state.stash.find((i) => i.id === itemId);
+  if (!item) return state;
+  const yieldVal = salvageEquipmentItem(item);
+  return {
+    ...state,
+    shards: state.shards + yieldVal.shards,
+    gold: state.gold + yieldVal.gold,
+    stash: state.stash.filter((i) => i.id !== itemId),
+    townNotice: `ย่อย ${item.name} ได้รับ +${yieldVal.shards} หินตีบวก และ +${yieldVal.gold} ทอง`,
+  };
+}
+
+export function sellStashItem(state: GameState, itemId: string): GameState {
+  const item = state.stash.find((i) => i.id === itemId);
+  if (!item) return state;
+  return {
+    ...state,
+    gold: state.gold + item.sellValue,
+    stash: state.stash.filter((i) => i.id !== itemId),
+    townNotice: `ขาย ${item.name} ได้รับ +${item.sellValue} ทอง`,
+  };
+}
+
+export function buyPotionInTown(state: GameState): GameState {
+  if (state.gold < POTION_PRICE) {
+    return { ...state, townNotice: `ทองไม่พอซื้อโพชัน (ราคา ${POTION_PRICE} ทอง)` };
+  }
+  return {
+    ...state,
+    gold: state.gold - POTION_PRICE,
+    potionsOwned: state.potionsOwned + 1,
+    townNotice: `ซื้อโพชันฟื้นฟูสำเร็จ (มีทั้งหมด ${state.potionsOwned + 1} ขวด)`,
+  };
+}
+
+export function getResurrectionCost(hero: Hero): { phoenixTears: number; gold: number } {
+  return {
+    phoenixTears: 1,
+    gold: 100 * (hero.deathCount + 1),
+  };
+}
+
+export function resurrectHeroInTemple(state: GameState, heroId: string): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'dead_in_temple');
+  if (!hero) return state;
+
+  const cost = getResurrectionCost(hero);
+  if (state.phoenixTears < cost.phoenixTears || state.gold < cost.gold) {
+    return {
+      ...state,
+      townNotice: `ทรัพยากรไม่พอชุบชีวิต (ต้องการ ${cost.phoenixTears} หยดน้ำตาฟีนิกซ์ และ ${cost.gold} ทอง)`,
+    };
+  }
+
+  const nextRoster = state.roster.map((h) =>
+    h.id === heroId
+      ? {
+          ...h,
+          status: 'alive' as const,
+          deathCount: h.deathCount + 1,
+        }
+      : h
+  );
+
+  return {
+    ...state,
+    phoenixTears: state.phoenixTears - cost.phoenixTears,
+    gold: state.gold - cost.gold,
+    roster: nextRoster,
+    townNotice: `✨ ชุบชีวิต ${hero.name} (LV.${hero.level}) สำเร็จ! เลเวล สกิล และอุปกรณ์ยังคงเดิมครบถ้วน`,
+  };
+}

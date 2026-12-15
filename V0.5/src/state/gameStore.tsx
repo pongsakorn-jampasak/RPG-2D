@@ -1,0 +1,227 @@
+import React, { createContext, useContext, useEffect, useReducer } from 'react';
+import {
+  applyMoveAction,
+  applySkillAction,
+  executeEnemyTurn,
+  getActiveUnit,
+} from '../engine/combat';
+import {
+  enterFloor,
+  equipRunBagItem,
+  finalizePartyWipe,
+  resolveCombatAftermath,
+  resolveRoomEventChoice,
+  retreatFromDungeon,
+  startDungeonRun,
+  usePotionDuringCombat,
+} from '../engine/dungeon';
+import {
+  importSaveJson,
+  loadStateFromLocalStorage,
+  saveStateToLocalStorage,
+} from '../engine/storage';
+import {
+  buyPotionInTown,
+  createInitialGameState,
+  equipStashItem,
+  hireCandidateFromBoard,
+  movePartyMemberRank,
+  recruitHero,
+  refreshRecruitBoard,
+  resurrectHeroInTemple,
+  salvageStashItem,
+  sellStashItem,
+  toggleHeroInParty,
+  unequipHeroItem,
+  upgradeHeroSkill,
+  upgradeItemInTown,
+} from '../engine/town';
+import type { ClassId, EquipmentSlot, GameState } from '../types/game';
+
+export type GameAction =
+  | { type: 'RECRUIT_HERO'; classId: ClassId }
+  | { type: 'HIRE_CANDIDATE'; candidateId: string }
+  | { type: 'REFRESH_RECRUIT_BOARD' }
+  | { type: 'TOGGLE_PARTY_MEMBER'; heroId: string }
+  | { type: 'MOVE_PARTY_RANK'; heroId: string; direction: 'front' | 'back' }
+  | { type: 'UPGRADE_SKILL'; heroId: string; skillId: string }
+  | { type: 'EQUIP_ITEM'; heroId: string; itemId: string }
+  | { type: 'UNEQUIP_ITEM'; heroId: string; slot: EquipmentSlot }
+  | { type: 'FORGE_UPGRADE'; itemId: string; ownerHeroId?: string }
+  | { type: 'SALVAGE_ITEM'; itemId: string }
+  | { type: 'SELL_ITEM'; itemId: string }
+  | { type: 'BUY_POTION' }
+  | { type: 'RESURRECT_HERO'; heroId: string }
+  | { type: 'START_RUN'; checkpoint: 1 | 5 }
+  | { type: 'COMBAT_USE_SKILL'; actorId: string; skillId: string; targetId?: string }
+  | { type: 'COMBAT_MOVE'; actorId: string; direction: 'forward' | 'back' }
+  | { type: 'COMBAT_USE_POTION'; targetHeroUnitId: string }
+  | { type: 'COMBAT_FLEE' }
+  | { type: 'COMBAT_STEP_ENEMY' }
+  | { type: 'EVENT_CHOOSE'; choiceId: string }
+  | { type: 'RUN_EQUIP_ITEM'; heroId: string; itemId: string }
+  | { type: 'PROCEED_NEXT_FLOOR' }
+  | { type: 'RETREAT_TO_TOWN'; isSafeReturn?: boolean }
+  | { type: 'FINALIZE_PARTY_WIPE' }
+  | { type: 'IMPORT_SAVE'; rawJson: string }
+  | { type: 'RESET_NEW_GAME' }
+  | { type: 'CLEAR_NOTICE' };
+
+function syncCombatCompletion(state: GameState): GameState {
+  if (!state.activeRun?.combat) return state;
+  if (state.activeRun.combat.status !== 'ongoing') {
+    return resolveCombatAftermath(state);
+  }
+  return state;
+}
+
+export function gameReducer(state: GameState, action: GameAction): GameState {
+  switch (action.type) {
+    case 'RECRUIT_HERO':
+      return recruitHero(state, action.classId);
+    case 'HIRE_CANDIDATE':
+      return hireCandidateFromBoard(state, action.candidateId);
+    case 'REFRESH_RECRUIT_BOARD':
+      return refreshRecruitBoard(state);
+    case 'TOGGLE_PARTY_MEMBER':
+      return toggleHeroInParty(state, action.heroId);
+    case 'MOVE_PARTY_RANK':
+      return movePartyMemberRank(state, action.heroId, action.direction);
+    case 'UPGRADE_SKILL':
+      return upgradeHeroSkill(state, action.heroId, action.skillId);
+    case 'EQUIP_ITEM':
+      return equipStashItem(state, action.heroId, action.itemId);
+    case 'UNEQUIP_ITEM':
+      return unequipHeroItem(state, action.heroId, action.slot);
+    case 'FORGE_UPGRADE':
+      return upgradeItemInTown(state, action.itemId, action.ownerHeroId);
+    case 'SALVAGE_ITEM':
+      return salvageStashItem(state, action.itemId);
+    case 'SELL_ITEM':
+      return sellStashItem(state, action.itemId);
+    case 'BUY_POTION':
+      return buyPotionInTown(state);
+    case 'RESURRECT_HERO':
+      return resurrectHeroInTemple(state, action.heroId);
+    case 'START_RUN':
+      return startDungeonRun(state, action.checkpoint);
+    case 'COMBAT_USE_SKILL': {
+      const run = state.activeRun;
+      if (!run?.combat) return state;
+      const nextCombat = applySkillAction(
+        run.combat,
+        action.actorId,
+        action.skillId,
+        action.targetId,
+        { elementBuffActive: run.elementBuffFloorsLeft > 0 }
+      );
+      return syncCombatCompletion({
+        ...state,
+        activeRun: { ...run, combat: nextCombat },
+      });
+    }
+    case 'COMBAT_MOVE': {
+      const run = state.activeRun;
+      if (!run?.combat) return state;
+      const nextCombat = applyMoveAction(run.combat, action.actorId, action.direction);
+      return syncCombatCompletion({
+        ...state,
+        activeRun: { ...run, combat: nextCombat },
+      });
+    }
+    case 'COMBAT_USE_POTION':
+      return usePotionDuringCombat(state, action.targetHeroUnitId);
+    case 'COMBAT_FLEE': {
+      const run = state.activeRun;
+      if (!run?.combat) return state;
+      const fledState: GameState = {
+        ...state,
+        activeRun: {
+          ...run,
+          combat: { ...run.combat, status: 'fled' },
+        },
+      };
+      return resolveCombatAftermath(fledState);
+    }
+    case 'COMBAT_STEP_ENEMY': {
+      const run = state.activeRun;
+      if (!run?.combat || run.combat.status !== 'ongoing') return state;
+      const active = getActiveUnit(run.combat);
+      if (!active || active.side !== 'enemy') return state;
+      const nextCombat = executeEnemyTurn(run.combat);
+      return syncCombatCompletion({
+        ...state,
+        activeRun: { ...run, combat: nextCombat },
+      });
+    }
+    case 'EVENT_CHOOSE':
+      return resolveRoomEventChoice(state, action.choiceId);
+    case 'RUN_EQUIP_ITEM':
+      return equipRunBagItem(state, action.heroId, action.itemId);
+    case 'PROCEED_NEXT_FLOOR': {
+      const run = state.activeRun;
+      if (!run) return state;
+      const nextFloor = Math.min(10, run.currentFloor + 1);
+      return enterFloor(state, nextFloor);
+    }
+    case 'RETREAT_TO_TOWN':
+      return retreatFromDungeon(state, { isSafeReturn: action.isSafeReturn });
+    case 'FINALIZE_PARTY_WIPE':
+      return finalizePartyWipe(state);
+    case 'IMPORT_SAVE': {
+      const res = importSaveJson(action.rawJson);
+      if (!res.ok) {
+        return { ...state, townNotice: `❌ นำเข้าเซฟล้มเหลว: ${res.error}` };
+      }
+      return {
+        ...res.state,
+        townNotice: '✅ นำเข้าไฟล์เซฟสำเร็จแล้ว!',
+      };
+    }
+    case 'RESET_NEW_GAME':
+      return createInitialGameState();
+    case 'CLEAR_NOTICE':
+      return { ...state, townNotice: null };
+  }
+}
+
+interface GameContextValue {
+  state: GameState;
+  dispatch: React.Dispatch<GameAction>;
+}
+
+const GameContext = createContext<GameContextValue | null>(null);
+
+function initGameState(): GameState {
+  return loadStateFromLocalStorage() ?? createInitialGameState();
+}
+
+export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(gameReducer, undefined, initGameState);
+
+  // Auto-save whenever state changes
+  useEffect(() => {
+    saveStateToLocalStorage(state);
+  }, [state]);
+
+  // Automatically step enemy turns with short readable delay
+  useEffect(() => {
+    const combat = state.activeRun?.combat;
+    if (!combat || combat.status !== 'ongoing') return;
+    const active = getActiveUnit(combat);
+    if (active && active.side === 'enemy') {
+      const timer = window.setTimeout(() => {
+        dispatch({ type: 'COMBAT_STEP_ENEMY' });
+      }, 360);
+      return () => window.clearTimeout(timer);
+    }
+  }, [state.activeRun?.combat]);
+
+  return <GameContext.Provider value={{ state, dispatch }}>{children}</GameContext.Provider>;
+};
+
+export function useGame(): GameContextValue {
+  const ctx = useContext(GameContext);
+  if (!ctx) throw new Error('useGame must be used inside GameProvider');
+  return ctx;
+}
