@@ -11,7 +11,7 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     id: 'tank',
     name: 'แทงก์',
     nameEn: 'Tank',
-    role: 'แนวหน้าคุมแถว & ปกป้องทีม',
+    role: 'แนวหน้าคุ้มครอง (Guard), สวนกลับ (Riposte), ดึง/ผลักแถว & แปะน้ำ/น้ำแข็ง',
     preferredRanks: [1, 2],
     baseStats: {
       maxHp: 135,
@@ -28,7 +28,7 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     id: 'mage',
     name: 'นักเวท',
     nameEn: 'Mage',
-    role: 'ดาเมจหลัก & คอมโบไฟ-น้ำ',
+    role: 'ดาเมจหมู่ 4 ธาตุ (ไฟ/น้ำ/น้ำแข็ง/สายฟ้า) & แพร่ออร่าธาตุจุดชนวนคอมโบ',
     preferredRanks: [2, 3, 4],
     baseStats: {
       maxHp: 88,
@@ -44,8 +44,8 @@ export const CLASSES: Record<ClassId, ClassDef> = {
   healer: {
     id: 'healer',
     name: 'หมอ',
-    nameEn: 'Healer',
-    role: 'ฟื้นฟูช่วยหลุด Death\'s Door & แปะธาตุน้ำ',
+    nameEn: 'Cleric',
+    role: 'ฮีลกู้วิกฤต (Triage), ดึงลำดับเทิร์นเพื่อน (Turn Pull) & ซัพพอร์ตน้ำ/สายฟ้า',
     preferredRanks: [3, 4],
     baseStats: {
       maxHp: 102,

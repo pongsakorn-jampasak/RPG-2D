@@ -46,7 +46,8 @@ export const DungeonScreen: React.FC = () => {
           <span>กระเป๋ารอบนี้:</span>
           <strong>{run.bag.gold}G</strong>
           <strong>{run.bag.items.length} ของ</strong>
-          <strong>โพชัน {run.potionsLeft}</strong>
+          <strong>ยาฮีล {run.potionsLeft}</strong>
+          <strong>ต้านธาตุ {run.resistPotionsLeft ?? 0}</strong>
           {deadCount > 0 && <span className="dead-alert-pill">ตาย {deadCount}/4</span>}
         </div>
       </div>

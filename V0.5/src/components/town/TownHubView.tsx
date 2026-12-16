@@ -63,13 +63,13 @@ export const TownHubView: React.FC<TownHubViewProps> = ({ onSelectLocation }) =>
             data-testid="hub-landmark-forge"
           >
             <span className="landmark-icon" aria-hidden="true">
-              ⚒
+              🛒
             </span>
             <span className="landmark-text">
-              <strong>โรงตีเหล็ก</strong>
+              <strong>ร้านค้า</strong>
             </span>
-            {state.stash.length > 0 && (
-              <span className="landmark-badge tone-info">{state.stash.length}</span>
+            {state.forgeShop.length > 0 && (
+              <span className="landmark-badge tone-info">{state.forgeShop.length}</span>
             )}
           </button>
 
@@ -128,7 +128,10 @@ export const TownHubView: React.FC<TownHubViewProps> = ({ onSelectLocation }) =>
       <footer className="town-hub-dock pixel-panel">
         <div className="hub-dock-summary">
           <span className="dock-mini-stat">ทีม {partyLivingCount}/4</span>
-          <span className="dock-mini-stat">โพชัน {Math.min(3, state.potionsOwned)}/3</span>
+          <span className="dock-mini-stat">ยาฮีล {Math.min(3, state.potionsOwned)}/3</span>
+          <span className="dock-mini-stat">
+            ต้านธาตุ {Math.min(3, state.resistPotionsOwned ?? 0)}/3
+          </span>
           <span className="dock-mini-stat">คลัง {state.stash.length}</span>
         </div>
 

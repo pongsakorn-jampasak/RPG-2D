@@ -38,10 +38,10 @@ export const PersistentRosterRail: React.FC<PersistentRosterRailProps> = ({
 
   const dragHint =
     activeLocation === 'temple'
-      ? 'ลากฮีโร่สีเทาลงแท่นวิหาร · คลิกดู/อัปสกิล'
+      ? 'ลากฮีโร่สีเทาลงแท่นวิหาร · คลิกเปิดหน้าตัวละคร'
       : activeLocation === 'dungeon_gate'
-        ? 'ลากฮีโร่ลงช่อง R1–R4 · คลิกดู/อัปสกิล'
-        : 'คลิกฮีโร่เพื่ออัปสกิล/ใส่ของ · ลากลงวิหารหรือดัน';
+        ? 'ลากฮีโร่ลงช่อง R1–R4 · คลิกเปิดหน้าตัวละคร'
+        : 'คลิกฮีโร่เพื่อดูสถานะ ตีบวกอุปกรณ์ และอัปสกิล';
 
   return (
     <aside

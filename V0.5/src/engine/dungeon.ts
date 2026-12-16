@@ -1,7 +1,7 @@
 import { ROOM_EVENTS } from '../data/events';
 import { MONSTERS } from '../data/monsters';
 import type { ActiveRunState, EquipmentItem, GameState, Hero } from '../types/game';
-import { applyPotionInCombat, buildCombatState } from './combat';
+import { applyPotionInCombat, applyResistPotionInCombat, buildCombatState } from './combat';
 import { canEquipItem, generateEquipment } from './items';
 import { defaultRng, pickRandom, randInt, type RngFn } from './rng';
 import { applyExpToHero, clamp, computeHeroStats, getPartyGoldBonusPct } from './stats';
@@ -122,6 +122,7 @@ export function startDungeonRun(
   }
 
   const potionsTaken = Math.min(3, state.potionsOwned);
+  const resistPotionsTaken = Math.min(3, state.resistPotionsOwned ?? 0);
 
   const nextRun: ActiveRunState = {
     startCheckpoint,
@@ -130,6 +131,7 @@ export function startDungeonRun(
     partyHeroIds: livingParty.map((h) => h.id),
     heroSnapshots,
     potionsLeft: potionsTaken,
+    resistPotionsLeft: resistPotionsTaken,
     elementBuffFloorsLeft: 0,
     bag: {
       gold: 0,
@@ -149,6 +151,7 @@ export function startDungeonRun(
     {
       ...state,
       potionsOwned: state.potionsOwned - potionsTaken,
+      resistPotionsOwned: (state.resistPotionsOwned ?? 0) - resistPotionsTaken,
       activeRun: nextRun,
       townNotice: null,
     },
@@ -244,7 +247,10 @@ export function resolveCombatAftermath(state: GameState, rng: RngFn = defaultRng
   const updatedRoster = state.roster.map((hero) => {
     const snap = nextSnapshots[hero.id];
     if (!run.partyHeroIds.includes(hero.id) || !snap || snap.isDead) return hero;
-    const { hero: nextHero, leveledUp, effectiveExp } = applyExpToHero(hero, expGain);
+    const { hero: nextHero, leveledUp, effectiveExp, ascendancyPointsGained } = applyExpToHero(
+      hero,
+      expGain
+    );
     nextSnapshots[hero.id] = {
       ...snap,
       expGained: snap.expGained + effectiveExp,
@@ -253,7 +259,11 @@ export function resolveCombatAftermath(state: GameState, rng: RngFn = defaultRng
       traitExpNotes.push(`${hero.name} ได้ ${effectiveExp} EXP`);
     }
     if (leveledUp > 0) {
-      levelUpNotes.push(`${hero.name} อัปเป็น LV.${nextHero.level} (+${leveledUp} แต้มสกิล)`);
+      levelUpNotes.push(
+        `${hero.name} อัปเป็น LV.${nextHero.level} (+${leveledUp} SP${
+          ascendancyPointsGained > 0 ? `, +${ascendancyPointsGained} แต้มคลาสย่อย!` : ''
+        })`
+      );
     }
     return nextHero;
   });
@@ -619,6 +629,23 @@ export function usePotionDuringCombat(
   };
 }
 
+export function useResistPotionDuringCombat(
+  state: GameState,
+  rng: RngFn = defaultRng
+): GameState {
+  const run = state.activeRun;
+  if (!run || !run.combat || (run.resistPotionsLeft ?? 0) <= 0) return state;
+
+  return {
+    ...state,
+    activeRun: {
+      ...run,
+      resistPotionsLeft: (run.resistPotionsLeft ?? 0) - 1,
+      combat: applyResistPotionInCombat(run.combat, rng),
+    },
+  };
+}
+
 export function retreatFromDungeon(
   state: GameState,
   options: { isSafeReturn?: boolean; customNotice?: string; rng?: RngFn } = {}
@@ -653,6 +680,7 @@ export function retreatFromDungeon(
     shards: state.shards + run.bag.shards,
     phoenixTears: state.phoenixTears + run.bag.phoenixTears,
     potionsOwned: state.potionsOwned + run.potionsLeft,
+    resistPotionsOwned: (state.resistPotionsOwned ?? 0) + (run.resistPotionsLeft ?? 0),
     stash: [...state.stash, ...run.bag.items],
     roster: nextRoster,
     partyIds: nextPartyIds,

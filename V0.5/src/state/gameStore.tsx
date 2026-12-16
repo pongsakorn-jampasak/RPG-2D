@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
+import type { GuideCategoryId } from '../data/guideCodex';
 import {
   applyMoveAction,
   applyPassAction,
@@ -16,6 +17,7 @@ import {
   retreatFromDungeon,
   startDungeonRun,
   usePotionDuringCombat,
+  useResistPotionDuringCombat,
 } from '../engine/dungeon';
 import {
   importSaveJson,
@@ -26,6 +28,9 @@ import {
   assignHeroToPartySlot,
   buyForgeShopItem,
   buyPotionInTown,
+  buyResistPotionInTown,
+  buyShardInTown,
+  chooseHeroAscendancy,
   createInitialGameState,
   dismissHeroFromGuild,
   equipStashItem,
@@ -38,12 +43,14 @@ import {
   resurrectHeroInTemple,
   salvageStashItem,
   sellStashItem,
+  toggleHeroEquippedSkill,
   toggleHeroInParty,
   unequipHeroItem,
+  unlockAscendancyNode,
   upgradeHeroSkill,
   upgradeItemInTown,
 } from '../engine/town';
-import type { ClassId, EquipmentSlot, GameState } from '../types/game';
+import type { AscendancyId, ClassId, EquipmentSlot, GameState } from '../types/game';
 
 export type GameAction =
   | { type: 'RECRUIT_HERO'; classId: ClassId }
@@ -53,12 +60,17 @@ export type GameAction =
   | { type: 'MOVE_PARTY_RANK'; heroId: string; direction: 'front' | 'back' }
   | { type: 'ASSIGN_PARTY_SLOT'; heroId: string; slotIndex: number }
   | { type: 'UPGRADE_SKILL'; heroId: string; skillId: string }
+  | { type: 'TOGGLE_EQUIP_SKILL'; heroId: string; skillId: string }
+  | { type: 'CHOOSE_ASCENDANCY'; heroId: string; ascendancyId: AscendancyId }
+  | { type: 'UNLOCK_ASCENDANCY_NODE'; heroId: string; nodeId: string }
   | { type: 'EQUIP_ITEM'; heroId: string; itemId: string }
   | { type: 'UNEQUIP_ITEM'; heroId: string; slot: EquipmentSlot }
   | { type: 'FORGE_UPGRADE'; itemId: string; ownerHeroId?: string }
   | { type: 'SALVAGE_ITEM'; itemId: string }
   | { type: 'SELL_ITEM'; itemId: string }
   | { type: 'BUY_POTION' }
+  | { type: 'BUY_RESIST_POTION' }
+  | { type: 'BUY_SHARD' }
   | { type: 'BUY_FORGE_ITEM'; offerId: string }
   | { type: 'REFRESH_FORGE_SHOP' }
   | { type: 'RESURRECT_HERO'; heroId: string }
@@ -69,6 +81,7 @@ export type GameAction =
   | { type: 'COMBAT_MOVE'; actorId: string; direction: 'forward' | 'back' }
   | { type: 'COMBAT_PASS'; actorId: string }
   | { type: 'COMBAT_USE_POTION'; targetHeroUnitId: string }
+  | { type: 'COMBAT_USE_RESIST_POTION' }
   | { type: 'COMBAT_FLEE' }
   | { type: 'COMBAT_STEP_ENEMY' }
   | { type: 'EVENT_CHOOSE'; choiceId: string }
@@ -105,6 +118,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return assignHeroToPartySlot(state, action.heroId, action.slotIndex);
     case 'UPGRADE_SKILL':
       return upgradeHeroSkill(state, action.heroId, action.skillId);
+    case 'TOGGLE_EQUIP_SKILL':
+      return toggleHeroEquippedSkill(state, action.heroId, action.skillId);
+    case 'CHOOSE_ASCENDANCY':
+      return chooseHeroAscendancy(state, action.heroId, action.ascendancyId);
+    case 'UNLOCK_ASCENDANCY_NODE':
+      return unlockAscendancyNode(state, action.heroId, action.nodeId);
     case 'EQUIP_ITEM':
       return equipStashItem(state, action.heroId, action.itemId);
     case 'UNEQUIP_ITEM':
@@ -117,6 +136,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return sellStashItem(state, action.itemId);
     case 'BUY_POTION':
       return buyPotionInTown(state);
+    case 'BUY_RESIST_POTION':
+      return buyResistPotionInTown(state);
+    case 'BUY_SHARD':
+      return buyShardInTown(state);
     case 'BUY_FORGE_ITEM':
       return buyForgeShopItem(state, action.offerId);
     case 'REFRESH_FORGE_SHOP':
@@ -164,6 +187,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'COMBAT_USE_POTION':
       return usePotionDuringCombat(state, action.targetHeroUnitId);
+    case 'COMBAT_USE_RESIST_POTION':
+      return useResistPotionDuringCombat(state);
     case 'COMBAT_FLEE': {
       const run = state.activeRun;
       if (!run?.combat) return state;
@@ -226,6 +251,9 @@ interface GameContextValue {
   combatSpeed: 1 | 2;
   toggleCombatSpeed: () => void;
   townResetEpoch: number;
+  guideCategory: GuideCategoryId | null;
+  openGuide: (category?: GuideCategoryId) => void;
+  closeGuide: () => void;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -238,6 +266,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [state, rawDispatch] = useReducer(gameReducer, undefined, initGameState);
   const [combatSpeed, setCombatSpeed] = React.useState<1 | 2>(1);
   const [townResetEpoch, setTownResetEpoch] = React.useState<number>(0);
+  const [guideCategory, setGuideCategory] = React.useState<GuideCategoryId | null>(null);
 
   const dispatch: React.Dispatch<GameAction> = React.useCallback((action) => {
     if (action.type === 'RESET_NEW_GAME') {
@@ -250,12 +279,18 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCombatSpeed((s) => (s === 1 ? 2 : 1));
   }, []);
 
-  // Auto-save whenever state changes
+  const openGuide = React.useCallback((category: GuideCategoryId = 'combos') => {
+    setGuideCategory(category);
+  }, []);
+
+  const closeGuide = React.useCallback(() => {
+    setGuideCategory(null);
+  }, []);
+
   useEffect(() => {
     saveStateToLocalStorage(state);
   }, [state]);
 
-  // Automatically step enemy turns with readable delay (1x = 620ms, 2x = 260ms)
   useEffect(() => {
     const combat = state.activeRun?.combat;
     if (!combat || combat.status !== 'ongoing') return;
@@ -271,7 +306,16 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   return (
     <GameContext.Provider
-      value={{ state, dispatch, combatSpeed, toggleCombatSpeed, townResetEpoch }}
+      value={{
+        state,
+        dispatch,
+        combatSpeed,
+        toggleCombatSpeed,
+        townResetEpoch,
+        guideCategory,
+        openGuide,
+        closeGuide,
+      }}
     >
       {children}
     </GameContext.Provider>

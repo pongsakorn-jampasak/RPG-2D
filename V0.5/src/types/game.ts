@@ -1,7 +1,22 @@
 export type ClassId = 'tank' | 'mage' | 'healer';
 
-export type ElementType = 'physical' | 'fire' | 'water';
-export type ElementAura = 'fire' | 'water';
+export type AscendancyId =
+  | 'aegis_warden'
+  | 'vengeance_dreadnought'
+  | 'elementalist'
+  | 'summoner'
+  | 'radiant_saint'
+  | 'radiant_inquisitor';
+
+export type ElementType = 'physical' | 'fire' | 'water' | 'ice' | 'lightning' | 'radiant';
+export type ElementAura = 'fire' | 'water' | 'ice' | 'lightning';
+export type ElementalReactionId =
+  | 'vaporize'
+  | 'melt'
+  | 'freeze'
+  | 'overload'
+  | 'electro_charged'
+  | 'superconduct';
 
 export type EquipmentSlot = 'weapon' | 'armor' | 'accessory';
 export type ItemRarity = 'common' | 'rare' | 'epic';
@@ -89,17 +104,23 @@ export interface ComputedStats {
   atk: number;
   atkFlatBonus: number;
   atkPctBonus: number;
-  prot: number; // % damage reduction (0..75)
-  dodge: number; // % derived from SPD via SPD / (SPD + 90) * 100, capped 55%
+  prot: number; // % damage reduction (0..75, or up to 82 with Dreadnought Keystone)
+  dodge: number; // % derived from SPD via SPD / (SPD + 90) * 100, capped 55% (0% for Dreadnought Keystone)
   speed: number; // Base 10 for all heroes
   acc: number; // ACC % bonus
   critRate: number; // Base 5%, cap 100%
   critDmg: number; // Base 150%, uncapped (multiplier = critDmg / 100)
   fireDmgPct: number; // Fire DMG Bonus %
   waterDmgPct: number; // Water DMG Bonus %
+  iceDmgPct: number; // Ice DMG Bonus %
+  lightningDmgPct: number; // Lightning DMG Bonus %
+  radiantDmgPct: number; // Radiant DMG Bonus %
+  reactionDmgPct: number; // Elemental Reaction DMG Bonus %
   healBonusPct: number; // Healing Bonus %
   fireRes: number; // Fire Resistance %
   waterRes: number; // Water Resistance %
+  iceRes: number; // Ice Resistance %
+  lightningRes: number; // Lightning Resistance %
 }
 
 export interface ClassDef {
@@ -120,6 +141,47 @@ export interface ClassDef {
   accentColor: string;
 }
 
+export interface AscendancyNodeDef {
+  id: string;
+  ascendancyId: AscendancyId;
+  name: string;
+  nameEn: string;
+  kind: 'small' | 'notable' | 'keystone' | 'unique_skill';
+  description: string;
+  parentNodeId?: string;
+  grantsSkillId?: string;
+  treePos: { x: number; y: number }; // Grid coordinates for PoE Ascendancy radial/spoke layout
+  statBonuses?: {
+    maxHpPct?: number;
+    atkPct?: number;
+    protFlat?: number;
+    speedFlat?: number;
+    accFlat?: number;
+    critRateFlat?: number;
+    critDmgFlat?: number;
+    allElemDmgPct?: number;
+    fireDmgPct?: number;
+    waterDmgPct?: number;
+    iceDmgPct?: number;
+    lightningDmgPct?: number;
+    radiantDmgPct?: number;
+    reactionDmgPct?: number;
+    healBonusPct?: number;
+    allResFlat?: number;
+  };
+}
+
+export interface AscendancyDef {
+  id: AscendancyId;
+  classId: ClassId;
+  name: string;
+  nameEn: string;
+  tagline: string;
+  accentColor: string;
+  summary: string;
+  nodes: AscendancyNodeDef[];
+}
+
 export interface SkillDef {
   id: string;
   classId: ClassId;
@@ -138,6 +200,8 @@ export interface SkillDef {
   isHeal?: boolean;
   push?: number;
   pushChance?: number;
+  pull?: number;
+  pullChance?: number;
   applyAura?: ElementAura;
   burnDotTurns?: number;
   burnDotMultiplier?: number;
@@ -145,6 +209,30 @@ export interface SkillDef {
   guardAllyTurns?: number;
   selfForward?: number;
   shieldAllRatio?: number;
+  selfShieldRatio?: number;
+  riposteTurns?: number;
+  applyExposedTurns?: number;
+  applyBrandTurns?: number;
+  applyBleedTurns?: number;
+  applyBleedMult?: number;
+  applyReflectIceTurns?: number;
+  extendAuraTurns?: number;
+  spreadAura?: boolean;
+  chainAdjacent?: boolean;
+  triageThresholdPct?: number;
+  triageBonusPct?: number;
+  pullTurnNext?: boolean;
+  cleanseAllyAura?: boolean;
+  cleanseSelfAura?: boolean;
+  healLowestAllyRatio?: number;
+  debuffEnemyAllRes?: number;
+  debuffEnemyTurns?: number;
+  summonKind?: 'ember_golem' | 'tide_sprite';
+  detonateSummon?: boolean;
+  vengeanceDamageBonusRatio?: number;
+  swapAndShieldRatio?: number;
+  prismaticAutoReact?: boolean;
+  isRadiantSanctuary?: boolean;
   buff?: {
     turns: number;
     atkPct?: number;
@@ -161,6 +249,8 @@ export interface SkillDef {
   parentSkillId?: string;
   branchLabel?: string;
   treePos: { x: number; y: number };
+  ascendancyId?: AscendancyId;
+  ascendancyNodeId?: string;
 }
 
 export interface StatusBuff {
@@ -177,9 +267,18 @@ export interface StatusBuff {
   healBonusPct?: number;
   taunt?: boolean;
   guardedByHeroId?: string;
+  reflectIce?: boolean;
+  regenRatio?: number;
+  radiantWard?: boolean;
 }
 
 export interface BurnEffect {
+  turns: number;
+  damage: number;
+  sourceName: string;
+}
+
+export interface DotEffect {
   turns: number;
   damage: number;
   sourceName: string;
@@ -190,12 +289,17 @@ export interface Hero {
   name: string;
   primaryClassId: ClassId;
   secondaryClassId: ClassId | null;
+  ascendancyId: AscendancyId | null;
+  ascendancyPoints: number;
+  ascendancyNodes: string[];
   rarity: HeroRarity;
   traits: HeroTraitId[];
   level: number;
   exp: number;
   skillPoints: number;
   skillLevels: Record<string, number>;
+  equippedActiveIds: string[]; // Up to 4 active/basic skills equipped for combat
+  equippedUltimateId: string | null; // Up to 1 ultimate equipped for combat
   equipment: Record<EquipmentSlot, EquipmentItem | null>;
   status: 'alive' | 'dead_in_temple';
   deathCount: number;
@@ -216,13 +320,35 @@ export interface ForgeShopOffer {
   price: number;
 }
 
+export interface CombatSummon {
+  id: string;
+  ownerHeroId: string;
+  ownerName: string;
+  kind: 'ember_golem' | 'tide_sprite';
+  name: string;
+  element: ElementAura;
+  hp: number;
+  maxHp: number;
+  atk: number;
+  prot: number;
+  critRate: number;
+  critDmg: number;
+  elemDmgPct: number;
+  soakFrontlinePct?: number;
+}
+
 export interface CombatUnit {
   id: string;
   sourceId: string;
   name: string;
   side: 'hero' | 'enemy';
   classId?: ClassId;
+  ascendancyId?: AscendancyId | null;
+  ascendancyNodes?: string[];
+  equippedActiveIds?: string[];
+  equippedUltimateId?: string | null;
   monsterId?: string;
+  isBossOrMiniBoss?: boolean;
   rank: number;
   size: 1 | 2;
   hp: number;
@@ -236,9 +362,15 @@ export interface CombatUnit {
   critDmg: number;
   fireDmgPct: number;
   waterDmgPct: number;
+  iceDmgPct: number;
+  lightningDmgPct: number;
+  radiantDmgPct: number;
+  reactionDmgPct: number;
   healBonusPct: number;
   fireRes: number;
   waterRes: number;
+  iceRes: number;
+  lightningRes: number;
   deathblowResPenalty: number; // Fixed Death's Door base 65% decays per save in combat
   isDeathsDoor: boolean;
   isDead: boolean;
@@ -246,6 +378,17 @@ export interface CombatUnit {
   cooldowns: Record<string, number>;
   aura: { element: ElementAura; turns: number } | null;
   burn: BurnEffect | null;
+  shock?: DotEffect | null;
+  bleed?: DotEffect | null;
+  riposteTurns?: number;
+  exposedTurns?: number;
+  brandTurns?: number;
+  frozenTurns?: number;
+  freezeImmuneTurns?: number;
+  damageTakenSinceLastTurn?: number;
+  aegisOathUsed?: boolean;
+  saintWardUsed?: boolean;
+  lingeringAuraUsedRound?: number;
   buffs: StatusBuff[];
   skillLevels: Record<string, number>;
 }
@@ -287,6 +430,8 @@ export interface MonsterDef {
     critDmg: number;
     fireRes: number;
     waterRes: number;
+    iceRes?: number;
+    lightningRes?: number;
   };
   expReward: number;
   goldReward: number;
@@ -297,7 +442,23 @@ export interface CombatEventFX {
   id: string;
   actorId: string;
   targetIds: string[];
-  kind: 'hit' | 'crit' | 'dodge' | 'heal' | 'buff' | 'vaporize' | 'deaths_door' | 'death' | 'push';
+  kind:
+    | 'hit'
+    | 'crit'
+    | 'dodge'
+    | 'heal'
+    | 'buff'
+    | 'vaporize'
+    | 'melt'
+    | 'freeze'
+    | 'overload'
+    | 'electro_charged'
+    | 'superconduct'
+    | 'riposte'
+    | 'summon'
+    | 'deaths_door'
+    | 'death'
+    | 'push';
   element: ElementType;
   valueText?: string;
 }
@@ -307,6 +468,7 @@ export interface CombatState {
   round: number;
   heroes: CombatUnit[];
   enemies: CombatUnit[];
+  summons: CombatSummon[];
   turnOrder: string[];
   activeUnitIndex: number;
   logs: string[];
@@ -352,6 +514,7 @@ export interface ActiveRunState {
     }
   >;
   potionsLeft: number;
+  resistPotionsLeft: number;
   elementBuffFloorsLeft: number;
   bag: RunBag;
   combat: CombatState | null;
@@ -367,6 +530,7 @@ export interface GameState {
   shards: number;
   phoenixTears: number;
   potionsOwned: number;
+  resistPotionsOwned: number;
   unlockedCheckpoint: 1 | 5;
   highestFloorCleared: number;
   demoCleared: boolean;

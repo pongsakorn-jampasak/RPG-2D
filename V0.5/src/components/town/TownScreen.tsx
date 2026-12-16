@@ -27,7 +27,7 @@ const LOCATION_META: Record<
     sceneTheme: 'guild',
   },
   forge: {
-    title: 'โรงตีเหล็กและร้านค้า',
+    title: 'ร้านค้าอุปกรณ์และเวชภัณฑ์',
     bgImage: './assets/pixel/forge-interior.png',
     sceneTheme: 'forge',
   },
@@ -75,8 +75,8 @@ export const TownScreen: React.FC = () => {
     },
     {
       id: 'forge',
-      label: 'โรงตีเหล็ก',
-      badge: state.stash.length > 0 ? state.stash.length : null,
+      label: 'ร้านค้า',
+      badge: state.forgeShop.length > 0 ? state.forgeShop.length : null,
       badgeTone: 'info',
     },
     {

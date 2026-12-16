@@ -1,20 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { EQUIPMENT_SLOTS, getMaxUpgradeLevel, getUpgradeCost } from '../../data/items';
-import { FORGE_SHOP_REFRESH_COST, POTION_PRICE } from '../../engine/town';
+import {
+  FORGE_SHOP_REFRESH_COST,
+  POTION_PRICE,
+  RESIST_POTION_PRICE,
+  SHARD_PRICE,
+} from '../../engine/town';
 import { useGame } from '../../state/gameStore';
-import type { EquipmentItem, EquipmentSlot } from '../../types/game';
+import type { EquipmentSlot } from '../../types/game';
 import { ItemInspectorCard } from '../common/ItemInspectorCard';
 import { ItemTile } from '../common/ItemTile';
 
-type ForgeMode = 'inventory' | 'shop';
+type ShopTab = 'equipment' | 'supplies';
 type CategoryFilter = 'all' | EquipmentSlot;
-
-interface InventoryEntry {
-  id: string;
-  item: EquipmentItem;
-  ownerHeroId?: string;
-  ownerName?: string;
-}
 
 const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
   { id: 'all', label: 'ทั้งหมด' },
@@ -25,43 +22,9 @@ const CATEGORY_TABS: { id: CategoryFilter; label: string }[] = [
 
 export const ForgeShopPanel: React.FC = () => {
   const { state, dispatch } = useGame();
-  const [mode, setMode] = useState<ForgeMode>('inventory');
+  const [shopTab, setShopTab] = useState<ShopTab>('equipment');
   const [category, setCategory] = useState<CategoryFilter>('all');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  const inventoryEntries = useMemo<InventoryEntry[]>(() => {
-    const equipped = state.roster
-      .filter((h) => h.status === 'alive')
-      .flatMap((hero) =>
-        EQUIPMENT_SLOTS.map((slot) => ({
-          hero,
-          item: hero.equipment[slot],
-        }))
-          .filter(
-            (e): e is { hero: typeof e.hero; item: NonNullable<typeof e.item> } =>
-              Boolean(e.item)
-          )
-          .map((e) => ({
-            id: e.item.id,
-            item: e.item,
-            ownerHeroId: e.hero.id,
-            ownerName: e.hero.name,
-          }))
-      );
-    const stash = state.stash.map((item) => ({
-      id: item.id,
-      item,
-    }));
-    return [...equipped, ...stash];
-  }, [state.roster, state.stash]);
-
-  const filteredInventory = useMemo(
-    () =>
-      category === 'all'
-        ? inventoryEntries
-        : inventoryEntries.filter((e) => e.item.slot === category),
-    [inventoryEntries, category]
-  );
+  const [selectedOfferId, setSelectedOfferId] = useState<string | null>(null);
 
   const filteredShop = useMemo(
     () =>
@@ -71,64 +34,45 @@ export const ForgeShopPanel: React.FC = () => {
     [state.forgeShop, category]
   );
 
-  // Keep selection valid if an item was bought/sold/salvaged
+  // Keep selection valid after buying or refreshing
   useEffect(() => {
-    if (!selectedId) return;
-    if (mode === 'inventory' && !inventoryEntries.some((e) => e.id === selectedId)) {
-      setSelectedId(null);
+    if (selectedOfferId && !state.forgeShop.some((o) => o.id === selectedOfferId)) {
+      setSelectedOfferId(null);
     }
-    if (mode === 'shop' && !state.forgeShop.some((o) => o.id === selectedId)) {
-      setSelectedId(null);
-    }
-  }, [mode, selectedId, inventoryEntries, state.forgeShop]);
+  }, [selectedOfferId, state.forgeShop]);
 
-  const selectedInvEntry =
-    mode === 'inventory' ? inventoryEntries.find((e) => e.id === selectedId) ?? null : null;
   const selectedShopOffer =
-    mode === 'shop' ? state.forgeShop.find((o) => o.id === selectedId) ?? null : null;
+    state.forgeShop.find((o) => o.id === selectedOfferId) ?? null;
 
   return (
     <div className="minimal-building-wrap" data-testid="forge-panel">
       <div className="minimal-window pixel-panel forge-genshin-window">
-        {/* Clean Minimal Top Bar: Inventory/Upgrade vs Equipment Shop + Quick Potion Buy */}
+        {/* Pure Buy-Only Shop Bar: Equipment vs Supplies (Shards, Heal Potion, Resist Potion) */}
         <div className="minimal-window-bar">
           <div className="minimal-tab-group">
             <button
               type="button"
-              className={`minimal-tab ${mode === 'inventory' ? 'is-active' : ''}`}
+              className={`minimal-tab ${shopTab === 'equipment' ? 'is-active' : ''}`}
               onClick={() => {
-                setMode('inventory');
-                setSelectedId(null);
-              }}
-              data-testid="forge-tab-inventory"
-            >
-              ⚒ ตีบวก &amp; คลัง ({inventoryEntries.length})
-            </button>
-            <button
-              type="button"
-              className={`minimal-tab ${mode === 'shop' ? 'is-active' : ''}`}
-              onClick={() => {
-                setMode('shop');
-                setSelectedId(null);
+                setShopTab('equipment');
+                setSelectedOfferId(null);
               }}
               data-testid="forge-tab-shop"
             >
-              🛒 ร้านค้าอุปกรณ์ ({state.forgeShop.length})
+              🛒 ซื้ออุปกรณ์ ({state.forgeShop.length})
+            </button>
+            <button
+              type="button"
+              className={`minimal-tab ${shopTab === 'supplies' ? 'is-active' : ''}`}
+              onClick={() => setShopTab('supplies')}
+              data-testid="forge-tab-supplies"
+            >
+              🧪 หินตีบวก &amp; ยา (3)
             </button>
           </div>
 
           <div className="forge-bar-right">
-            <button
-              type="button"
-              className="btn-pixel btn-pixel-primary btn-compact"
-              disabled={state.gold < POTION_PRICE}
-              onClick={() => dispatch({ type: 'BUY_POTION' })}
-              data-testid="btn-buy-potion"
-              title="โพชันฟื้นฟู 45% HP และดึงหลุด Death's Door (พกลงดันสูงสุด 3 ขวด)"
-            >
-              + โพชัน ({POTION_PRICE}G)
-            </button>
-            {mode === 'shop' && (
+            {shopTab === 'equipment' ? (
               <button
                 type="button"
                 className="btn-pixel btn-pixel-ghost btn-compact"
@@ -136,155 +80,166 @@ export const ForgeShopPanel: React.FC = () => {
                 onClick={() => dispatch({ type: 'REFRESH_FORGE_SHOP' })}
                 data-testid="btn-refresh-forge-shop"
               >
-                รีเฟรช ({FORGE_SHOP_REFRESH_COST}G)
+                รีเฟรชสินค้า ({FORGE_SHOP_REFRESH_COST}G)
               </button>
+            ) : (
+              <span className="shop-hint-chip">ตีบวกอุปกรณ์ได้ที่หน้าตัวละคร (คลิกฮีโร่ด้านขวา)</span>
             )}
           </div>
         </div>
 
-        {/* Genshin-Style Split: Left Icon Grid + Right Minimal Inspector */}
-        <div className="forge-genshin-split">
-          <div className="forge-grid-col">
-            {/* Category Filter Tabs */}
-            <div className="category-pill-bar" role="tablist" aria-label="หมวดหมู่อุปกรณ์">
-              {CATEGORY_TABS.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={category === cat.id}
-                  className={`cat-pill-btn ${category === cat.id ? 'is-active' : ''}`}
-                  onClick={() => setCategory(cat.id)}
-                  data-testid={`forge-filter-${cat.id}`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
+        {shopTab === 'equipment' ? (
+          <div className="forge-genshin-split">
+            <div className="forge-grid-col">
+              <div className="category-pill-bar" role="tablist" aria-label="หมวดหมู่อุปกรณ์">
+                {CATEGORY_TABS.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={category === cat.id}
+                    className={`cat-pill-btn ${category === cat.id ? 'is-active' : ''}`}
+                    onClick={() => setCategory(cat.id)}
+                    data-testid={`forge-filter-${cat.id}`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
 
-            {mode === 'inventory' ? (
-              filteredInventory.length === 0 ? (
-                <div className="minimal-empty-line">ยังไม่มีอุปกรณ์ในหมวดนี้</div>
+              {filteredShop.length === 0 ? (
+                <div className="minimal-empty-line">
+                  ไม่มีสินค้าในหมวดนี้ — กดรีเฟรชเพื่อเติมสินค้าใหม่
+                </div>
               ) : (
-                <div className="genshin-tile-grid" data-testid="forge-inventory-grid">
-                  {filteredInventory.map((entry) => (
+                <div className="genshin-tile-grid" data-testid="forge-equipment-shop">
+                  {filteredShop.map((offer) => (
                     <ItemTile
-                      key={entry.id}
-                      item={entry.item}
-                      ownerLabel={entry.ownerName}
-                      selected={selectedId === entry.id}
-                      onClick={() => setSelectedId(entry.id)}
-                      testId={`forge-tile-${entry.id}`}
+                      key={offer.id}
+                      item={offer.item}
+                      priceTag={offer.price}
+                      selected={selectedOfferId === offer.id}
+                      disabled={state.gold < offer.price}
+                      onClick={() => setSelectedOfferId(offer.id)}
+                      testId={`shop-tile-${offer.id}`}
                     />
                   ))}
                 </div>
-              )
-            ) : filteredShop.length === 0 ? (
-              <div className="minimal-empty-line">
-                ไม่มีสินค้าในหมวดนี้ — กดรีเฟรชเพื่อเติมสินค้าใหม่
-              </div>
-            ) : (
-              <div className="genshin-tile-grid" data-testid="forge-equipment-shop">
-                {filteredShop.map((offer) => (
-                  <ItemTile
-                    key={offer.id}
-                    item={offer.item}
-                    priceTag={offer.price}
-                    selected={selectedId === offer.id}
-                    disabled={state.gold < offer.price}
-                    onClick={() => setSelectedId(offer.id)}
-                    testId={`shop-tile-${offer.id}`}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+              )}
+            </div>
 
-          <div className="forge-inspector-col">
-            {selectedInvEntry ? (
-              (() => {
-                const { item, ownerHeroId, ownerName } = selectedInvEntry;
-                const cost = getUpgradeCost(item.upgradeLevel);
-                const maxUpgrade = getMaxUpgradeLevel(item.rarity);
-                const isMax = item.upgradeLevel >= maxUpgrade;
-                const canAfford = state.gold >= cost.gold && state.shards >= cost.shards;
-                return (
-                  <ItemInspectorCard
-                    item={item}
-                    ownerName={ownerName}
-                    showUpgradePreview
-                    testId="forge-item-inspector"
-                    actions={
-                      <div className="forge-inspector-actions">
-                        <button
-                          type="button"
-                          className="btn-pixel btn-pixel-gold"
-                          disabled={isMax || !canAfford}
-                          onClick={() =>
-                            dispatch({
-                              type: 'FORGE_UPGRADE',
-                              itemId: item.id,
-                              ownerHeroId,
-                            })
-                          }
-                          data-testid={`btn-forge-upgrade-${item.id}`}
-                        >
-                          {isMax
-                            ? `ตีบวกเต็ม +${maxUpgrade}`
-                            : `ตีบวก +${item.upgradeLevel + 1} (${cost.gold}G · ${cost.shards} หิน)`}
-                        </button>
-
-                        {!ownerHeroId && (
-                          <div className="forge-secondary-actions">
-                            <button
-                              type="button"
-                              className="btn-pixel btn-pixel-ghost btn-compact"
-                              onClick={() => dispatch({ type: 'SALVAGE_ITEM', itemId: item.id })}
-                              data-testid={`btn-salvage-${item.id}`}
-                            >
-                              ย่อยเป็นหิน
-                            </button>
-                            <button
-                              type="button"
-                              className="btn-pixel btn-pixel-ghost btn-compact"
-                              onClick={() => dispatch({ type: 'SELL_ITEM', itemId: item.id })}
-                              data-testid={`btn-sell-${item.id}`}
-                            >
-                              ขาย (+{item.sellValue}G)
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    }
-                  />
-                );
-              })()
-            ) : selectedShopOffer ? (
-              <ItemInspectorCard
-                item={selectedShopOffer.item}
-                testId="forge-shop-inspector"
-                actions={
-                  <button
-                    type="button"
-                    className="btn-pixel btn-pixel-primary"
-                    disabled={state.gold < selectedShopOffer.price}
-                    onClick={() =>
-                      dispatch({ type: 'BUY_FORGE_ITEM', offerId: selectedShopOffer.id })
-                    }
-                    data-testid={`btn-buy-forge-item-${selectedShopOffer.id}`}
-                  >
-                    ซื้อเข้าคลัง ({selectedShopOffer.price} ทอง)
-                  </button>
-                }
-              />
-            ) : (
-              <div className="inspector-idle-box" data-testid="forge-inspector-idle">
-                <span className="drop-slot-icon">⚒</span>
-                <span>คลิกเลือกอุปกรณ์ทางซ้ายเพื่อดูรายละเอียดและตีบวก</span>
-              </div>
-            )}
+            <div className="forge-inspector-col">
+              {selectedShopOffer ? (
+                <ItemInspectorCard
+                  item={selectedShopOffer.item}
+                  testId="forge-shop-inspector"
+                  actions={
+                    <button
+                      type="button"
+                      className="btn-pixel btn-pixel-primary"
+                      disabled={state.gold < selectedShopOffer.price}
+                      onClick={() =>
+                        dispatch({ type: 'BUY_FORGE_ITEM', offerId: selectedShopOffer.id })
+                      }
+                      data-testid={`btn-buy-forge-item-${selectedShopOffer.id}`}
+                    >
+                      ซื้อเข้าคลัง ({selectedShopOffer.price} ทอง)
+                    </button>
+                  }
+                />
+              ) : (
+                <div className="inspector-idle-box" data-testid="forge-inspector-idle">
+                  <span className="drop-slot-icon">🛒</span>
+                  <span>คลิกเลือกอุปกรณ์ทางซ้ายเพื่อตรวจสอบสเตตัสก่อนซื้อ</span>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        ) : (
+          /* Supplies Counter: Upgrade Shards, Healing Potion, Elemental Resist Potion */
+          <div className="shop-supplies-stage" data-testid="shop-supplies-grid">
+            <article className="supply-card supply-shard" data-testid="supply-card-shard">
+              <div className="supply-card-head">
+                <div className="supply-icon-crest" aria-hidden="true">
+                  ◆
+                </div>
+                <div>
+                  <h3>หินตีบวก</h3>
+                  <span className="supply-owned-tag">
+                    มีอยู่ในคลัง: <strong>{state.shards}</strong> ชิ้น
+                  </span>
+                </div>
+              </div>
+              <p className="supply-desc">
+                วัตถุดิบหลักสำหรับตีบวกอาวุธ เกราะ และเครื่องประดับในหน้าอุปกรณ์ของตัวละคร เพื่อเพิ่ม
+                Main Stat และปลดล็อกช่อง Substat
+              </p>
+              <button
+                type="button"
+                className="btn-pixel btn-pixel-gold"
+                disabled={state.gold < SHARD_PRICE}
+                onClick={() => dispatch({ type: 'BUY_SHARD' })}
+                data-testid="btn-buy-shard"
+              >
+                ซื้อ +1 หินตีบวก ({SHARD_PRICE} ทอง)
+              </button>
+            </article>
+
+            <article className="supply-card supply-heal" data-testid="supply-card-potion">
+              <div className="supply-card-head">
+                <div className="supply-icon-crest" aria-hidden="true">
+                  🧪
+                </div>
+                <div>
+                  <h3>ยาฮีล (โพชันฟื้นฟู)</h3>
+                  <span className="supply-owned-tag">
+                    มีอยู่ในคลัง: <strong>{state.potionsOwned}</strong> ขวด
+                  </span>
+                </div>
+              </div>
+              <p className="supply-desc">
+                ฟื้นฟูพลังชีวิต 45% Max HP ให้เพื่อน 1 คนในสนามรบ และดึงออกจากสถานะ Death&apos;s Door
+                ทันทีโดยไม่เสียเทิร์น (พกลงดันสูงสุด 3 ขวด)
+              </p>
+              <button
+                type="button"
+                className="btn-pixel btn-pixel-primary"
+                disabled={state.gold < POTION_PRICE}
+                onClick={() => dispatch({ type: 'BUY_POTION' })}
+                data-testid="btn-buy-potion"
+              >
+                ซื้อยาฮีล ({POTION_PRICE} ทอง)
+              </button>
+            </article>
+
+            <article className="supply-card supply-resist" data-testid="supply-card-resist-potion">
+              <div className="supply-card-head">
+                <div className="supply-icon-crest" aria-hidden="true">
+                  🛡
+                </div>
+                <div>
+                  <h3>ยาต้านธาตุ</h3>
+                  <span className="supply-owned-tag">
+                    มีอยู่ในคลัง: <strong>{state.resistPotionsOwned ?? 0}</strong> ขวด
+                  </span>
+                </div>
+              </div>
+              <p className="supply-desc">
+                มอบบัฟ +30% ต้านธาตุไฟและต้านธาตุน้ำให้ทั้งปาร์ตี้นาน 3 เทิร์นโดยไม่เสียเทิร์น
+                ช่วยลดดาเมจเวทธาตุและบอสคอมโบระเหย (พกลงดันสูงสุด 3 ขวด)
+              </p>
+              <button
+                type="button"
+                className="btn-pixel btn-pixel-primary"
+                disabled={state.gold < RESIST_POTION_PRICE}
+                onClick={() => dispatch({ type: 'BUY_RESIST_POTION' })}
+                data-testid="btn-buy-resist-potion"
+              >
+                ซื้อยาต้านธาตุ ({RESIST_POTION_PRICE} ทอง)
+              </button>
+            </article>
+          </div>
+        )}
       </div>
     </div>
   );

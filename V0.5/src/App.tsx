@@ -1,4 +1,5 @@
 import React from 'react';
+import { GuideCodexModal } from './components/common/GuideCodexModal';
 import { TopBar } from './components/common/TopBar';
 import { DungeonScreen } from './components/dungeon/DungeonScreen';
 import { TownScreen } from './components/town/TownScreen';
@@ -11,6 +12,7 @@ const GameShell: React.FC = () => {
     <div className="app-shell">
       <TopBar />
       {state.activeRun ? <DungeonScreen /> : <TownScreen key={townResetEpoch} />}
+      <GuideCodexModal />
     </div>
   );
 };

@@ -1,20 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CLASSES } from '../../data/classes';
-import { getScaledSkill, getSkillsByClass, SKILLS } from '../../data/skills';
+import { getScaledSkill, SKILLS } from '../../data/skills';
 import {
   canUseSkill,
   getActiveUnit,
+  getCombatEquippedSkills,
   getUnitEffectiveStats,
   getValidTargetIds,
   hasUnlockedUltimate,
   previewSkillOnTarget,
 } from '../../engine/combat';
 import { useGame } from '../../state/gameStore';
-import type { CombatUnit } from '../../types/game';
+import type { CombatUnit, ElementAura } from '../../types/game';
 import { HeroDetailModal } from '../common/HeroDetailModal';
 import { RankDots } from '../common/RankDots';
 import { ElementIcon, SkullIcon } from '../visuals/Icons';
 import { UnitSprite } from '../visuals/UnitSprite';
+
+const AURA_LABELS: Record<ElementAura, string> = {
+  fire: 'ติดไฟ',
+  water: 'เปียก',
+  ice: 'หนาวเย็น',
+  lightning: 'ประจุไฟฟ้า',
+};
 
 const BattlefieldBackdrop: React.FC = () => (
   <svg
@@ -61,7 +69,16 @@ const BattlefieldBackdrop: React.FC = () => (
 
 function getLogLineClass(line: string): string {
   if (line.includes("DEATH'S DOOR") || line.includes('DEATHBLOW')) return 'log-line log-danger';
-  if (line.includes('ระเหย') || line.includes('CRIT')) return 'log-line log-combo';
+  if (
+    line.includes('ระเหย') ||
+    line.includes('ละลาย') ||
+    line.includes('โอเวอร์โหลด') ||
+    line.includes('ชาร์จไฟฟ้า') ||
+    line.includes('นำไฟฟ้ายิ่งยวด') ||
+    line.includes('CRIT')
+  ) {
+    return 'log-line log-combo';
+  }
   if (line.includes('💚') || line.includes('🧪')) return 'log-line log-heal';
   if (line.includes('DODGE')) return 'log-line log-dodge';
   if (line.startsWith('---')) return 'log-line log-round';
@@ -69,7 +86,7 @@ function getLogLineClass(line: string): string {
 }
 
 export const CombatArena: React.FC = () => {
-  const { state, dispatch, combatSpeed, toggleCombatSpeed } = useGame();
+  const { state, dispatch, combatSpeed, toggleCombatSpeed, openGuide } = useGame();
   const run = state.activeRun;
   const combat = run?.combat;
 
@@ -81,34 +98,31 @@ export const CombatArena: React.FC = () => {
   const activeUnit = combat ? getActiveUnit(combat) : undefined;
   const isHeroTurn = Boolean(activeUnit && activeUnit.side === 'hero' && combat?.status === 'ongoing');
 
-  // Clear selected skill & hover target whenever the active unit switches (prevents stale state across same-class heroes)
   useEffect(() => {
     setSelectedSkillId(null);
     setHoveredTargetId(null);
     setPotionMode(false);
   }, [activeUnit?.id, combat?.round]);
 
-  // Show ONLY unlocked skills in the battle command bar
-  const unlockedActorSkills = useMemo(() => {
+  // Show ONLY equipped 4 Active + 1 Ultimate skills in the battle command bar
+  const equippedActorSkills = useMemo(() => {
     if (!activeUnit || activeUnit.side !== 'hero' || !activeUnit.classId) return [];
-    return getSkillsByClass(activeUnit.classId).filter(
-      (s) => (activeUnit.skillLevels[s.id] ?? 0) >= 1
-    );
+    return getCombatEquippedSkills(activeUnit);
   }, [activeUnit]);
 
   const usableSkillCount = useMemo(() => {
     if (!combat || !activeUnit || !isHeroTurn) return 0;
-    return unlockedActorSkills.filter((s) => canUseSkill(combat, activeUnit, s.id).ok).length;
-  }, [combat, activeUnit, isHeroTurn, unlockedActorSkills]);
+    return equippedActorSkills.filter((s) => canUseSkill(combat, activeUnit, s.id).ok).length;
+  }, [combat, activeUnit, isHeroTurn, equippedActorSkills]);
 
   const effectiveSelectedSkillId = useMemo(() => {
     if (!combat || !activeUnit || !isHeroTurn) return null;
     if (selectedSkillId && canUseSkill(combat, activeUnit, selectedSkillId).ok) {
       return selectedSkillId;
     }
-    const firstUsable = unlockedActorSkills.find((s) => canUseSkill(combat, activeUnit, s.id).ok);
+    const firstUsable = equippedActorSkills.find((s) => canUseSkill(combat, activeUnit, s.id).ok);
     return firstUsable?.id ?? null;
-  }, [combat, activeUnit, isHeroTurn, selectedSkillId, unlockedActorSkills]);
+  }, [combat, activeUnit, isHeroTurn, selectedSkillId, equippedActorSkills]);
 
   const selectedSkill = effectiveSelectedSkillId ? SKILLS[effectiveSelectedSkillId] : null;
   const validTargets = useMemo(() => {
@@ -150,17 +164,17 @@ export const CombatArena: React.FC = () => {
 
   const livingHeroes = combat.heroes.filter((h) => !h.isDead).sort((a, b) => a.rank - b.rank);
   const livingEnemies = combat.enemies.filter((e) => !e.isDead).sort((a, b) => a.rank - b.rank);
+  const activeSummons = (combat.summons ?? []).filter((s) => s.hp > 0);
 
   const heroSlots = [4, 3, 2, 1].map((rank) => ({
     rank,
     unit: livingHeroes.find((h) => h.rank === rank) ?? null,
   }));
 
-  // Determine helpful reposition hint when ALL unlocked skills are out of rank / unavailable
   const outOfRankHint = useMemo(() => {
     if (!isHeroTurn || !activeUnit || usableSkillCount > 0) return null;
-    const minNeeded = Math.min(...unlockedActorSkills.flatMap((s) => s.launchRanks));
-    const maxNeeded = Math.max(...unlockedActorSkills.flatMap((s) => s.launchRanks));
+    const minNeeded = Math.min(...equippedActorSkills.flatMap((s) => s.launchRanks));
+    const maxNeeded = Math.max(...equippedActorSkills.flatMap((s) => s.launchRanks));
     if (activeUnit.rank > maxNeeded && activeUnit.rank > 1) {
       return `อยู่นอกระยะสกิล (Rank ${activeUnit.rank}) — กด 'ขยับหน้า ▶' เพื่อกลับเข้า Rank ${activeUnit.rank - 1}!`;
     }
@@ -168,7 +182,7 @@ export const CombatArena: React.FC = () => {
       return `อยู่นอกระยะสกิล (Rank ${activeUnit.rank}) — กด '◀ ถอยหลัง' เพื่อถอยไป Rank ${activeUnit.rank + 1}!`;
     }
     return 'ไม่มีสกิลที่กดใช้ได้ในเทิร์นนี้ — กดขยับแถว หรือกด "ข้ามเทิร์น" เพื่อดำเนินการต่อ';
-  }, [isHeroTurn, activeUnit, usableSkillCount, unlockedActorSkills, livingHeroes.length]);
+  }, [isHeroTurn, activeUnit, usableSkillCount, equippedActorSkills, livingHeroes.length]);
 
   const handleUnitClick = (unit: CombatUnit) => {
     if (!isHeroTurn || !activeUnit) return;
@@ -220,7 +234,7 @@ export const CombatArena: React.FC = () => {
 
   return (
     <section className="combat-arena" data-testid="combat-arena">
-      {/* Turn Order Ribbon + Combat Speed Toggle */}
+      {/* Turn Order Ribbon + Combat Combo Guide + Speed Toggle */}
       <div className="turn-ribbon">
         <span className="round-pill">รอบที่ {combat.round}</span>
         <div className="turn-order-list">
@@ -243,21 +257,63 @@ export const CombatArena: React.FC = () => {
             );
           })}
         </div>
-        <button
-          type="button"
-          className="btn btn-xs btn-secondary speed-toggle-btn"
-          onClick={toggleCombatSpeed}
-          data-testid="btn-combat-speed"
-          title="สลับความเร็วเทิร์นศัตรู (1× ปกติ / 2× เร็ว)"
-        >
-          ⚡ ความเร็ว {combatSpeed}×
-        </button>
+
+        <div className="turn-ribbon-tools">
+          <button
+            type="button"
+            className="btn btn-xs btn-gold combo-guide-btn"
+            onClick={() => openGuide('combos')}
+            data-testid="btn-combat-combo-guide"
+            title="เปิดตารางคอมโบธาตุ 6 คู่ระหว่างต่อสู้ (ไม่เสียเทิร์น)"
+          >
+            ⚡ คอมโบธาตุ
+          </button>
+          <button
+            type="button"
+            className="btn btn-xs btn-secondary speed-toggle-btn"
+            onClick={toggleCombatSpeed}
+            data-testid="btn-combat-speed"
+            title="สลับความเร็วเทิร์นศัตรู (1× ปกติ / 2× เร็ว)"
+          >
+            ความเร็ว {combatSpeed}×
+          </button>
+        </div>
       </div>
+
+      {/* Summon Layer Strip (shown whenever Summoner has active summons!) */}
+      {activeSummons.length > 0 && (
+        <div className="summon-layer-bar" data-testid="summon-layer-bar">
+          <span className="summon-layer-label">🔮 Summon Layer ({activeSummons.length}/2):</span>
+          <div className="summon-cards">
+            {activeSummons.map((sum) => (
+              <div
+                key={sum.id}
+                className={`summon-chip element-${sum.element}`}
+                data-testid={`summon-card-${sum.kind}`}
+              >
+                <ElementIcon element={sum.element} size={14} />
+                <strong>{sum.name}</strong>
+                <span>
+                  HP {sum.hp}/{sum.maxHp}
+                </span>
+                {sum.soakFrontlinePct ? (
+                  <span className="summon-role-tag">รับดาเมจแนวหน้า 30%</span>
+                ) : (
+                  <span className="summon-role-tag">แปะ [เปียกชุ่ม] ทุกเทิร์น</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Panoramic 4v4 Battlefield Diorama */}
       <div
         className={`battle-stage ${
-          fx?.kind === 'vaporize' || fx?.kind === 'crit'
+          fx?.kind === 'vaporize' ||
+          fx?.kind === 'melt' ||
+          fx?.kind === 'overload' ||
+          fx?.kind === 'crit'
             ? 'stage-shake-strong'
             : fx?.kind === 'hit'
               ? 'stage-shake'
@@ -309,8 +365,16 @@ export const CombatArena: React.FC = () => {
                       {unit.aura && (
                         <span className={`aura-pill aura-${unit.aura.element}`}>
                           <ElementIcon element={unit.aura.element} size={13} />
-                          {unit.aura.element === 'fire' ? 'ติดไฟ' : 'เปียก'}
+                          {AURA_LABELS[unit.aura.element]}
                         </span>
+                      )}
+                      {(unit.riposteTurns ?? 0) > 0 && (
+                        <span className="buff-pill status-riposte">
+                          ⚔ Riposte ({unit.riposteTurns})
+                        </span>
+                      )}
+                      {(unit.frozenTurns ?? 0) > 0 && (
+                        <span className="buff-pill status-frozen">❄ แช่แข็ง</span>
                       )}
                       {unit.isDeathsDoor && (
                         <span className="dd-badge">
@@ -408,10 +472,21 @@ export const CombatArena: React.FC = () => {
                       data-testid={`enemy-aura-${unit.rank}`}
                     >
                       <ElementIcon element={unit.aura.element} size={13} />
-                      {unit.aura.element === 'fire' ? 'ติดไฟ' : 'เปียก'}
+                      {AURA_LABELS[unit.aura.element]}
                     </span>
                   )}
+                  {(unit.frozenTurns ?? 0) > 0 && (
+                    <span className="buff-pill status-frozen">❄ แช่แข็ง</span>
+                  )}
+                  {(unit.exposedTurns ?? 0) > 0 && (
+                    <span className="buff-pill status-exposed">เสียหลัก +20%</span>
+                  )}
+                  {(unit.brandTurns ?? 0) > 0 && (
+                    <span className="buff-pill status-brand">✦ ตราพิพากษา</span>
+                  )}
                   {unit.burn && <span className="burn-pill">เผา {unit.burn.turns}T</span>}
+                  {unit.shock && <span className="buff-pill status-shock">⚡ ช็อต {unit.shock.turns}T</span>}
+                  {unit.bleed && <span className="burn-pill">🩸 เลือดไหล {unit.bleed.turns}T</span>}
                   {unit.buffs.map((b) => (
                     <span key={b.id} className="buff-pill">
                       {b.label}
@@ -436,6 +511,7 @@ export const CombatArena: React.FC = () => {
                     />
                     <span className="bar-label">
                       HP {unit.hp}/{unit.maxHp}
+                      {unit.shield > 0 ? ` (+${unit.shield})` : ''}
                     </span>
                   </div>
                   <div className="unit-mini-stats">
@@ -452,9 +528,8 @@ export const CombatArena: React.FC = () => {
         </div>
       </div>
 
-      {/* Redesigned Tactical Command Dock (Clear Rank Dots + Live Forecast + Never Freezes) */}
+      {/* Tactical Command Dock */}
       <div className="command-tray">
-        {/* Left: Active Unit Controls */}
         <div className="tray-actor-card">
           {activeUnit ? (
             <>
@@ -526,7 +601,17 @@ export const CombatArena: React.FC = () => {
                   onClick={() => setPotionMode((v) => !v)}
                   data-testid="btn-combat-potion"
                 >
-                  🧪 โพชัน ({run.potionsLeft})
+                  🧪 ยาฮีล ({run.potionsLeft})
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-xs btn-secondary"
+                  disabled={!isHeroTurn || (run.resistPotionsLeft ?? 0) <= 0}
+                  onClick={() => dispatch({ type: 'COMBAT_USE_RESIST_POTION' })}
+                  title="เพิ่ม +30% ต้านทั้ง 4 ธาตุให้ทั้งทีม 3 เทิร์น (ไม่เสียเทิร์น)"
+                  data-testid="btn-combat-resist-potion"
+                >
+                  🛡 ต้านธาตุ ({run.resistPotionsLeft ?? 0})
                 </button>
                 <button
                   type="button"
@@ -555,7 +640,7 @@ export const CombatArena: React.FC = () => {
           )}
         </div>
 
-        {/* Center: Forecast Ribbon + Clean Unlocked Skill Deck */}
+        {/* Center: Forecast Ribbon + Equipped 4+1 Skill Deck */}
         <div className="tray-center-column">
           <div className="tactical-forecast-bar" data-testid="tactical-forecast">
             {isHeroTurn && forecast && previewTarget ? (
@@ -581,15 +666,18 @@ export const CombatArena: React.FC = () => {
                       {forecast.minDamage}–{forecast.maxDamage}
                     </strong>
                   </span>
-                  {forecast.willVaporize && (
-                    <span className="forecast-vap">💥 ระเหย {forecast.vaporizeMult}×!</span>
+                  {forecast.reactionLabel && (
+                    <span className="forecast-vap">
+                      💥 {forecast.reactionLabel}
+                      {forecast.vaporizeMult > 1 ? ` ${forecast.vaporizeMult}×!` : '!'}
+                    </span>
                   )}
                 </div>
               )
             ) : (
               <span className="muted-tag">
                 {isHeroTurn
-                  ? 'ชี้เมาส์บนศัตรูเพื่อดูโอกาสโดน (HIT), โอกาสคริ (CRIT) และช่วงดาเมจคาดการณ์'
+                  ? 'ชี้เมาส์บนศัตรูเพื่อดูโอกาสโดน (HIT), โอกาสคริ (CRIT) และคอมโบธาตุที่จะเกิด'
                   : 'กำลังรอศัตรูออกแอ็กชัน...'}
               </span>
             )}
@@ -597,9 +685,9 @@ export const CombatArena: React.FC = () => {
 
           <div className="tray-skills-deck" data-testid="battle-command-skills">
             {isHeroTurn && activeUnit ? (
-              unlockedActorSkills.map((skill) => {
+              equippedActorSkills.map((skill) => {
                 const check = canUseSkill(combat, activeUnit, skill.id);
-                const lv = activeUnit.skillLevels[skill.id] ?? 1;
+                const lv = skill.ascendancyId ? 1 : (activeUnit.skillLevels[skill.id] ?? 1);
                 const scaled = getScaledSkill(skill, lv);
                 const cd = activeUnit.cooldowns[skill.id] ?? 0;
                 const isSelected = !potionMode && effectiveSelectedSkillId === skill.id;
@@ -618,7 +706,9 @@ export const CombatArena: React.FC = () => {
                     <div className="skill-btn-top">
                       <ElementIcon element={skill.element} size={15} />
                       <strong>{skill.name}</strong>
-                      <span className="skill-btn-lv">LV.{lv}</span>
+                      <span className="skill-btn-lv">
+                        {skill.ascendancyId ? '★' : `LV.${lv}`}
+                      </span>
                     </div>
 
                     <RankDots skill={skill} compact />
@@ -637,7 +727,7 @@ export const CombatArena: React.FC = () => {
                         {cd > 0
                           ? `⏳ รออีก ${cd} เทิร์น`
                           : !check.ok && skill.kind !== 'ultimate'
-                            ? `ต้องยืน R${skill.launchRanks.join(',')}`
+                            ? check.reason ?? `ต้องยืน R${skill.launchRanks.join(',')}`
                             : skill.kind === 'ultimate'
                               ? `ULT ${activeUnit.ultimateGauge}%`
                               : scaled.cooldown === 0
@@ -656,7 +746,6 @@ export const CombatArena: React.FC = () => {
           </div>
         </div>
 
-        {/* Right: Non-clipped Color-Coded Combat Log */}
         <div className="tray-log" data-testid="combat-log">
           <h4>บันทึกการต่อสู้</h4>
           <div className="log-entries">

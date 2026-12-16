@@ -3,7 +3,7 @@ import { exportSaveJson } from '../../engine/storage';
 import { useGame } from '../../state/gameStore';
 
 export const TopBar: React.FC = () => {
-  const { state, dispatch } = useGame();
+  const { state, dispatch, openGuide } = useGame();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleExport = () => {
@@ -12,7 +12,7 @@ export const TopBar: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'radiant-spire-v06-save.json';
+    a.download = 'radiant-spire-v08-save.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -38,7 +38,7 @@ export const TopBar: React.FC = () => {
         <div>
           <h1 className="brand-title">Radiant Spire</h1>
           <span className="brand-sub">
-            V0.6 Pixel City | Checkpoint สูงสุด: ชั้น {state.unlockedCheckpoint}
+            V0.8 Ascendancy &amp; Codex | Checkpoint สูงสุด: ชั้น {state.unlockedCheckpoint}
             {state.demoCleared ? ' (พิชิตชั้น 10 แล้ว!)' : ''}
           </span>
         </div>
@@ -57,13 +57,26 @@ export const TopBar: React.FC = () => {
           <span className="res-label">หยดน้ำตาฟีนิกซ์</span>
           <strong data-testid="res-tears">{state.phoenixTears}</strong>
         </div>
-        <div className="res-pill" title="โพชันฟื้นฟูในคลังเมือง">
-          <span className="res-label">โพชัน</span>
+        <div className="res-pill" title="ยาฮีลในคลังเมือง (ฟื้นฟู 45% HP)">
+          <span className="res-label">ยาฮีล</span>
           <strong data-testid="res-potions">{state.potionsOwned}</strong>
+        </div>
+        <div className="res-pill" title="ยาต้านธาตุในคลังเมือง (+30% ต้าน 4 ธาตุทั้งทีม)">
+          <span className="res-label">ยาต้านธาตุ</span>
+          <strong data-testid="res-resist-potions">{state.resistPotionsOwned ?? 0}</strong>
         </div>
       </div>
 
       <div className="top-bar-actions">
+        <button
+          type="button"
+          className="btn btn-gold btn-sm codex-open-btn"
+          onClick={() => openGuide(inDungeon ? 'combos' : 'town')}
+          data-testid="btn-open-codex"
+          title="เปิดคัมภีร์คู่มือเกม (สถานที่ในเมือง, อัปเวล, ตีบวก, ธาตุ, คอมโบธาตุ, คลาสย่อย)"
+        >
+          📖 คู่มือเกม
+        </button>
         <button type="button" className="btn btn-ghost btn-sm" onClick={handleExport}>
           Export เซฟ
         </button>

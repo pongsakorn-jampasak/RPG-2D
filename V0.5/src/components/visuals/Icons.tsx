@@ -29,6 +29,45 @@ export const ElementIcon: React.FC<{ element: ElementType; size?: number }> = ({
       </svg>
     );
   }
+  if (element === 'ice') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-label="ธาตุน้ำแข็ง" className="icon-svg">
+        <path
+          d="M12 2.5V21.5M3.8 7.2L20.2 16.8M20.2 7.2L3.8 16.8"
+          stroke="#67e8f9"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <polygon points="12,7 16,12 12,17 8,12" fill="#a5f3fc" stroke="#ecfeff" strokeWidth="1.1" />
+      </svg>
+    );
+  }
+  if (element === 'lightning') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-label="ธาตุสายฟ้า" className="icon-svg">
+        <path
+          d="M13.5 2L5.5 13H11.5L10 22L18.5 10.5H12.5L13.5 2Z"
+          fill="#c084fc"
+          stroke="#f3e8ff"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (element === 'radiant') {
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" aria-label="ธาตุแสง" className="icon-svg">
+        <path
+          d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+          fill="#fde047"
+          stroke="#fef9c3"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-label="กายภาพ" className="icon-svg">
       <path

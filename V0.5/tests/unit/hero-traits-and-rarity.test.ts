@@ -42,7 +42,7 @@ describe('Starter Rules, Hero Rarity, Personality Traits, Skill Tree & Recruit B
       const unlocked = getSkillsByClass(cid).filter((s) => (hero.skillLevels[s.id] ?? 0) >= 1);
       expect(unlocked).toHaveLength(1);
       expect(unlocked[0].id).toBe(getRootSkillId(cid));
-      expect(unlocked[0].element).toBe('physical');
+      expect(unlocked[0].element).toBe(cid === 'healer' ? 'water' : 'physical');
     }
   });
 

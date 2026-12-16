@@ -1,6 +1,7 @@
+import { getTotalAscendancyPointsForLevel } from '../data/ascendancies';
 import { getMaxUpgradeLevel } from '../data/items';
 import { MONSTERS } from '../data/monsters';
-import { getRootSkillId } from '../data/skills';
+import { getRootSkillId, normalizeEquippedLoadout } from '../data/skills';
 import type {
   AffixStat,
   CombatUnit,
@@ -87,6 +88,17 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
     const hp = safeFinite(unit.hp, unit.isDead ? 0 : maxHp);
     return {
       ...unit,
+      ascendancyId: unit.ascendancyId ?? hero?.ascendancyId ?? null,
+      ascendancyNodes: Array.isArray(unit.ascendancyNodes)
+        ? unit.ascendancyNodes
+        : hero?.ascendancyNodes ?? [],
+      equippedActiveIds: Array.isArray(unit.equippedActiveIds)
+        ? unit.equippedActiveIds
+        : hero?.equippedActiveIds ?? [],
+      equippedUltimateId:
+        unit.equippedUltimateId !== undefined
+          ? unit.equippedUltimateId
+          : hero?.equippedUltimateId ?? null,
       hp: Math.max(0, Math.min(maxHp, hp)),
       maxHp,
       shield: safeFinite(unit.shield, 0),
@@ -98,9 +110,15 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
       critDmg: safeFinite(unit.critDmg, stats?.critDmg ?? 150),
       fireDmgPct: safeFinite(unit.fireDmgPct, stats?.fireDmgPct ?? 0),
       waterDmgPct: safeFinite(unit.waterDmgPct, stats?.waterDmgPct ?? 0),
+      iceDmgPct: safeFinite(unit.iceDmgPct, stats?.iceDmgPct ?? 0),
+      lightningDmgPct: safeFinite(unit.lightningDmgPct, stats?.lightningDmgPct ?? 0),
+      radiantDmgPct: safeFinite(unit.radiantDmgPct, stats?.radiantDmgPct ?? 0),
+      reactionDmgPct: safeFinite(unit.reactionDmgPct, stats?.reactionDmgPct ?? 0),
       healBonusPct: safeFinite(unit.healBonusPct, stats?.healBonusPct ?? 0),
       fireRes: safeFinite(unit.fireRes, stats?.fireRes ?? 0),
       waterRes: safeFinite(unit.waterRes, stats?.waterRes ?? 0),
+      iceRes: safeFinite(unit.iceRes, stats?.iceRes ?? 0),
+      lightningRes: safeFinite(unit.lightningRes, stats?.lightningRes ?? 0),
       deathblowResPenalty: safeFinite(unit.deathblowResPenalty, 0),
       ultimateGauge: safeFinite(unit.ultimateGauge, 0),
       cooldowns: unit.cooldowns && typeof unit.cooldowns === 'object' ? { ...unit.cooldowns } : {},
@@ -132,6 +150,7 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
   const hp = safeFinite(unit.hp, unit.isDead ? 0 : maxHp);
   return {
     ...unit,
+    isBossOrMiniBoss: unit.isBossOrMiniBoss ?? Boolean(mDef?.isBoss || mDef?.isMiniBoss),
     hp: Math.max(0, Math.min(maxHp, hp)),
     maxHp,
     shield: safeFinite(unit.shield, 0),
@@ -143,9 +162,15 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
     critDmg: safeFinite(unit.critDmg, mDef?.stats.critDmg ?? 150),
     fireDmgPct: safeFinite(unit.fireDmgPct, 0),
     waterDmgPct: safeFinite(unit.waterDmgPct, 0),
+    iceDmgPct: safeFinite(unit.iceDmgPct, 0),
+    lightningDmgPct: safeFinite(unit.lightningDmgPct, 0),
+    radiantDmgPct: safeFinite(unit.radiantDmgPct, 0),
+    reactionDmgPct: safeFinite(unit.reactionDmgPct, 0),
     healBonusPct: safeFinite(unit.healBonusPct, 0),
     fireRes: safeFinite(unit.fireRes, mDef?.stats.fireRes ?? 0),
     waterRes: safeFinite(unit.waterRes, mDef?.stats.waterRes ?? 0),
+    iceRes: safeFinite(unit.iceRes, mDef?.stats.iceRes ?? 0),
+    lightningRes: safeFinite(unit.lightningRes, mDef?.stats.lightningRes ?? 0),
     deathblowResPenalty: 0,
     ultimateGauge: 0,
     cooldowns: unit.cooldowns && typeof unit.cooldowns === 'object' ? { ...unit.cooldowns } : {},
@@ -155,20 +180,53 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
 
 function migrateHero(hero: Hero): Hero {
   const rootId = getRootSkillId(hero.primaryClassId);
-  const nextLevels = { ...hero.skillLevels };
+  const nextLevels: Record<string, number> = { ...hero.skillLevels };
+
+  // Migrate legacy V0.7 skill IDs smoothly
+  if (nextLevels['hydro_surge'] && !nextLevels['ice_lance']) {
+    nextLevels['ice_lance'] = nextLevels['hydro_surge'];
+    delete nextLevels['hydro_surge'];
+  }
+  if (nextLevels['staff_strike']) {
+    nextLevels['purifying_stream'] = Math.max(
+      nextLevels['purifying_stream'] ?? 0,
+      nextLevels['staff_strike']
+    );
+    delete nextLevels['staff_strike'];
+  }
+
   if (!nextLevels[rootId] || nextLevels[rootId] < 1) {
     nextLevels[rootId] = 1;
   }
-  return {
+
+  const ascNodes = Array.isArray(hero.ascendancyNodes) ? hero.ascendancyNodes : [];
+  const totalAscForLv = getTotalAscendancyPointsForLevel(hero.level ?? 1);
+  const ascPoints =
+    typeof hero.ascendancyPoints === 'number' && Number.isFinite(hero.ascendancyPoints)
+      ? hero.ascendancyPoints
+      : Math.max(0, totalAscForLv - ascNodes.length);
+
+  const partial: Hero = {
     ...hero,
+    ascendancyId: hero.ascendancyId ?? null,
+    ascendancyPoints: ascPoints,
+    ascendancyNodes: ascNodes,
     rarity: hero.rarity ?? 'common',
     traits: Array.isArray(hero.traits) ? hero.traits : [],
     skillLevels: nextLevels,
+    equippedActiveIds: Array.isArray(hero.equippedActiveIds) ? hero.equippedActiveIds : [],
+    equippedUltimateId: hero.equippedUltimateId ?? null,
     equipment: {
       weapon: migrateItem(hero.equipment?.weapon ?? null),
       armor: migrateItem(hero.equipment?.armor ?? null),
       accessory: migrateItem(hero.equipment?.accessory ?? null),
     },
+  };
+
+  const loadout = normalizeEquippedLoadout(partial);
+  return {
+    ...partial,
+    ...loadout,
   };
 }
 
@@ -222,6 +280,7 @@ export function validateGameState(input: unknown): ValidationResult | Validation
   const migratedRun = rawState.activeRun
     ? {
         ...rawState.activeRun,
+        resistPotionsLeft: safeFinite(rawState.activeRun.resistPotionsLeft, 0),
         bag: {
           ...rawState.activeRun.bag,
           items: (rawState.activeRun.bag?.items ?? [])
@@ -231,6 +290,9 @@ export function validateGameState(input: unknown): ValidationResult | Validation
         combat: rawState.activeRun.combat
           ? {
               ...rawState.activeRun.combat,
+              summons: Array.isArray(rawState.activeRun.combat.summons)
+                ? rawState.activeRun.combat.summons
+                : [],
               heroes: (rawState.activeRun.combat.heroes ?? []).map((u) =>
                 migrateCombatUnit(u, migratedRoster)
               ),
@@ -251,6 +313,7 @@ export function validateGameState(input: unknown): ValidationResult | Validation
     ok: true,
     state: {
       ...rawState,
+      resistPotionsOwned: safeFinite(rawState.resistPotionsOwned, 0),
       roster: migratedRoster,
       stash: migratedStash,
       recruitBoard: migratedBoard,

@@ -7,9 +7,9 @@
 ## 1. ภาพรวมโปรเจกต์และเอกสารออกแบบ (Documentation Map)
 
 - **แนวเกม:** Solo-player High Fantasy 4v4 Turn-Based Party Dungeon Crawler (ระบบแถว Rank 1–4 สไตล์ *Darkest Dungeon* แบบไม่มี Stress, ไม่มี Mana ใช้ Cooldown + Ultimate, คอมโบธาตุสไตล์ *Genshin*, อุปกรณ์สุ่มสเตตัสสไตล์ *Path of Exile*, เดิมพันสูงแบบ Death's Door / Retreat vs Party Wipe Permadeath)
-- **เอกสาร Full Spec (V1 — 100 ชั้น, 6 อาชีพ, 4 ธาตุ, 6 ช่องอุปกรณ์):**
-  - `docs/00-index.md`, `docs/01-overview.md`, `docs/02-combat.md`, `docs/03-classes-skills.md`, `docs/04-items-poe.md`, `docs/05-dungeon-town.md`
-- **เอกสารและโค้ด Solo-Dev Prototype (V0.5 — 10 ชั้น, 3 อาชีพ, 2 ธาตุ, 3 ช่องอุปกรณ์):**
+- **เอกสาร Full Spec (V1 — 100 ชั้น, 6 อาชีพไร้ความแรร์ + 12 คลาสย่อยสไตล์ PoE, 4 ธาตุคอมโบสมมาตร 6 คู่, 6 ช่องอุปกรณ์):**
+  - `V1/docs/00-index.md`, `V1/docs/01-overview.md`, `V1/docs/02-combat.md`, `V1/docs/03-classes-skills.md`, `V1/docs/classes/01-tank.md`–`06-rogue.md`, `V1/docs/04-items-poe.md`, `V1/docs/05-dungeon-town.md`, `V1/docs/06-lore-and-art-direction.md`, `V1/docs/07-elemental-combos.md`
+- **เอกสารและโค้ด Solo-Dev Prototype (V0.8 on `V0.5/` — 10 ชั้น, 3 อาชีพชุดสกิลใหม่ + 6 คลาสย่อย PoE, 4 ธาตุ 6 คอมโบ, คู่มือ Codex 7 หมวด + ดูคอมโบธาตุระหว่างต่อสู้):**
   - สเปก: `V0.5/GDD-V0.5.md`
   - โค้ดแอปพลิเคชัน PC Desktop: `V0.5/` (Electron + React 18 + TypeScript + Vite)
 
@@ -22,53 +22,38 @@
 - ตรวจสอบสภาพแวดล้อมเครื่องพัฒนา (มี Node.js & npm พร้อมใช้งาน) จึงเลือก **Electron + Vite + React + TypeScript** พร้อมแยก Pure Game Engine (`src/engine/`) ออกจาก UI
 - จัดทำและได้รับอนุมัติแผนงาน (`implementation_plan.md`) ก่อนเริ่มเขียนโค้ด
 
-### Phase 2: Implementation (`V0.5/` — อัปเกรดต่อเนื่องสู่ V0.6 Pixel City Hub & 4 Locations)
+### Phase 2: Implementation (`V0.5/` — อัปเกรดสู่ V0.8 Ascendancy, 6-Combo Combat & Radiant Codex)
 - **Desktop Shell (`V0.5/electron/`):** `main.cjs` (หน้าต่าง PC `1280×800`, ปิด menu bar, โหลด Vite dev หรือ `dist/index.html`) และ `preload.cjs`
-- **V0.6 Pixel Art Town Hub & 4 Full-Screen Scenes (`V0.5/public/assets/pixel/`):**
-  - `town-hub.png` (ทิวทัศน์ลานกลางเมืองเรเดียนต์สไตล์ 16-bit/32-bit HD Pixel Art พร้อมน้ำพุกลางเมือง, หอคอยเรเดียนต์, และอาคารสำคัญ 4 แห่ง)
-  - `guild-interior.png` (ภายในสมาคมนักผจญภัยพร้อมบอร์ดรับสมัครและเคาน์เตอร์)
-  - `forge-interior.png` (ภายในโรงตีเหล็กพร้อมเตาหลอม ทั่ง และชั้นอาวุธ)
-  - `temple-interior.png` (ภายในวิหารแห่งแสงพร้อม **รูปปั้นเทวทูตสีทอง** กลางแท่นบูชาและกระจกสี)
-  - `dungeon-gate.png` (ปากถ้ำทางเข้าดันเจี้ยนพร้อมซุ้มหินโบราณและผลึกคริสตัลเรืองแสง)
-- **Data-Driven Configs (`V0.5/src/types/`, `V0.5/src/data/`):**
-  - `game.ts` — Data Models รองรับการขยายเป็น V1 (`secondaryClassId: null`, Array-based classes/slots/elements) พร้อม **13 Combat Stats** (`HP, HP%, ATK Flat, ATK%, PROT%, DODGE% จาก SPD, ACC%, CRIT RATE 5%..100%, CRIT DMG 150%+ ไม่จำกัดเพดาน, SPD เริ่ม 10, โบนัสไฟ%, โบนัสน้ำ%, โบนัสฮีล%`) และ **2 Resistances** (`ต้านไฟ, ต้านน้ำ` — ตัด Deathblow/Move Res ออก)
-  - `classes.ts`, `skills.ts`, `traits.ts` — 3 อาชีพหลัก (แทงก์, นักเวท, หมอ) ค่าตั้งต้น `SPD 10 / CRIT RATE 5% / CRIT DMG 150%` แต่แยก Base HP/ATK ชัดเจน, เริ่มต้นที่ Node กายภาพแกนกลาง, สเกลสกิล `LV.1 → LV.3`, **3 ระดับความแรร์ตัวละคร (`Common / Rare / Epic`)** และ **10 นิสัยเฉพาะตัว**
-  - `items.ts` — อุปกรณ์ 3 ช่อง **ไม่จำกัดอาชีพ**, 3 ระดับพร้อมเพดานตีบวกแยกกัน (**`Common +1` / `Rare +3` / `Epic +5`**), **Main Stat 2 ค่าตามสูตร Genshin** (อาวุธล็อก Main 1 = `ATK Flat`, เกราะล็อก Main 1 = `HP Flat`, ประดับสุ่ม Main 1/2 จาก Pool), ตีบวกเพิ่ม Main Stat + **ปลดล็อก Substat ทีละ 1 ช่อง (ออกซ้ำได้สูงสุด 1/3/5 ช่อง)**
-  - `monsters.ts`, `events.ts` — มอนสเตอร์ 5 ชนิด + มินิบอสชั้น 5 (`380 HP`) + บอสชั้น 10 (`980 HP`, ขนาด 2 ช่อง) ปรับสมดุลเข้ากับสูตร Genshin × Darkest Dungeon และอีเวนต์ในห้อง 3 แบบ
-- **Pure Game Engine (`V0.5/src/engine/`, `V0.5/src/state/`):**
-  - `rng.ts`, `stats.ts` (สูตร **Genshin**: `MaxHP = BaseHP×(1+HP%)+FlatHP`, `TotalATK = (BaseATK+WeaponMain1)×(1+ATK%)+SubATK`, `DODGE% = SPD/(SPD+90)×100` เพดาน 55%, `Genshin Piecewise RES`), `items.ts`, `combat.ts` (4v4 Rank 1–4, **Darkest Dungeon Hit vs DODGE & PROT% + Genshin ElemBonus%, HealingBonus%, Uncapped CRIT DMG%**, Death's Door คงที่ 65%, Global Taunt, Pass Turn), `dungeon.ts`, `town.ts`, `storage.ts` (Auto-save + Auto-migration `normal/magic/rare → common/rare/epic`, `dmg/maxHp/accMod/crit → atkFlat/hpFlat/acc/critRate`)
-- **PC UI & Pixel Art Visuals (`V0.5/src/components/`, `V0.5/src/styles/main.css`):**
-  - ธีม **V0.6 Pixel RPG Frames (Beveled Pixel Borders) + Illuminated Obsidian Grimoire**
-  - คอมโพเนนต์กลาง: **`HeroDetailModal.tsx` (หน้าต่างตัวละครสไตล์ Darkest Dungeon)**, **`ItemCompareCard.tsx`**, **`RankDots.tsx`**, `TopBar.tsx`
-  - **ระบบเมือง V0.6.5 (Minimal Pixel City, Persistent Right Roster Rail & Drag-and-Drop):**
-    - `PersistentRosterRail.tsx` (แถบรายชื่อฮีโร่ด้านขวาเปิดค้างทุกหน้า แสดงแบบ Minimal เฉพาะ รูป, ชื่อ, LV, อาชีพ, ระดับ — ฮีโร่ที่ตายแสดงเป็นสีเทา Grayscale และลากวางข้ามสถานที่ได้ทันที)
-    - `TownScreen.tsx` & `TownHubView.tsx` (คุมการสลับระหว่าง `hub` และ 4 สถานที่คู่กับแถบขวาเปิดค้าง, กลับจากดันเจี้ยนหรือกดเริ่มเกมใหม่จะกลับมาที่ **ลานกลางเมือง** เสมอ, กด `Esc` กลับลานเมืองได้)
-    - `LocationSceneShell.tsx` (กรอบฉากพื้นหลัง Pixel Art เต็มจอสำหรับทั้ง 4 สถานที่แบบ Minimal ไม่บังฉาก พร้อมปุ่ม `◀ ลานเมือง` และปุ่มสลับสถานที่ด่วน)
-    - `GuildPanel.tsx` + `SkillTreeView.tsx` (สไตล์ Darkest Dungeon Guild: **ช่อง Drop Slot 1 ช่อง** ลากฮีโร่มาฝึกสกิลรูปเพชร/ใส่ของด้วยกริดไอคอน + แท็บ **รับสมัครสไตล์ Stage Coach** เรียงแถวสะอาดตา)
-    - `ForgeShopPanel.tsx` + `ItemIcon.tsx` + `ItemTile.tsx` + `ItemInspectorCard.tsx` (สไตล์ **Genshin Impact**: หมวดหมู่อาวุธ/เกราะ/ประดับ + กริดไอคอนสี่เหลี่ยมโชว์แค่ Icon, LV, +ตีบวก, Main Stat หลัก แล้วคลิกดูรายละเอียด 2 Main Stats & 5 ช่อง Substat / ตีบวก / ซื้อของด้านขวา)
-    - `TemplePanel.tsx` (วิหารแห่งแสง — เปิดหน้าต่างฉากโชว์ **รูปปั้นเทวทูตสีทอง** เต็มตัวเหนือ **ช่องแท่น Drag-and-Drop** สำหรับลากฮีโร่สีเทาที่ตายมาชุบชีวิต)
-    - `DungeonGatePanel.tsx` (ทางเข้าดันเจี้ยน — **4 ช่อง Drag-and-Drop Rank 1–4** ลากฮีโร่จากแถบขวาจัดทีมก่อนออกสำรวจ, เลือกชั้น 1 หรือ Checkpoint ชั้น 5)
-  - ดันเจี้ยน & สนามรบ 4v4: `DungeonScreen.tsx`, **`CombatArena.tsx`**, `EventModal.tsx`, **`RunModals.tsx`**
+- **V0.8 Redesigned 3-Role Skills, 6 PoE-Style Ascendancies & 4-Element 6-Combo Engine:**
+  - `V0.5/src/data/skills.ts` — รื้อสกิลทั้ง 3 อาชีพใหม่เน้น Party Synergy ไร้ Stack (`แทงก์`: Riposte + Shield Hook + Frost Bulwark; `นักเวท`: 4 ธาตุ Fire/Water/Ice Lance/Chain Lightning + Elemental Catalyst แพร่ออร่าทั้งแผง; `หมอ`: Purifying Stream + Triage Heal +40% + Blessing of Haste ดึงลำดับเทิร์นเพื่อน + Judgment Bolt + Baptismal Wave) พร้อมระบบจัดสกิลลงสนาม **`4 Active + 1 Ultimate`**
+  - `V0.5/src/data/ascendancies.ts` — **6 คลาสย่อยสไตล์ PoE** (เลือกถาวรที่ `LV.3`, รับแต้มทีละ +2 ที่ `LV.3/5/7/9 = 8 แต้ม` บนผัง 12 โหนด): `Aegis Warden` / `Vengeance Dreadnought` (แทงก์), `Elementalist` / `Summoner` (นักเวท พร้อม **Summon Layer 1–2 ช่อง**), `Radiant Saint` / `Radiant Inquisitor` (หมอ)
+  - `V0.5/src/engine/combat.ts` — ครบ **6 คอมโบธาตุแบบสมมาตร** (`Vaporize 1.75×`, `Melt 2.00×`, `Freeze` มอนข้ามเทิร์น / บอส `-4 SPD`, `Overload 65% + ทลาย Shield 2.5×`, `Electro-Charged 45% ชิ่ง+ตัวเปียก + ช็อต 2 เทิร์น`, `Superconduct 40% + ลด PROT -30%`), **Summon Layer** (โกเลมรับดาเมจแนวหน้า 30% + ภูตแปะน้ำ + สั่งระเบิดพลีชีพ), Riposte, Turn Pull, Overheal Shield, Brand + Atonement, และ Auto-Migration เซฟเดิมใน `storage.ts`
+  - `V0.5/src/data/guideCodex.ts` & `V0.5/src/components/common/GuideCodexModal.tsx` — **คัมภีร์คู่มือเกม (Radiant Codex)** แยก **7 หมวดหมู่** (สถานที่ในเมือง, ระบบอัปเวล & สกิล, อุปกรณ์ & การตีบวก, ธาตุ & สถานะ, คอมโบธาตุ 6 คู่, อาชีพ & คลาสย่อย, กติกาต่อสู้ & Death's Door) พร้อม **ช่องค้นหาคำสำคัญทันที** และเปิดจาก `TopBar` (`📖 คู่มือเกม`) หรือปุ่ม **`⚡ คอมโบธาตุ`** บนแถบ Turn Ribbon ในสนามรบ (พร้อมไฮไลต์คอมโบที่ปิดได้จริงจากออร่าบนตัวศัตรู!)
+  - `V0.5/src/components/character/CharacterAscendancyTab.tsx` & `HeroDetailModal.tsx` — แท็บที่ 4 **`คลาสย่อย`** ในหน้าจัดการตัวละคร + แถบจัดสกิล `4 Active + 1 Ultimate` ใน `CharacterSkillTreeTab.tsx` + ไอคอนครบ 6 ประเภทธาตุใน `Icons.tsx`
+- **V0.6–V0.7 Pixel Art Town Hub & 4 Full-Screen Scenes (`V0.5/public/assets/pixel/`):**
+  - `town-hub.png`, `guild-interior.png`, `forge-interior.png`, `temple-interior.png`, `dungeon-gate.png`
+  - `PersistentRosterRail.tsx`, `TownHubView.tsx`, `GuildPanel.tsx`, `ForgeShopPanel.tsx` (Buy-Only Shop), `TemplePanel.tsx` (Drag & Drop ชุบชีวิต), `DungeonGatePanel.tsx` (Drag & Drop Rank 1–4)
 
-### Phase 3: Testing & Verification (ผลการทดสอบจริงบน Windows PowerShell — V0.6)
+### Phase 3: Testing & Verification (ผลการทดสอบจริงบน Windows PowerShell — V0.8)
 
 | รายการทดสอบ | คำสั่งที่ใช้รัน | ผลลัพธ์ |
 | :--- | :--- | :--- |
-| **TypeScript Strict Check + Production Build** | `npm run build` (`tsc --noEmit && vite build`) | **PASSED** (0 errors, 64 modules, `dist/` พร้อมใช้) |
+| **TypeScript Strict Check + Production Build** | `npm run build` (`tsc --noEmit && vite build`) | **PASSED** (0 errors, 72 modules, `dist/` พร้อมใช้) |
 | **Electron Script Syntax Check** | `node --check electron/main.cjs; node --check electron/preload.cjs` | **PASSED** (exit code 0) |
-| **Unit, Integration & Balance Tests (Vitest)** | `npm test` (`vitest run`) | **PASSED — 8/8 files, 36/36 tests** |
-| **UI & E2E Tests (Playwright Headless)** | `npm run test:e2e` (`playwright test`) | **PASSED — 3/3 tests, 0 console/page errors** |
+| **Unit, Integration & Balance Tests (Vitest)** | `npm test` (`vitest run`) | **PASSED — 9/9 files, 44/44 tests** |
+| **UI & E2E Tests (Playwright Headless)** | `npm run test:e2e` (`playwright test`) | **PASSED — 4/4 tests, 0 console/page errors** |
 
 **ชุดทดสอบที่ผ่านทั้งหมด:**
-1. `V0.5/tests/unit/stats-and-items.test.ts` (6 tests) — ล็อก Main 1 อาวุธ/เกราะ, สุ่ม Main 2 ตรง Pool ทุกช่อง, เพดานตีบวก `Common +1 / Rare +3 / Epic +5`, Substat ออกซ้ำได้, สูตร Genshin HP/ATK/RES/CRIT DMG และ SPD→DODGE%
-2. `V0.5/tests/unit/balance-simulation.test.ts` (1 test) — จำลองและตรวจสอบสมดุลต้นเกม (`Common +0` vs ชั้น 1), กลางเกม (`Rare +3` vs มินิบอสชั้น 5), ท้ายเกม (`Epic +5` vs บอสชั้น 10) และปริมาณฮีล/เพดาน DODGE%
-2. `V0.5/tests/unit/forge-shop.test.ts` (5 tests) — สุ่มสินค้าอุปกรณ์โรงตีเหล็ก 4 ชิ้น (อาวุธ/เกราะ/ประดับ), ซื้ออุปกรณ์เข้าคลังเมือง, ปฏิเสธเมื่อทองไม่พอ, รีเฟรชสินค้า 25G, และ Auto-migrate เซฟ V0.5 เดิม
-3. `V0.5/tests/unit/hero-traits-and-rarity.test.ts` (7 tests) — สเกลสเตตัสตาม Hero Rarity (`Common < Rare < Epic`), นิสัย *เรียนรู้ช้า (`-25% EXP`)* / *หัวไว (`+25% EXP`)*, นิสัย Stat & Gold, บอร์ดรับสมัคร 4 คน & รีเฟรช
-4. `V0.5/tests/unit/combat-mechanics.test.ts` (7 tests) — ตัวคูณ Vaporize `1.5×/1.75×`, Launch Rank + Move/Push, *กำแพงไฟ* + *บอลน้ำ* ปิดคอมโบระเหย, Floor Scaling และ AI ศัตรูเล็งปิดคอมโบระเหย
-5. `V0.5/tests/unit/death-and-stakes.test.ts` (3 tests) — Death's Door + Deathblow Res decay + ฮีลช่วยชีวิต, ตาย 1–3 คนถอยกลับเก็บของ+EXP ครบและชุบที่วิหารคง LV./EXP เดิม, Party Wipe ลบ 4 ตัวและของถาวร + จ้างมือใหม่ฟรีกัน Soft-lock
-6. `V0.5/tests/unit/storage.test.ts` (5 tests) — Save/Load, JSON Export/Import, ปฏิเสธ JSON เสียหาย และ Auto-migrate เซฟ V0.5.0 อย่างปลอดภัย
-7. `V0.5/tests/integration/dungeon-progression.test.ts` (2 tests) — Flow ผสมสกิล → อีเวนต์ → Checkpoint ชั้น 5 → บอสชั้น 10 และทดสอบสวมใส่อุปกรณ์ดรอปทันทีหลังจบห้อง (`equipRunBagItem`)
-8. `V0.5/tests/e2e/game-flow.spec.ts` (3 Playwright Headless tests) — ทดสอบหน้า **ทิวทัศน์ลานกลางเมือง Pixel Art (`town-hub`)**, โหลดภาพ Pixel Art ครบทั้ง 5 ฉาก (`naturalWidth > 0`), คลิกเข้า 4 สถานที่ (กิลด์นักผจญภัย, โรงตีเหล็ก + ซื้ออุปกรณ์/โพชัน/ตีบวก, วิหาร + โชว์รูปปั้นเทวทูต, ทางเข้าดันเจี้ยน + จัดทีมก่อนสำรวจ), สู้ 4v4 แล้วถอยกลับเมืองกลับมาหน้าลานกลางเมืองอัตโนมัติ + Auto-save, Import เซฟ V0.5 เดิมชุบชีวิต LV.4 ในวิหาร, จ้างฟรีฉุกเฉิน, และ Drag & Drop อุปกรณ์หลังจบห้อง
+1. `V0.5/tests/unit/ascendancy-and-loadout.test.ts` (6 tests) — 6 คอมโบธาตุแบบสมมาตร (Player vs Enemy Tuning), Boss Freeze (`-4 SPD`), Overload ทลาย Shield `2.5×`, Superconduct `-30% PROT`, สกิลใหม่ (Riposte, Shield Hook, Elemental Catalyst, Blessing Turn Pull), ปลดล็อกคลาสย่อย LV.3 ถาวร + 8 แต้ม PoE, Loadout `4 Active + 1 Ultimate`, Summon Layer + Detonate, Overheal Shield, Brand of Judgment และ Auto-migration เซฟ V0.7 → V0.8
+2. `V0.5/tests/unit/stats-and-items.test.ts` (6 tests) — ล็อก Main 1 อาวุธ/เกราะ, สุ่ม Main 2 ตรง Pool ทุกช่อง, เพดานตีบวก `Common +1 / Rare +3 / Epic +5`, Substat ออกซ้ำได้, สูตร Genshin HP/ATK/RES/CRIT DMG และ SPD→DODGE%
+3. `V0.5/tests/unit/balance-simulation.test.ts` (1 test) — จำลองและตรวจสอบสมดุลต้นเกม/กลางเกม/ท้ายเกม
+4. `V0.5/tests/unit/forge-shop.test.ts` (7 tests) — สุ่มสินค้าอุปกรณ์, ซื้ออุปกรณ์/หินตีบวก/ยาต้านธาตุ, พกลงดันและใช้ในสนามรบ
+5. `V0.5/tests/unit/hero-traits-and-rarity.test.ts` (7 tests) — สเกลสเตตัส, นิสัย EXP/Stat/Gold, บอร์ดรับสมัคร 4 คน & รีเฟรช
+6. `V0.5/tests/unit/combat-mechanics.test.ts` (7 tests) — คอมโบ Vaporize 1.75× แบบสมมาตร, Launch Rank + Move/Push, กำแพงไฟ + บอลน้ำ, Floor Scaling และ AI ศัตรู
+7. `V0.5/tests/unit/death-and-stakes.test.ts` (3 tests) — Death's Door + Deathblow Res decay, ตาย 1–3 คนถอยกลับชุบที่วิหาร, Party Wipe Permadeath + Anti Soft-lock
+8. `V0.5/tests/unit/storage.test.ts` (5 tests) — Save/Load, JSON Export/Import, ปฏิเสธ JSON เสียหาย และ Auto-migrate เซฟเดิมอย่างปลอดภัย
+9. `V0.5/tests/integration/dungeon-progression.test.ts` (2 tests) — Flow ผสมสกิล → อีเวนต์ → Checkpoint ชั้น 5 → บอสชั้น 10 และสวมใส่ของดรอปทันทีหลังจบห้อง
+10. `V0.5/tests/e2e/game-flow.spec.ts` (4 Playwright Headless tests) — ทดสอบ V0.8 Guide Codex 7 หมวด + ค้นหาคำสำคัญ, เลือกคลาสย่อย PoE (`Summoner`) + ปลดโหนด + จัด Loadout 4+1, เปิดปุ่ม `⚡ คอมโบธาตุ` ระหว่างต่อสู้พร้อมแถบออร่าสด, หน้าตัวละคร 4 แท็บ, ร้านค้า Buy-Only, กิลด์, วิหารชุบชีวิต, และ Drag & Drop อุปกรณ์หลังจบห้อง
 
 ---
 

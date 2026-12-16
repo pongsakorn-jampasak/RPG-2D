@@ -16,8 +16,8 @@ import { createSeededRng } from '../../src/engine/rng';
 import { createHero } from '../../src/engine/town';
 
 describe('4v4 Rank-Based Combat & Vaporize Elemental Combo', () => {
-  it('computes Vaporize multipliers accurately (Water+Fire=1.5x, Fire+Water=1.75x)', () => {
-    expect(getVaporizeMultiplier('water', 'fire')).toEqual({ triggered: true, multiplier: 1.5 });
+  it('computes symmetric Vaporize (1.75x) and Melt (2.0x) multipliers accurately', () => {
+    expect(getVaporizeMultiplier('water', 'fire')).toEqual({ triggered: true, multiplier: 1.75 });
     expect(getVaporizeMultiplier('fire', 'water')).toEqual({ triggered: true, multiplier: 1.75 });
     expect(getVaporizeMultiplier('fire', 'fire')).toEqual({ triggered: false, multiplier: 1.0 });
     expect(getVaporizeMultiplier('water', 'physical')).toEqual({ triggered: false, multiplier: 1.0 });
@@ -112,7 +112,7 @@ describe('4v4 Rank-Based Combat & Vaporize Elemental Combo', () => {
     expect(goblinAfterVap.aura).toBeNull(); // Aura consumed by Vaporize!
     // At least 55% (20 Fire Wall + 20 Water Ball + 15 Vaporize, +10 if CRIT)
     expect(mageAfterVap.ultimateGauge).toBeGreaterThanOrEqual(55);
-    expect(combat.logs.some((l) => l.includes('ระเหย (VAPORIZE 1.75×)'))).toBe(true);
+    expect(combat.logs.some((l) => l.includes('ระเหย (VAPORIZE) 1.75×'))).toBe(true);
   });
 
   it('allows Pass Turn so a lone out-of-rank unit never soft-locks combat', () => {

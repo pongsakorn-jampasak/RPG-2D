@@ -1,6 +1,20 @@
+import {
+  ASCENDANCIES,
+  ASCENDANCY_UNLOCK_LEVEL,
+  canUnlockAscendancyNode,
+  getAscendancyNode,
+} from '../data/ascendancies';
 import { CLASS_ORDER, HERO_NAME_POOL } from '../data/classes';
 import { AFFIX_LABELS } from '../data/items';
-import { canUnlockOrUpgradeSkill, getInitialSkillLevels, SKILLS } from '../data/skills';
+import {
+  canUnlockOrUpgradeSkill,
+  getAllUnlockedHeroSkills,
+  getInitialSkillLevels,
+  getRootSkillId,
+  MAX_EQUIPPED_ACTIVES,
+  normalizeEquippedLoadout,
+  SKILLS,
+} from '../data/skills';
 import {
   ALL_TRAIT_IDS,
   HERO_RARITIES,
@@ -8,6 +22,7 @@ import {
   TRADEOFF_TRAIT_IDS,
 } from '../data/traits';
 import type {
+  AscendancyId,
   ClassId,
   EquipmentItem,
   EquipmentSlot,
@@ -30,6 +45,8 @@ import { defaultRng, makeId, pickRandom, randInt, type RngFn } from './rng';
 export const RECRUIT_BASE_COST = 45;
 export const RECRUIT_REFRESH_COST = 20;
 export const POTION_PRICE = 30;
+export const RESIST_POTION_PRICE = 35;
+export const SHARD_PRICE = 25;
 export const FORGE_SHOP_REFRESH_COST = 25;
 export const MAX_SKILL_LEVEL = 3;
 
@@ -50,7 +67,6 @@ export function generateForgeShop(
   ];
 
   return slots.map((slot, idx) => {
-    // Guarantee at least one Rare item in slot 1 (armor) so the Blacksmith shop feels rewarding early
     const forcedRarity = idx === 1 ? 'rare' : undefined;
     const item = generateEquipment(effectiveFloor, {
       forcedSlot: slot,
@@ -98,7 +114,6 @@ export function rollHeroTraits(rarity: HeroRarity, rng: RngFn = defaultRng): Her
     return chosen;
   }
 
-  // epic: 2 strong traits (1 positive + 1 positive or tradeoff)
   const chosen: HeroTraitId[] = [pickRandom(POSITIVE_TRAIT_IDS, rng)];
   const second = pickWithoutConflict([...POSITIVE_TRAIT_IDS, ...TRADEOFF_TRAIT_IDS], chosen);
   if (second) chosen.push(second);
@@ -147,18 +162,23 @@ export function createHero(
   const rarity = options.rarity ?? 'common';
   const traits = options.traits ?? [];
   const chosenName = name ?? pickRandom(HERO_NAME_POOL[classId], rng);
+  const rootId = getRootSkillId(classId);
   return {
     id: makeId('hero', rng),
     name: chosenName,
     primaryClassId: classId,
     secondaryClassId: null,
+    ascendancyId: null,
+    ascendancyPoints: 0,
+    ascendancyNodes: [],
     rarity,
     traits,
     level: 1,
     exp: 0,
     skillPoints: 1,
     skillLevels: getInitialSkillLevels(classId),
-    // Every hero starts with ONLY a weapon — no armor or accessory!
+    equippedActiveIds: [rootId],
+    equippedUltimateId: null,
     equipment: {
       weapon: createStarterItem(classId, 'weapon', rng),
       armor: null,
@@ -170,14 +190,12 @@ export function createHero(
 }
 
 export function createInitialGameState(rng: RngFn = defaultRng): GameState {
-  // Start with ONLY 1 Tank + gold so the player recruits and builds their own party!
   const tank = createHero('tank', 'อาร์เธอร์', rng, {
     rarity: 'common',
     traits: ['steadfast'],
   });
 
   const roster = [tank];
-  // Guarantee starter recruit board ALWAYS includes affordable Mage (Common 45G) & Healer (Common 45G) + 2 random rolls!
   const usedNames = new Set([tank.name]);
   const pickUniqueName = (cid: ClassId) => {
     const pool = HERO_NAME_POOL[cid].filter((n) => !usedNames.has(n));
@@ -210,6 +228,7 @@ export function createInitialGameState(rng: RngFn = defaultRng): GameState {
     shards: 6,
     phoenixTears: 1,
     potionsOwned: 2,
+    resistPotionsOwned: 1,
     unlockedCheckpoint: 1,
     highestFloorCleared: 0,
     demoCleared: false,
@@ -220,13 +239,12 @@ export function createInitialGameState(rng: RngFn = defaultRng): GameState {
     stash: [],
     activeRun: null,
     townNotice:
-      'ยินดีต้อนรับสู่เมืองเรเดียนต์ V0.6! คลิกเข้ากิลด์รับสมัครทีม โรงตีเหล็กซื้อ/ตีบวกอุปกรณ์ วิหาร หรือทางเข้าดันเจี้ยนเพื่อจัดทีมออกสำรวจ',
+      'ยินดีต้อนรับสู่ Radiant Spire V0.8! ครบ 4 ธาตุ 6 คอมโบ, สกิลชุดใหม่ 3 อาชีพ, คลาสย่อยสไตล์ PoE (ปลดล็อก LV.3) และกด [📖 คู่มือเกม] ด้านบนเพื่อดูข้อมูลได้ทุกเมื่อ!',
   };
 }
 
 export function needsEmergencyFreeRecruit(state: GameState): boolean {
   const livingCount = state.roster.filter((h) => h.status === 'alive').length;
-  // Anti Soft-lock: free novice only if 0 living heroes OR (<4 living AND cannot afford a Common recruit)
   return livingCount === 0 || (livingCount < 4 && state.gold < RECRUIT_BASE_COST);
 }
 
@@ -375,7 +393,6 @@ export function assignHeroToPartySlot(
   const existingIdx = current.indexOf(heroId);
 
   if (existingIdx !== -1) {
-    // Reorder / swap within active party
     if (clampedSlot < current.length) {
       const temp = current[clampedSlot];
       current[clampedSlot] = heroId;
@@ -387,9 +404,7 @@ export function assignHeroToPartySlot(
     return { ...state, partyIds: current, townNotice: null };
   }
 
-  // Hero not currently in party
   if (clampedSlot < current.length) {
-    // Replace occupant at that slot (if party full) or insert if room
     if (current.length >= 4) {
       current[clampedSlot] = heroId;
     } else {
@@ -421,15 +436,31 @@ export function upgradeHeroSkill(state: GameState, heroId: string, skillId: stri
   }
   const currentLv = hero.skillLevels[skillId] ?? 0;
 
-  const nextRoster = state.roster.map((h) =>
-    h.id === heroId
-      ? {
-          ...h,
-          skillPoints: h.skillPoints - 1,
-          skillLevels: { ...h.skillLevels, [skillId]: currentLv + 1 },
-        }
-      : h
-  );
+  const nextRoster = state.roster.map((h) => {
+    if (h.id !== heroId) return h;
+    const nextSkillLevels = { ...h.skillLevels, [skillId]: currentLv + 1 };
+    let nextActives = [...(h.equippedActiveIds ?? [])];
+    let nextUlt = h.equippedUltimateId ?? null;
+
+    // Auto-equip newly unlocked skill if a slot is still open!
+    if (currentLv === 0) {
+      if (skill.kind === 'ultimate') {
+        if (!nextUlt) nextUlt = skillId;
+      } else if (!nextActives.includes(skillId) && nextActives.length < MAX_EQUIPPED_ACTIVES) {
+        nextActives.push(skillId);
+      }
+    }
+
+    const updated: Hero = {
+      ...h,
+      skillPoints: h.skillPoints - 1,
+      skillLevels: nextSkillLevels,
+      equippedActiveIds: nextActives,
+      equippedUltimateId: nextUlt,
+    };
+    const norm = normalizeEquippedLoadout(updated);
+    return { ...updated, ...norm };
+  });
 
   return {
     ...state,
@@ -438,6 +469,154 @@ export function upgradeHeroSkill(state: GameState, heroId: string, skillId: stri
       currentLv === 0
         ? `${hero.name} ปลดล็อกสกิล [${skill.name}] สำเร็จ!`
         : `${hero.name} อัปเกรด [${skill.name}] เป็น LV.${currentLv + 1}!`,
+  };
+}
+
+export function toggleHeroEquippedSkill(
+  state: GameState,
+  heroId: string,
+  skillId: string
+): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  const skill = SKILLS[skillId];
+  if (!hero || !skill || skill.classId !== hero.primaryClassId) return state;
+
+  const unlocked = getAllUnlockedHeroSkills(hero);
+  if (!unlocked.some((s) => s.id === skillId)) {
+    return { ...state, townNotice: `ยังไม่ได้ปลดล็อกสกิล [${skill.name}]` };
+  }
+
+  if (skill.kind === 'ultimate') {
+    const isEquipped = hero.equippedUltimateId === skillId;
+    const nextUlt = isEquipped ? null : skillId;
+    return {
+      ...state,
+      roster: state.roster.map((h) =>
+        h.id === heroId ? { ...h, equippedUltimateId: nextUlt } : h
+      ),
+      townNotice: nextUlt
+        ? `ติดตั้งท่าไม้ตาย [${skill.name}] ให้ ${hero.name} แล้ว`
+        : `ถอดท่าไม้ตาย [${skill.name}] ออกจากชุดสกิลของ ${hero.name} แล้ว`,
+    };
+  }
+
+  const currentActives = [...(hero.equippedActiveIds ?? [])];
+  if (currentActives.includes(skillId)) {
+    if (currentActives.length <= 1) {
+      return { ...state, townNotice: 'ต้องติดตั้งสกิลใช้งานไว้อย่างน้อย 1 ท่าเสมอ' };
+    }
+    const nextActives = currentActives.filter((id) => id !== skillId);
+    return {
+      ...state,
+      roster: state.roster.map((h) =>
+        h.id === heroId ? { ...h, equippedActiveIds: nextActives } : h
+      ),
+      townNotice: `ถอดสกิล [${skill.name}] ออกจากช่องใช้งาน (${nextActives.length}/${MAX_EQUIPPED_ACTIVES})`,
+    };
+  }
+
+  if (currentActives.length >= MAX_EQUIPPED_ACTIVES) {
+    return {
+      ...state,
+      townNotice: `ช่องสกิลใช้งานเต็ม ${MAX_EQUIPPED_ACTIVES} ช่องแล้ว กรุณาถอดสกิลเดิมออก 1 ท่าก่อน`,
+    };
+  }
+
+  const nextActives = [...currentActives, skillId];
+  return {
+    ...state,
+    roster: state.roster.map((h) =>
+      h.id === heroId ? { ...h, equippedActiveIds: nextActives } : h
+    ),
+    townNotice: `ติดตั้งสกิล [${skill.name}] ลงสนาม (${nextActives.length}/${MAX_EQUIPPED_ACTIVES})`,
+  };
+}
+
+export function chooseHeroAscendancy(
+  state: GameState,
+  heroId: string,
+  ascendancyId: AscendancyId
+): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  const asc = ASCENDANCIES[ascendancyId];
+  if (!hero || !asc || asc.classId !== hero.primaryClassId) return state;
+
+  if (hero.level < ASCENDANCY_UNLOCK_LEVEL) {
+    return {
+      ...state,
+      townNotice: `ต้องเลเวลอย่างน้อย LV.${ASCENDANCY_UNLOCK_LEVEL} จึงจะเลือกคลาสย่อยได้`,
+    };
+  }
+
+  if (hero.ascendancyId) {
+    return {
+      ...state,
+      townNotice: `${hero.name} เลือกคลาสย่อย [${ASCENDANCIES[hero.ascendancyId].name}] ถาวรไปแล้ว ไม่สามารถเปลี่ยนได้`,
+    };
+  }
+
+  return {
+    ...state,
+    roster: state.roster.map((h) =>
+      h.id === heroId ? { ...h, ascendancyId } : h
+    ),
+    townNotice: `✦ ${hero.name} เลื่อนขั้นสู่คลาสย่อย [${asc.name}] สำเร็จ! (มี ${hero.ascendancyPoints} แต้มคลาสย่อยให้ใช้งาน)`,
+  };
+}
+
+export function unlockAscendancyNode(
+  state: GameState,
+  heroId: string,
+  nodeId: string
+): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  if (!hero) return state;
+
+  const check = canUnlockAscendancyNode(
+    hero.ascendancyId,
+    hero.ascendancyNodes ?? [],
+    hero.ascendancyPoints ?? 0,
+    nodeId
+  );
+  if (!check.ok) {
+    return { ...state, townNotice: check.reason ?? 'ไม่สามารถปลดล็อกโหนดคลาสย่อยนี้ได้' };
+  }
+
+  const node = getAscendancyNode(hero.ascendancyId, nodeId);
+  if (!node) return state;
+
+  const nextRoster = state.roster.map((h) => {
+    if (h.id !== heroId) return h;
+    const nextNodes = [...(h.ascendancyNodes ?? []), nodeId];
+    let nextActives = [...(h.equippedActiveIds ?? [])];
+    let nextUlt = h.equippedUltimateId ?? null;
+
+    if (node.grantsSkillId) {
+      const granted = SKILLS[node.grantsSkillId];
+      if (granted) {
+        if (granted.kind === 'ultimate') {
+          if (!nextUlt) nextUlt = granted.id;
+        } else if (!nextActives.includes(granted.id) && nextActives.length < MAX_EQUIPPED_ACTIVES) {
+          nextActives.push(granted.id);
+        }
+      }
+    }
+
+    return {
+      ...h,
+      ascendancyPoints: (h.ascendancyPoints ?? 0) - 1,
+      ascendancyNodes: nextNodes,
+      equippedActiveIds: nextActives,
+      equippedUltimateId: nextUlt,
+    };
+  });
+
+  return {
+    ...state,
+    roster: nextRoster,
+    townNotice: `✦ ${hero.name} ปลดล็อกโหนดคลาสย่อย [${node.name}] สำเร็จ!${
+      node.grantsSkillId ? ' (ได้รับสกิลเฉพาะของคลาสย่อยแล้ว)' : ''
+    }`,
   };
 }
 
@@ -568,13 +747,38 @@ export function sellStashItem(state: GameState, itemId: string): GameState {
 
 export function buyPotionInTown(state: GameState): GameState {
   if (state.gold < POTION_PRICE) {
-    return { ...state, townNotice: `ทองไม่พอซื้อโพชัน (ราคา ${POTION_PRICE} ทอง)` };
+    return { ...state, townNotice: `ทองไม่พอซื้อยาฮีล (ราคา ${POTION_PRICE} ทอง)` };
   }
   return {
     ...state,
     gold: state.gold - POTION_PRICE,
     potionsOwned: state.potionsOwned + 1,
-    townNotice: `ซื้อโพชันฟื้นฟูสำเร็จ (มีทั้งหมด ${state.potionsOwned + 1} ขวด)`,
+    townNotice: `ซื้อยาฮีลสำเร็จ (มีทั้งหมด ${state.potionsOwned + 1} ขวด)`,
+  };
+}
+
+export function buyResistPotionInTown(state: GameState): GameState {
+  if (state.gold < RESIST_POTION_PRICE) {
+    return { ...state, townNotice: `ทองไม่พอซื้อยาต้านธาตุ (ราคา ${RESIST_POTION_PRICE} ทอง)` };
+  }
+  const nextCount = (state.resistPotionsOwned ?? 0) + 1;
+  return {
+    ...state,
+    gold: state.gold - RESIST_POTION_PRICE,
+    resistPotionsOwned: nextCount,
+    townNotice: `ซื้อยาต้านธาตุสำเร็จ (มีทั้งหมด ${nextCount} ขวด)`,
+  };
+}
+
+export function buyShardInTown(state: GameState): GameState {
+  if (state.gold < SHARD_PRICE) {
+    return { ...state, townNotice: `ทองไม่พอซื้อหินตีบวก (ราคา ${SHARD_PRICE} ทอง)` };
+  }
+  return {
+    ...state,
+    gold: state.gold - SHARD_PRICE,
+    shards: state.shards + 1,
+    townNotice: `ซื้อหินตีบวก +1 สำเร็จ (มีทั้งหมด ${state.shards + 1} ชิ้น)`,
   };
 }
 
@@ -649,7 +853,7 @@ export function resurrectHeroInTemple(state: GameState, heroId: string): GameSta
     phoenixTears: state.phoenixTears - cost.phoenixTears,
     gold: state.gold - cost.gold,
     roster: nextRoster,
-    townNotice: `✨ ชุบชีวิต ${hero.name} (LV.${hero.level}) สำเร็จ! เลเวล สกิล และอุปกรณ์ยังคงเดิมครบถ้วน`,
+    townNotice: `✨ ชุบชีวิต ${hero.name} (LV.${hero.level}) สำเร็จ! เลเวล สกิล คลาสย่อย และอุปกรณ์ยังคงเดิมครบถ้วน`,
   };
 }
 
@@ -670,7 +874,6 @@ export function dismissHeroFromGuild(state: GameState, heroId: string): GameStat
   const hero = state.roster.find((h) => h.id === heroId);
   if (!hero) return state;
 
-  // Return equipped items to Town Stash safely before dismissing
   const returnedItems = (['weapon', 'armor', 'accessory'] as EquipmentSlot[])
     .map((slot) => hero.equipment[slot])
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
