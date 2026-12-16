@@ -2,6 +2,10 @@ import type { ClassDef, ClassId } from '../types/game';
 
 export const CLASS_ORDER: ClassId[] = ['tank', 'mage', 'healer'];
 
+export const BASE_HERO_SPEED = 10;
+export const BASE_HERO_CRIT_RATE = 5;
+export const BASE_HERO_CRIT_DMG = 150;
+
 export const CLASSES: Record<ClassId, ClassDef> = {
   tank: {
     id: 'tank',
@@ -10,15 +14,13 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     role: 'แนวหน้าคุมแถว & ปกป้องทีม',
     preferredRanks: [1, 2],
     baseStats: {
-      maxHp: 130,
-      dmgMin: 15,
-      dmgMax: 21,
-      prot: 15,
-      dodge: 6,
-      speed: 5,
-      accMod: 4,
-      crit: 6,
-      moveRes: 45,
+      maxHp: 135,
+      atk: 18,
+      prot: 18,
+      speed: BASE_HERO_SPEED,
+      acc: 2,
+      critRate: BASE_HERO_CRIT_RATE,
+      critDmg: BASE_HERO_CRIT_DMG,
     },
     accentColor: '#60a5fa',
   },
@@ -30,14 +32,12 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     preferredRanks: [2, 3, 4],
     baseStats: {
       maxHp: 88,
-      dmgMin: 24,
-      dmgMax: 34,
+      atk: 26,
       prot: 4,
-      dodge: 12,
-      speed: 7,
-      accMod: 6,
-      crit: 10,
-      moveRes: 20,
+      speed: BASE_HERO_SPEED,
+      acc: 5,
+      critRate: BASE_HERO_CRIT_RATE,
+      critDmg: BASE_HERO_CRIT_DMG,
     },
     accentColor: '#fb923c',
   },
@@ -48,15 +48,13 @@ export const CLASSES: Record<ClassId, ClassDef> = {
     role: 'ฟื้นฟูช่วยหลุด Death\'s Door & แปะธาตุน้ำ',
     preferredRanks: [3, 4],
     baseStats: {
-      maxHp: 98,
-      dmgMin: 17,
-      dmgMax: 23,
+      maxHp: 102,
+      atk: 21,
       prot: 8,
-      dodge: 10,
-      speed: 6,
-      accMod: 5,
-      crit: 7,
-      moveRes: 25,
+      speed: BASE_HERO_SPEED,
+      acc: 4,
+      critRate: BASE_HERO_CRIT_RATE,
+      critDmg: BASE_HERO_CRIT_DMG,
     },
     accentColor: '#34d399',
   },

@@ -11,7 +11,13 @@ import type {
   SkillDef,
 } from '../types/game';
 import { defaultRng, makeId, pickRandom, randInt, type RngFn } from './rng';
-import { clamp, computeHeroStats } from './stats';
+import {
+  clamp,
+  computeDodgeFromSpeed,
+  computeGenshinResMultiplier,
+  computeHeroStats,
+  FIXED_DEATHBLOW_RES,
+} from './stats';
 
 export interface HeroRunSnapshot {
   hp: number;
@@ -21,17 +27,18 @@ export interface HeroRunSnapshot {
 }
 
 export interface UnitEffectiveStats {
-  dmgMin: number;
-  dmgMax: number;
   atk: number;
   prot: number;
   dodge: number;
   speed: number;
-  accMod: number;
-  crit: number;
+  acc: number;
+  critRate: number;
+  critDmg: number;
+  fireDmgPct: number;
+  waterDmgPct: number;
+  healBonusPct: number;
   fireRes: number;
   waterRes: number;
-  moveRes: number;
   deathblowRes: number;
 }
 
@@ -53,52 +60,50 @@ function safeNum(val: unknown, fallback: number): number {
 export function getUnitEffectiveStats(unit: CombatUnit): UnitEffectiveStats {
   let atkPct = 0;
   let protFlat = 0;
-  let dodgeFlat = 0;
-  let accModFlat = 0;
-  let critFlat = 0;
+  let accFlat = 0;
+  let critRateFlat = 0;
+  let critDmgFlat = 0;
   let speedFlat = 0;
   let allResFlat = 0;
-  let deathblowResFlat = 0;
+  let healBonusFlat = 0;
 
   for (const buff of unit.buffs ?? []) {
     atkPct += safeNum(buff.atkPct, 0);
     protFlat += safeNum(buff.protFlat, 0);
-    dodgeFlat += safeNum(buff.dodgeFlat, 0);
-    accModFlat += safeNum(buff.accModFlat, 0);
-    critFlat += safeNum(buff.critFlat, 0);
+    accFlat += safeNum(buff.accFlat, 0);
+    critRateFlat += safeNum(buff.critRateFlat, 0);
+    critDmgFlat += safeNum(buff.critDmgFlat, 0);
     speedFlat += safeNum(buff.speedFlat, 0);
     allResFlat += safeNum(buff.allResFlat, 0);
-    deathblowResFlat += safeNum(buff.deathblowResFlat, 0);
+    healBonusFlat += safeNum(buff.healBonusPct, 0);
   }
 
   if (unit.isDeathsDoor) {
     atkPct -= 15;
     speedFlat -= 2;
-    dodgeFlat -= 5;
   }
 
   const baseAtk = safeNum(unit.atk, 20);
-  const rawMin = safeNum(unit.dmgMin, Math.max(1, Math.round(baseAtk * 0.85)));
-  const rawMax = safeNum(unit.dmgMax, Math.max(rawMin, Math.round(baseAtk * 1.15)));
-  const dmgMin = Math.max(1, Math.round(rawMin * (1 + atkPct / 100)));
-  const dmgMax = Math.max(dmgMin, Math.round(rawMax * (1 + atkPct / 100)));
+  const atk = Math.max(1, Math.round(baseAtk * (1 + atkPct / 100)));
+  const speed = Math.max(1, safeNum(unit.speed, 10) + speedFlat);
 
   return {
-    dmgMin,
-    dmgMax,
-    atk: Math.round((dmgMin + dmgMax) / 2),
+    atk,
     prot: clamp(safeNum(unit.prot, 0) + protFlat, 0, 75),
-    dodge: clamp(safeNum(unit.dodge, 5) + dodgeFlat, 0, 70),
-    speed: Math.max(1, safeNum(unit.speed, 5) + speedFlat),
-    accMod: safeNum(unit.accMod, 0) + accModFlat,
-    crit: clamp(safeNum(unit.crit, 5) + critFlat, 0, 85),
-    fireRes: clamp(safeNum(unit.fireRes, 0) + allResFlat, -50, 75),
-    waterRes: clamp(safeNum(unit.waterRes, 0) + allResFlat, -50, 75),
-    moveRes: clamp(safeNum(unit.moveRes, 20), 0, 85),
+    dodge: computeDodgeFromSpeed(speed),
+    speed,
+    acc: safeNum(unit.acc, 0) + accFlat,
+    critRate: clamp(safeNum(unit.critRate, 5) + critRateFlat, 0, 100),
+    critDmg: Math.max(100, safeNum(unit.critDmg, 150) + critDmgFlat),
+    fireDmgPct: Math.max(0, safeNum(unit.fireDmgPct, 0)),
+    waterDmgPct: Math.max(0, safeNum(unit.waterDmgPct, 0)),
+    healBonusPct: Math.max(0, safeNum(unit.healBonusPct, 0) + healBonusFlat),
+    fireRes: clamp(safeNum(unit.fireRes, 0) + allResFlat, -50, 95),
+    waterRes: clamp(safeNum(unit.waterRes, 0) + allResFlat, -50, 95),
     deathblowRes: clamp(
-      safeNum(unit.baseDeathblowRes, 65) + deathblowResFlat - safeNum(unit.deathblowResPenalty, 0),
+      FIXED_DEATHBLOW_RES - safeNum(unit.deathblowResPenalty, 0),
       15,
-      85
+      FIXED_DEATHBLOW_RES
     ),
   };
 }
@@ -149,7 +154,7 @@ export function rollTurnOrder(
     const eff = getUnitEffectiveStats(u);
     return {
       id: u.id,
-      initiative: eff.speed + randInt(1, 6, rng),
+      initiative: eff.speed + randInt(1, 4, rng),
       tieBreak: u.side === 'hero' ? 1 : 0,
     };
   });
@@ -184,18 +189,17 @@ export function buildCombatState(
       hp: isDead ? 0 : hp,
       maxHp: stats.maxHp,
       shield: 0,
-      dmgMin: stats.dmgMin,
-      dmgMax: stats.dmgMax,
       atk: stats.atk,
       prot: stats.prot,
-      dodge: stats.dodge,
       speed: stats.speed,
-      accMod: stats.accMod,
-      crit: stats.crit,
+      acc: stats.acc,
+      critRate: stats.critRate,
+      critDmg: stats.critDmg,
+      fireDmgPct: stats.fireDmgPct,
+      waterDmgPct: stats.waterDmgPct,
+      healBonusPct: stats.healBonusPct,
       fireRes: stats.fireRes,
       waterRes: stats.waterRes,
-      moveRes: stats.moveRes,
-      baseDeathblowRes: stats.deathblowRes,
       deathblowResPenalty: 0,
       isDeathsDoor,
       isDead,
@@ -221,8 +225,7 @@ export function buildCombatState(
     const hpScale = isFixedBoss ? 1 : hpFloorScale;
     const statScale = isFixedBoss ? 1 : statFloorScale;
     const maxHp = Math.round(def.stats.maxHp * hpScale);
-    const dmgMin = Math.round(def.stats.dmgMin * statScale);
-    const dmgMax = Math.round(def.stats.dmgMax * statScale);
+    const atk = Math.round(def.stats.atk * statScale);
 
     enemies.push({
       id: makeId(`enemy_${mId}`, rng),
@@ -235,18 +238,17 @@ export function buildCombatState(
       hp: maxHp,
       maxHp,
       shield: 0,
-      dmgMin,
-      dmgMax,
-      atk: Math.round((dmgMin + dmgMax) / 2),
+      atk,
       prot: clamp(Math.round(def.stats.prot + (isFixedBoss ? 0 : (floor - 1) * 1.5)), 0, 60),
-      dodge: clamp(Math.round(def.stats.dodge + (isFixedBoss ? 0 : (floor - 1) * 1)), 0, 50),
-      speed: def.stats.speed,
-      accMod: def.stats.accMod + (isFixedBoss ? 0 : Math.floor((floor - 1) / 2)),
-      crit: def.stats.crit,
+      speed: def.stats.speed + (isFixedBoss ? 0 : Math.floor((floor - 1) / 3)),
+      acc: def.stats.acc + (isFixedBoss ? 0 : Math.floor((floor - 1) / 2)),
+      critRate: def.stats.critRate,
+      critDmg: def.stats.critDmg,
+      fireDmgPct: 0,
+      waterDmgPct: 0,
+      healBonusPct: 0,
       fireRes: def.stats.fireRes,
       waterRes: def.stats.waterRes,
-      moveRes: def.stats.moveRes,
-      baseDeathblowRes: 0,
       deathblowResPenalty: 0,
       isDeathsDoor: false,
       isDead: false,
@@ -293,37 +295,37 @@ export function getActiveUnit(state: CombatState): CombatUnit | undefined {
 
 export function calculateHitChance(
   skillAccuracy: number,
-  attackerAccMod: number,
+  attackerAcc: number,
   targetDodge: number
 ): number {
-  return clamp(Math.round(skillAccuracy + attackerAccMod - targetDodge), 5, 95);
+  return clamp(Math.round(skillAccuracy + attackerAcc - targetDodge), 10, 95);
 }
 
 /**
- * Darkest Dungeon-inspired damage formula with PROT %, Elemental Res %,
- * Vaporize combo multiplier, and 2.0x CRIT multiplier.
+ * Genshin Impact × Darkest Dungeon Hybrid Damage Formula:
+ * Final = ATK * SkillMult * (1 + ElemBonus%) * (1 - PROT%) * GenshinResMult * VaporizeMult * CritMult
  */
 export function calculateDamage(
-  baseDmg: number,
+  baseAtk: number,
   skillMult: number,
   targetProtPct: number,
   elemRes: number,
   vaporizeMult: number,
-  extraElemBonusPct = 0,
-  isCrit = false
+  elemBonusPct = 0,
+  isCrit = false,
+  critDmgPct = 150
 ): number {
   const protMitigation = 1 - clamp(targetProtPct, 0, 75) / 100;
-  const clampedRes = clamp(elemRes, -50, 75) / 100;
-  const elemMultiplier = 1 - clampedRes;
-  const buffMultiplier = 1 + extraElemBonusPct / 100;
-  const critMultiplier = isCrit ? 2.0 : 1.0;
+  const elemMultiplier = computeGenshinResMultiplier(elemRes);
+  const bonusMultiplier = 1 + Math.max(0, elemBonusPct) / 100;
+  const critMultiplier = isCrit ? Math.max(1, critDmgPct / 100) : 1.0;
   const raw =
-    baseDmg *
+    baseAtk *
     skillMult *
+    bonusMultiplier *
     protMitigation *
     elemMultiplier *
     vaporizeMult *
-    buffMultiplier *
     critMultiplier;
   return Math.max(1, Math.round(raw));
 }
@@ -363,42 +365,53 @@ export function previewSkillOnTarget(
       willVaporize: false,
       vaporizeMult: 1.0,
       isHeal: true,
-      healAmount: Math.max(1, Math.round(actorEff.atk * scaled.multiplier)),
+      healAmount: Math.max(
+        1,
+        Math.round(actorEff.atk * scaled.multiplier * (1 + actorEff.healBonusPct / 100))
+      ),
     };
   }
 
   const targetEff = getUnitEffectiveStats(target);
-  const hitChance = calculateHitChance(scaled.accuracy, actorEff.accMod, targetEff.dodge);
-  const critChance = clamp(actorEff.crit + scaled.critMod, 0, 85);
+  const hitChance = calculateHitChance(scaled.accuracy, actorEff.acc, targetEff.dodge);
+  const critChance = clamp(actorEff.critRate + scaled.critMod, 0, 100);
   const res =
     skill.element === 'fire'
       ? targetEff.fireRes
       : skill.element === 'water'
         ? targetEff.waterRes
         : 0;
+  const heroElemBonus =
+    skill.element === 'fire'
+      ? actorEff.fireDmgPct
+      : skill.element === 'water'
+        ? actorEff.waterDmgPct
+        : 0;
   const vap = getVaporizeMultiplier(target.aura?.element ?? null, skill.element);
-  const extraElem = elementBuffActive && skill.element !== 'physical' ? 20 : 0;
+  const extraElem = heroElemBonus + (elementBuffActive && skill.element !== 'physical' ? 20 : 0);
 
   return {
     hitChance,
     critChance,
     minDamage: calculateDamage(
-      actorEff.dmgMin,
+      actorEff.atk * 0.94,
       scaled.multiplier,
       targetEff.prot,
       res,
       vap.multiplier,
       extraElem,
-      false
+      false,
+      actorEff.critDmg
     ),
     maxDamage: calculateDamage(
-      actorEff.dmgMax,
+      actorEff.atk * 1.06,
       scaled.multiplier,
       targetEff.prot,
       res,
       vap.multiplier,
       extraElem,
-      false
+      false,
+      actorEff.critDmg
     ),
     willVaporize: vap.triggered,
     vaporizeMult: vap.multiplier,
@@ -816,7 +829,10 @@ export function applySkillAction(
   };
 
   if (skill.isHeal) {
-    const healAmount = Math.max(1, Math.round(actorEff.atk * scaledMult));
+    const healAmount = Math.max(
+      1,
+      Math.round(actorEff.atk * scaledMult * (1 + actorEff.healBonusPct / 100))
+    );
     for (const tId of targetIds) {
       const target = heroes.find((h) => h.id === tId);
       if (!target || target.isDead) continue;
@@ -830,9 +846,9 @@ export function applySkillAction(
               label: skill.name,
               turns: scaled.buff.turns,
               allResFlat: scaled.buff.allResFlat,
-              dodgeFlat: scaled.buff.dodgeFlat,
               atkPct: scaled.buff.atkPct,
               speedFlat: scaled.buff.speedFlat,
+              healBonusPct: scaled.buff.healBonusPct,
             },
           ]
         : target.buffs;
@@ -872,7 +888,6 @@ export function applySkillAction(
               turns: scaled.tauntTurns,
               taunt: true,
               protFlat: scaled.buff?.protFlat,
-              deathblowResFlat: scaled.buff?.deathblowResFlat,
             },
           ],
         };
@@ -935,11 +950,12 @@ export function applySkillAction(
                     turns: scaled.buff!.turns,
                     atkPct: scaled.buff!.atkPct,
                     protFlat: scaled.buff!.protFlat,
-                    dodgeFlat: scaled.buff!.dodgeFlat,
-                    accModFlat: scaled.buff!.accModFlat,
-                    critFlat: scaled.buff!.critFlat,
+                    accFlat: scaled.buff!.accFlat,
+                    critRateFlat: scaled.buff!.critRateFlat,
+                    critDmgFlat: scaled.buff!.critDmgFlat,
                     speedFlat: scaled.buff!.speedFlat,
                     allResFlat: scaled.buff!.allResFlat,
+                    healBonusPct: scaled.buff!.healBonusPct,
                   },
                 ],
               }
@@ -961,7 +977,7 @@ export function applySkillAction(
       if (!target || target.isDead) continue;
 
       const tEff = getUnitEffectiveStats(target);
-      const hitChance = calculateHitChance(scaled.accuracy, actorEff.accMod, tEff.dodge);
+      const hitChance = calculateHitChance(scaled.accuracy, actorEff.acc, tEff.dodge);
       const hitRoll = rng() * 100;
 
       if (!options.guaranteedHit && hitRoll >= hitChance) {
@@ -976,21 +992,28 @@ export function applySkillAction(
           : skill.element === 'water'
             ? tEff.waterRes
             : 0;
+      const heroElemBonus =
+        skill.element === 'fire'
+          ? actorEff.fireDmgPct
+          : skill.element === 'water'
+            ? actorEff.waterDmgPct
+            : 0;
 
       const vaporize = getVaporizeMultiplier(target.aura?.element ?? null, skill.element);
-      const critChance = clamp(actorEff.crit + scaled.critMod, 0, 85);
+      const critChance = clamp(actorEff.critRate + scaled.critMod, 0, 100);
       const isCrit = rng() * 100 < critChance;
       if (isCrit) critTriggeredAny = true;
 
-      const baseRoll = randInt(actorEff.dmgMin, actorEff.dmgMax, rng);
+      const variance = 0.94 + rng() * 0.12;
       const dmg = calculateDamage(
-        baseRoll,
+        actorEff.atk * variance,
         scaledMult,
         tEff.prot,
         res,
         vaporize.multiplier,
-        extraElemBonus,
-        isCrit
+        heroElemBonus + extraElemBonus,
+        isCrit,
+        actorEff.critDmg
       );
       maxDmgShown = Math.max(maxDmgShown, dmg);
 
@@ -1004,7 +1027,10 @@ export function applySkillAction(
 
       let nextBurn = target.burn;
       if (scaled.burnDotTurns && scaled.burnDotMultiplier) {
-        const dotDmg = Math.max(2, Math.round(actorEff.atk * scaled.burnDotMultiplier));
+        const dotDmg = Math.max(
+          2,
+          Math.round(actorEff.atk * scaled.burnDotMultiplier * (1 + actorEff.fireDmgPct / 100))
+        );
         nextBurn = { turns: scaled.burnDotTurns, damage: dotDmg, sourceName: skill.name };
       }
 
@@ -1015,7 +1041,7 @@ export function applySkillAction(
       };
 
       const prefix = `${vaporize.triggered ? '💥 ระเหย (VAPORIZE ' + vaporize.multiplier + '×)! ' : ''}${
-        isCrit ? '⚡ CRIT 2×! ' : ''
+        isCrit ? `⚡ CRIT ${actorEff.critDmg}%! ` : ''
       }`;
       logs.push(`${prefix}${actor.name} ใช้ [${skill.name}] โจมตี ${target.name} ${dmg} ดาเมจ`);
 
@@ -1023,8 +1049,8 @@ export function applySkillAction(
       targetAfter = dmgRes.unit;
       enemies = enemies.map((e) => (e.id === tId ? targetAfter : e));
 
-      if (!targetAfter.isDead && skill.push) {
-        const pushChance = clamp((skill.pushChance ?? 1.0) * 100 - tEff.moveRes * 0.5, 15, 95);
+      if (!targetAfter.isDead && skill.push && targetAfter.size < 2) {
+        const pushChance = clamp((skill.pushChance ?? 1.0) * 100, 0, 100);
         if (rng() * 100 < pushChance) {
           const beforeRank = targetAfter.rank;
           enemies = pushUnitBack(enemies, tId, skill.push);
@@ -1345,8 +1371,7 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     if (!currentT || currentT.isDead) continue;
 
     const tEff = getUnitEffectiveStats(currentT);
-    const hitChance = calculateHitChance(skill.accuracy, eEff.accMod, tEff.dodge);
-    // Notice: if hero is at Death's Door with deterministic tests or normal rolls, still roll hit vs dodge
+    const hitChance = calculateHitChance(skill.accuracy, eEff.acc, tEff.dodge);
     if (rng() * 100 >= hitChance) {
       logs.push(`💨 ${currentT.name} หลบ [${skill.name}] ของ ${enemy.name} ได้! (DODGE)`);
       continue;
@@ -1360,11 +1385,20 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
           ? tEff.waterRes
           : 0;
     const vap = getVaporizeMultiplier(currentT.aura?.element ?? null, skill.element);
-    const isCrit = rng() * 100 < clamp(eEff.crit + (skill.critMod ?? 0), 0, 75);
+    const isCrit = rng() * 100 < clamp(eEff.critRate + (skill.critMod ?? 0), 0, 100);
     if (isCrit) critAny = true;
 
-    const baseRoll = randInt(eEff.dmgMin, eEff.dmgMax, rng);
-    const dmg = calculateDamage(baseRoll, skill.multiplier, tEff.prot, res, vap.multiplier, 0, isCrit);
+    const variance = 0.94 + rng() * 0.12;
+    const dmg = calculateDamage(
+      eEff.atk * variance,
+      skill.multiplier,
+      tEff.prot,
+      res,
+      vap.multiplier,
+      0,
+      isCrit,
+      eEff.critDmg
+    );
     maxDmg = Math.max(maxDmg, dmg);
 
     let nextAura = currentT.aura;
@@ -1376,7 +1410,7 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     }
 
     logs.push(
-      `${vap.triggered ? '💥 ศัตรูปิดคอมโบระเหย! ' : ''}${isCrit ? '⚡ CRIT 2×! ' : ''}${
+      `${vap.triggered ? '💥 ศัตรูปิดคอมโบระเหย! ' : ''}${isCrit ? `⚡ CRIT ${eEff.critDmg}%! ` : ''}${
         enemy.name
       } ใช้ [${skill.name}] ใส่ ${currentT.name} ${dmg} ดาเมจ`
     );
@@ -1387,7 +1421,7 @@ export function executeEnemyTurn(state: CombatState, rng: RngFn = defaultRng): C
     heroes = heroes.map((h) => (h.id === currentT.id ? resDmg.unit : h));
 
     if (!resDmg.unit.isDead && skill.push) {
-      const pushChance = clamp(85 - tEff.moveRes, 15, 90);
+      const pushChance = clamp((skill.pushChance ?? 0.65) * 100, 0, 100);
       if (rng() * 100 < pushChance) {
         heroes = pushUnitBack(heroes, currentT.id, skill.push);
       }

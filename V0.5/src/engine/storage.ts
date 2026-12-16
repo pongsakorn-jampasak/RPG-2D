@@ -1,8 +1,17 @@
+import { getMaxUpgradeLevel } from '../data/items';
 import { MONSTERS } from '../data/monsters';
 import { getRootSkillId } from '../data/skills';
-import type { AffixStat, CombatUnit, EquipmentItem, GameState, Hero } from '../types/game';
+import type {
+  AffixStat,
+  CombatUnit,
+  EquipmentItem,
+  ForgeShopOffer,
+  GameState,
+  Hero,
+  ItemRarity,
+} from '../types/game';
 import { computeHeroStats } from './stats';
-import { generateRecruitBoard } from './town';
+import { generateForgeShop, generateRecruitBoard, getForgeItemPrice } from './town';
 
 export const SAVE_STORAGE_KEY = 'radiant_spire_v05_save';
 
@@ -15,14 +24,27 @@ export interface ValidationError {
   error: string;
 }
 
+function migrateItemRarity(raw: string | undefined): ItemRarity {
+  if (raw === 'common' || raw === 'rare' || raw === 'epic') return raw;
+  if (raw === 'normal') return 'common';
+  if (raw === 'magic') return 'rare';
+  return 'common';
+}
+
 function migrateStatKey(key: string): AffixStat {
-  if (key === 'atk') return 'dmg';
+  if (key === 'atk' || key === 'dmg') return 'atkFlat';
+  if (key === 'maxHp') return 'hpFlat';
   if (key === 'def') return 'prot';
+  if (key === 'accMod') return 'acc';
+  if (key === 'crit') return 'critRate';
+  if (key === 'dodge') return 'speed';
   return key as AffixStat;
 }
 
 function migrateItem(item: EquipmentItem | null): EquipmentItem | null {
   if (!item) return null;
+  const rarity = migrateItemRarity(item.rarity as unknown as string);
+  const maxUpgrade = getMaxUpgradeLevel(rarity);
   const nextBase: Partial<Record<AffixStat, number>> = {};
   for (const [k, v] of Object.entries(item.baseStats ?? {})) {
     if (typeof v === 'number') {
@@ -32,13 +54,20 @@ function migrateItem(item: EquipmentItem | null): EquipmentItem | null {
   }
   const nextAffixes = (item.affixes ?? []).map((a) => ({
     ...a,
-    stat: migrateStatKey(a.stat as string),
+    stat: migrateStatKey(a.stat as unknown as string),
   }));
-  return {
-    ...item,
+  const clean: EquipmentItem = {
+    id: item.id,
+    name: item.name,
+    slot: item.slot,
+    rarity,
+    itemLevel: item.itemLevel,
+    upgradeLevel: Math.max(0, Math.min(maxUpgrade, item.upgradeLevel ?? 0)),
     baseStats: nextBase,
     affixes: nextAffixes,
+    sellValue: item.sellValue,
   };
+  return clean;
 }
 
 function safeFinite(v: unknown, fallback: number): number {
@@ -46,11 +75,14 @@ function safeFinite(v: unknown, fallback: number): number {
 }
 
 function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
-  const raw = unit as CombatUnit & { def?: number };
+  const raw = unit as CombatUnit & {
+    def?: number;
+    accMod?: number;
+    crit?: number;
+  };
   if (unit.side === 'hero') {
     const hero = roster.find((h) => h.id === unit.sourceId);
     const stats = hero ? computeHeroStats(hero) : null;
-    const baseAtk = safeFinite(unit.atk, stats?.atk ?? 20);
     const maxHp = safeFinite(unit.maxHp, stats?.maxHp ?? 100);
     const hp = safeFinite(unit.hp, unit.isDead ? 0 : maxHp);
     return {
@@ -58,24 +90,27 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
       hp: Math.max(0, Math.min(maxHp, hp)),
       maxHp,
       shield: safeFinite(unit.shield, 0),
-      dmgMin: safeFinite(unit.dmgMin, stats?.dmgMin ?? Math.max(1, Math.round(baseAtk * 0.85))),
-      dmgMax: safeFinite(unit.dmgMax, stats?.dmgMax ?? Math.max(2, Math.round(baseAtk * 1.15))),
-      atk: baseAtk,
+      atk: safeFinite(unit.atk, stats?.atk ?? 22),
       prot: safeFinite(unit.prot, stats?.prot ?? safeFinite(raw.def, 10)),
-      dodge: safeFinite(unit.dodge, stats?.dodge ?? 8),
-      speed: safeFinite(unit.speed, stats?.speed ?? 5),
-      accMod: safeFinite(unit.accMod, stats?.accMod ?? 4),
-      crit: safeFinite(unit.crit, stats?.crit ?? 6),
+      speed: safeFinite(unit.speed, stats?.speed ?? 10),
+      acc: safeFinite(unit.acc, stats?.acc ?? safeFinite(raw.accMod, 4)),
+      critRate: safeFinite(unit.critRate, stats?.critRate ?? safeFinite(raw.crit, 5)),
+      critDmg: safeFinite(unit.critDmg, stats?.critDmg ?? 150),
+      fireDmgPct: safeFinite(unit.fireDmgPct, stats?.fireDmgPct ?? 0),
+      waterDmgPct: safeFinite(unit.waterDmgPct, stats?.waterDmgPct ?? 0),
+      healBonusPct: safeFinite(unit.healBonusPct, stats?.healBonusPct ?? 0),
       fireRes: safeFinite(unit.fireRes, stats?.fireRes ?? 0),
       waterRes: safeFinite(unit.waterRes, stats?.waterRes ?? 0),
-      moveRes: safeFinite(unit.moveRes, stats?.moveRes ?? 25),
-      baseDeathblowRes: safeFinite(unit.baseDeathblowRes, stats?.deathblowRes ?? 65),
       deathblowResPenalty: safeFinite(unit.deathblowResPenalty, 0),
       ultimateGauge: safeFinite(unit.ultimateGauge, 0),
       cooldowns: unit.cooldowns && typeof unit.cooldowns === 'object' ? { ...unit.cooldowns } : {},
       buffs: Array.isArray(unit.buffs)
         ? unit.buffs.map((b) => {
-            const rb = b as typeof b & { defPct?: number };
+            const rb = b as typeof b & {
+              defPct?: number;
+              accModFlat?: number;
+              critFlat?: number;
+            };
             return {
               ...b,
               protFlat:
@@ -84,6 +119,8 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
                   : rb.defPct !== undefined
                     ? Math.round(rb.defPct * 0.6)
                     : undefined,
+              accFlat: b.accFlat ?? rb.accModFlat,
+              critRateFlat: b.critRateFlat ?? rb.critFlat,
             };
           })
         : [],
@@ -91,7 +128,6 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
   }
 
   const mDef = unit.monsterId ? MONSTERS[unit.monsterId] : undefined;
-  const baseAtk = safeFinite(unit.atk, mDef ? Math.round((mDef.stats.dmgMin + mDef.stats.dmgMax) / 2) : 22);
   const maxHp = safeFinite(unit.maxHp, mDef?.stats.maxHp ?? 90);
   const hp = safeFinite(unit.hp, unit.isDead ? 0 : maxHp);
   return {
@@ -99,18 +135,17 @@ function migrateCombatUnit(unit: CombatUnit, roster: Hero[]): CombatUnit {
     hp: Math.max(0, Math.min(maxHp, hp)),
     maxHp,
     shield: safeFinite(unit.shield, 0),
-    dmgMin: safeFinite(unit.dmgMin, mDef?.stats.dmgMin ?? Math.max(1, Math.round(baseAtk * 0.85))),
-    dmgMax: safeFinite(unit.dmgMax, mDef?.stats.dmgMax ?? Math.max(2, Math.round(baseAtk * 1.15))),
-    atk: baseAtk,
+    atk: safeFinite(unit.atk, mDef?.stats.atk ?? 22),
     prot: safeFinite(unit.prot, mDef?.stats.prot ?? Math.min(50, safeFinite(raw.def, 10))),
-    dodge: safeFinite(unit.dodge, mDef?.stats.dodge ?? 8),
-    speed: safeFinite(unit.speed, mDef?.stats.speed ?? 6),
-    accMod: safeFinite(unit.accMod, mDef?.stats.accMod ?? 2),
-    crit: safeFinite(unit.crit, mDef?.stats.crit ?? 6),
+    speed: safeFinite(unit.speed, mDef?.stats.speed ?? 10),
+    acc: safeFinite(unit.acc, mDef?.stats.acc ?? safeFinite(raw.accMod, 2)),
+    critRate: safeFinite(unit.critRate, mDef?.stats.critRate ?? safeFinite(raw.crit, 5)),
+    critDmg: safeFinite(unit.critDmg, mDef?.stats.critDmg ?? 150),
+    fireDmgPct: safeFinite(unit.fireDmgPct, 0),
+    waterDmgPct: safeFinite(unit.waterDmgPct, 0),
+    healBonusPct: safeFinite(unit.healBonusPct, 0),
     fireRes: safeFinite(unit.fireRes, mDef?.stats.fireRes ?? 0),
     waterRes: safeFinite(unit.waterRes, mDef?.stats.waterRes ?? 0),
-    moveRes: safeFinite(unit.moveRes, mDef?.stats.moveRes ?? 20),
-    baseDeathblowRes: 0,
     deathblowResPenalty: 0,
     ultimateGauge: 0,
     cooldowns: unit.cooldowns && typeof unit.cooldowns === 'object' ? { ...unit.cooldowns } : {},
@@ -167,6 +202,22 @@ export function validateGameState(input: unknown): ValidationResult | Validation
   const migratedBoard = Array.isArray(rawState.recruitBoard)
     ? rawState.recruitBoard
     : generateRecruitBoard(migratedRoster.map((h) => h.name));
+  const migratedForgeShop: ForgeShopOffer[] = Array.isArray(rawState.forgeShop)
+    ? rawState.forgeShop
+        .map((offer) => {
+          const item = migrateItem(offer?.item ?? null);
+          if (!item) return null;
+          return {
+            id: typeof offer.id === 'string' ? offer.id : `shop_${item.id}`,
+            item,
+            price:
+              typeof offer.price === 'number' && Number.isFinite(offer.price)
+                ? offer.price
+                : getForgeItemPrice(item),
+          };
+        })
+        .filter((o): o is ForgeShopOffer => Boolean(o))
+    : generateForgeShop(Math.max(1, (rawState.highestFloorCleared ?? 0) + 1));
 
   const migratedRun = rawState.activeRun
     ? {
@@ -203,6 +254,7 @@ export function validateGameState(input: unknown): ValidationResult | Validation
       roster: migratedRoster,
       stash: migratedStash,
       recruitBoard: migratedBoard,
+      forgeShop: migratedForgeShop,
       activeRun: migratedRun,
     },
   };

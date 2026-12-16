@@ -28,7 +28,7 @@ export const SKILLS: Record<string, SkillDef> = {
     classId: 'tank',
     name: 'ยั่วยุท้าชน',
     nameEn: 'Provoke',
-    description: 'ยั่วยุศัตรูให้เล็งตนเอง +18% PROT และ +15% Deathblow Res (2 เทิร์น)',
+    description: 'ยั่วยุศัตรูให้เล็งตนเอง +20% PROT (2 เทิร์น)',
     kind: 'active',
     element: 'physical',
     launchRanks: [1, 2],
@@ -39,8 +39,7 @@ export const SKILLS: Record<string, SkillDef> = {
     tauntTurns: 2,
     buff: {
       turns: 2,
-      protFlat: 18,
-      deathblowResFlat: 15,
+      protFlat: 20,
     },
     parentSkillId: 'shield_bash',
     branchLabel: 'สายพิทักษ์',
@@ -269,7 +268,7 @@ export const SKILLS: Record<string, SkillDef> = {
     classId: 'healer',
     name: 'แสงฟื้นฟูหมู่',
     nameEn: 'Sanctuary Light',
-    description: 'ฟื้นฟู HP ทั้งทีม 90% ATK + เพิ่มต้านไฟ/น้ำ +15% และ DODGE +8 (2 เทิร์น)',
+    description: 'ฟื้นฟู HP ทั้งทีม 90% ATK + เพิ่มต้านไฟ/น้ำ +15% และ SPD +3 (2 เทิร์น)',
     kind: 'active',
     element: 'water',
     launchRanks: [3, 4],
@@ -281,7 +280,7 @@ export const SKILLS: Record<string, SkillDef> = {
     buff: {
       turns: 2,
       allResFlat: 15,
-      dodgeFlat: 8,
+      speedFlat: 3,
     },
     parentSkillId: 'healing_tide',
     branchLabel: 'สายฟื้นฟู',
@@ -330,7 +329,7 @@ export const SKILLS: Record<string, SkillDef> = {
     classId: 'healer',
     name: 'คำอวยพรเร่งจังหวะ',
     nameEn: 'Blessing of Haste',
-    description: 'เพิ่ม +25% DMG, +3 SPD, +10 ACC และ +8% CRIT ให้เพื่อน 1 คน (2 เทิร์น)',
+    description: 'เพิ่ม +25% ATK, +3 SPD, +10% ACC และ +8% CRIT RATE ให้เพื่อน 1 คน (2 เทิร์น)',
     kind: 'active',
     element: 'physical',
     launchRanks: [2, 3, 4],
@@ -342,8 +341,8 @@ export const SKILLS: Record<string, SkillDef> = {
       turns: 2,
       atkPct: 25,
       speedFlat: 3,
-      accModFlat: 10,
-      critFlat: 8,
+      accFlat: 10,
+      critRateFlat: 8,
     },
     parentSkillId: 'purifying_stream',
     branchLabel: 'สายเสริมพลัง',
@@ -384,12 +383,12 @@ export interface ScaledSkillInfo {
     turns: number;
     atkPct?: number;
     protFlat?: number;
-    dodgeFlat?: number;
-    accModFlat?: number;
-    critFlat?: number;
+    accFlat?: number;
+    critRateFlat?: number;
+    critDmgFlat?: number;
     speedFlat?: number;
     allResFlat?: number;
-    deathblowResFlat?: number;
+    healBonusPct?: number;
   };
   dynamicDescription: string;
   nextLevelPreview: string | null;
@@ -428,20 +427,18 @@ export function getScaledSkill(skill: SkillDef, rawLevel: number): ScaledSkillIn
           skill.buff.atkPct !== undefined ? skill.buff.atkPct + step * 10 : undefined,
         protFlat:
           skill.buff.protFlat !== undefined ? skill.buff.protFlat + step * 8 : undefined,
-        dodgeFlat:
-          skill.buff.dodgeFlat !== undefined ? skill.buff.dodgeFlat + step * 4 : undefined,
-        accModFlat:
-          skill.buff.accModFlat !== undefined ? skill.buff.accModFlat + step * 4 : undefined,
-        critFlat:
-          skill.buff.critFlat !== undefined ? skill.buff.critFlat + step * 4 : undefined,
+        accFlat:
+          skill.buff.accFlat !== undefined ? skill.buff.accFlat + step * 4 : undefined,
+        critRateFlat:
+          skill.buff.critRateFlat !== undefined ? skill.buff.critRateFlat + step * 4 : undefined,
+        critDmgFlat:
+          skill.buff.critDmgFlat !== undefined ? skill.buff.critDmgFlat + step * 8 : undefined,
         speedFlat:
           skill.buff.speedFlat !== undefined ? skill.buff.speedFlat + step : undefined,
         allResFlat:
           skill.buff.allResFlat !== undefined ? skill.buff.allResFlat + step * 7 : undefined,
-        deathblowResFlat:
-          skill.buff.deathblowResFlat !== undefined
-            ? skill.buff.deathblowResFlat + step * 5
-            : undefined,
+        healBonusPct:
+          skill.buff.healBonusPct !== undefined ? skill.buff.healBonusPct + step * 5 : undefined,
       }
     : undefined;
 
@@ -453,7 +450,7 @@ export function getScaledSkill(skill: SkillDef, rawLevel: number): ScaledSkillIn
       dynamicDescription = `โจมตีกายภาพ ${pct(multiplier)} DMG (ACC ${accuracy}, +${critMod}% CRIT) และมีโอกาสผลักศัตรูถอย 1 Rank`;
       break;
     case 'provoke':
-      dynamicDescription = `บังคับศัตรูทุกตัวเล็งโจมตีตนเอง +${buff?.protFlat}% PROT และ +${buff?.deathblowResFlat}% Deathblow Res (${tauntTurns} เทิร์น)`;
+      dynamicDescription = `บังคับศัตรูทุกตัวเล็งโจมตีตนเอง +${buff?.protFlat}% PROT (${tauntTurns} เทิร์น)`;
       break;
     case 'guard_ally':
       dynamicDescription = `รับดาเมจแทนเพื่อน 1 คน (${guardAllyTurns} เทิร์น)${
@@ -491,7 +488,7 @@ export function getScaledSkill(skill: SkillDef, rawLevel: number): ScaledSkillIn
       dynamicDescription = `ฟื้นฟู HP เพื่อน 1 คน ${pct(multiplier)} ATK (ดึงออกจาก Death's Door ทันที)`;
       break;
     case 'sanctuary_light':
-      dynamicDescription = `ฟื้นฟู HP ทั้งทีม ${pct(multiplier)} ATK + ต้านไฟ/น้ำ +${buff?.allResFlat}% และ DODGE +${buff?.dodgeFlat} (${buff?.turns} เทิร์น)`;
+      dynamicDescription = `ฟื้นฟู HP ทั้งทีม ${pct(multiplier)} ATK + ต้านไฟ/น้ำ +${buff?.allResFlat}% และ SPD +${buff?.speedFlat} (${buff?.turns} เทิร์น)`;
       break;
     case 'divine_miracle':
       dynamicDescription = `Ultimate: ฟื้นฟู HP ทั้งทีม ${pct(multiplier)} ATK + ล้างสถานะเผาไหม้/ออร่าทั้งหมด`;
@@ -500,7 +497,7 @@ export function getScaledSkill(skill: SkillDef, rawLevel: number): ScaledSkillIn
       dynamicDescription = `ยิงสายน้ำ ${pct(multiplier)} DMG (ACC ${accuracy}, +${critMod}% CRIT) ได้ทุกแถว + แปะ [เปียกชุ่ม]`;
       break;
     case 'blessing_of_haste':
-      dynamicDescription = `เพิ่ม +${buff?.atkPct}% DMG, +${buff?.speedFlat} SPD, +${buff?.accModFlat} ACC และ +${buff?.critFlat}% CRIT ให้เพื่อน 1 คน (${buff?.turns} เทิร์น)`;
+      dynamicDescription = `เพิ่ม +${buff?.atkPct}% ATK, +${buff?.speedFlat} SPD, +${buff?.accFlat}% ACC และ +${buff?.critRateFlat}% CRIT RATE ให้เพื่อน 1 คน (${buff?.turns} เทิร์น)`;
       break;
   }
 

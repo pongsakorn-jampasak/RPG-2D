@@ -23,6 +23,8 @@ import {
   saveStateToLocalStorage,
 } from '../engine/storage';
 import {
+  assignHeroToPartySlot,
+  buyForgeShopItem,
   buyPotionInTown,
   createInitialGameState,
   dismissHeroFromGuild,
@@ -30,6 +32,7 @@ import {
   hireCandidateFromBoard,
   movePartyMemberRank,
   recruitHero,
+  refreshForgeShop,
   refreshRecruitBoard,
   renameHeroInTown,
   resurrectHeroInTemple,
@@ -48,6 +51,7 @@ export type GameAction =
   | { type: 'REFRESH_RECRUIT_BOARD' }
   | { type: 'TOGGLE_PARTY_MEMBER'; heroId: string }
   | { type: 'MOVE_PARTY_RANK'; heroId: string; direction: 'front' | 'back' }
+  | { type: 'ASSIGN_PARTY_SLOT'; heroId: string; slotIndex: number }
   | { type: 'UPGRADE_SKILL'; heroId: string; skillId: string }
   | { type: 'EQUIP_ITEM'; heroId: string; itemId: string }
   | { type: 'UNEQUIP_ITEM'; heroId: string; slot: EquipmentSlot }
@@ -55,6 +59,8 @@ export type GameAction =
   | { type: 'SALVAGE_ITEM'; itemId: string }
   | { type: 'SELL_ITEM'; itemId: string }
   | { type: 'BUY_POTION' }
+  | { type: 'BUY_FORGE_ITEM'; offerId: string }
+  | { type: 'REFRESH_FORGE_SHOP' }
   | { type: 'RESURRECT_HERO'; heroId: string }
   | { type: 'RENAME_HERO'; heroId: string; newName: string }
   | { type: 'DISMISS_HERO'; heroId: string }
@@ -95,6 +101,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return toggleHeroInParty(state, action.heroId);
     case 'MOVE_PARTY_RANK':
       return movePartyMemberRank(state, action.heroId, action.direction);
+    case 'ASSIGN_PARTY_SLOT':
+      return assignHeroToPartySlot(state, action.heroId, action.slotIndex);
     case 'UPGRADE_SKILL':
       return upgradeHeroSkill(state, action.heroId, action.skillId);
     case 'EQUIP_ITEM':
@@ -109,6 +117,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return sellStashItem(state, action.itemId);
     case 'BUY_POTION':
       return buyPotionInTown(state);
+    case 'BUY_FORGE_ITEM':
+      return buyForgeShopItem(state, action.offerId);
+    case 'REFRESH_FORGE_SHOP':
+      return refreshForgeShop(state);
     case 'RESURRECT_HERO':
       return resurrectHeroInTemple(state, action.heroId);
     case 'RENAME_HERO':
@@ -213,6 +225,7 @@ interface GameContextValue {
   dispatch: React.Dispatch<GameAction>;
   combatSpeed: 1 | 2;
   toggleCombatSpeed: () => void;
+  townResetEpoch: number;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -222,8 +235,16 @@ function initGameState(): GameState {
 }
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, dispatch] = useReducer(gameReducer, undefined, initGameState);
+  const [state, rawDispatch] = useReducer(gameReducer, undefined, initGameState);
   const [combatSpeed, setCombatSpeed] = React.useState<1 | 2>(1);
+  const [townResetEpoch, setTownResetEpoch] = React.useState<number>(0);
+
+  const dispatch: React.Dispatch<GameAction> = React.useCallback((action) => {
+    if (action.type === 'RESET_NEW_GAME') {
+      setTownResetEpoch((n) => n + 1);
+    }
+    rawDispatch(action);
+  }, []);
 
   const toggleCombatSpeed = React.useCallback(() => {
     setCombatSpeed((s) => (s === 1 ? 2 : 1));
@@ -249,7 +270,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [state.activeRun?.combat, combatSpeed]);
 
   return (
-    <GameContext.Provider value={{ state, dispatch, combatSpeed, toggleCombatSpeed }}>
+    <GameContext.Provider
+      value={{ state, dispatch, combatSpeed, toggleCombatSpeed, townResetEpoch }}
+    >
       {children}
     </GameContext.Provider>
   );

@@ -11,16 +11,38 @@ interface ItemComparePanelProps {
 }
 
 const COMPARE_ORDER: AffixStat[] = [
-  'dmg',
-  'maxHp',
+  'atkFlat',
+  'atkPct',
+  'hpFlat',
+  'hpPct',
   'prot',
-  'dodge',
   'speed',
-  'accMod',
-  'crit',
+  'acc',
+  'critRate',
+  'critDmg',
+  'fireDmgPct',
+  'waterDmgPct',
+  'healBonusPct',
   'fireRes',
   'waterRes',
 ];
+
+const ZERO_TOTALS: Record<AffixStat, number> = {
+  hpFlat: 0,
+  hpPct: 0,
+  atkFlat: 0,
+  atkPct: 0,
+  prot: 0,
+  acc: 0,
+  critRate: 0,
+  critDmg: 0,
+  speed: 0,
+  fireDmgPct: 0,
+  waterDmgPct: 0,
+  healBonusPct: 0,
+  fireRes: 0,
+  waterRes: 0,
+};
 
 export const ItemComparePanel: React.FC<ItemComparePanelProps> = ({
   hero,
@@ -29,19 +51,7 @@ export const ItemComparePanel: React.FC<ItemComparePanelProps> = ({
 }) => {
   const currentItem = hero.equipment[candidateItem.slot];
   const newTotals = getItemTotalStats(candidateItem);
-  const oldTotals = currentItem
-    ? getItemTotalStats(currentItem)
-    : {
-        dmg: 0,
-        maxHp: 0,
-        prot: 0,
-        dodge: 0,
-        speed: 0,
-        accMod: 0,
-        crit: 0,
-        fireRes: 0,
-        waterRes: 0,
-      };
+  const oldTotals = currentItem ? getItemTotalStats(currentItem) : ZERO_TOTALS;
 
   const deltas = COMPARE_ORDER.map((stat) => ({
     stat,

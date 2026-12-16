@@ -360,8 +360,8 @@ export const CombatArena: React.FC = () => {
                       )}
                       {eff && (
                         <div className="unit-mini-stats">
-                          <span>DMG {eff.dmgMin}–{eff.dmgMax} · SPD {eff.speed}</span>
-                          <span>PROT {eff.prot}% · DODGE {eff.dodge}</span>
+                          <span>ATK {eff.atk} · SPD {eff.speed}</span>
+                          <span>PROT {eff.prot}% · DODGE {eff.dodge}%</span>
                         </div>
                       )}
                     </div>
@@ -439,8 +439,8 @@ export const CombatArena: React.FC = () => {
                     </span>
                   </div>
                   <div className="unit-mini-stats">
-                    <span>DMG {eff.dmgMin}–{eff.dmgMax} · PROT {eff.prot}%</span>
-                    <span>DODGE {eff.dodge} · 🔥{eff.fireRes}% 💧{eff.waterRes}%</span>
+                    <span>ATK {eff.atk} · PROT {eff.prot}%</span>
+                    <span>DODGE {eff.dodge}% · 🔥{eff.fireRes}% 💧{eff.waterRes}%</span>
                   </div>
                 </div>
                 <div className="floor-stone-rank">

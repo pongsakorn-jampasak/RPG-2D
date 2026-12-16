@@ -90,7 +90,7 @@ describe('Integration: V0.5 10-Floor Progression, Events, Checkpoint 5 & Boss Fl
     expect(state.unlockedCheckpoint).toBe(5);
     expect(state.activeRun?.phase).toBe('checkpoint_choice');
     expect(state.activeRun?.bag.phoenixTears).toBeGreaterThanOrEqual(1);
-    expect(state.activeRun?.bag.items.some((i) => i.rarity === 'rare')).toBe(true);
+    expect(state.activeRun?.bag.items.some((i) => i.rarity === 'epic')).toBe(true);
 
     // 6. Return safely from Checkpoint 5, then warp back to Floor 5 and clear Boss Floor 10
     state = retreatFromDungeon(state, { isSafeReturn: true });
@@ -128,8 +128,11 @@ describe('Integration: V0.5 10-Floor Progression, Events, Checkpoint 5 & Boss Fl
     const oldMaxHp = computeHeroStats(tank).maxHp;
 
     state = startDungeonRun(state, 1, rng);
-    const armor1 = generateEquipment(4, { forcedRarity: 'magic', forcedSlot: 'armor', rng });
-    const armor2 = generateEquipment(8, { forcedRarity: 'rare', forcedSlot: 'armor', rng });
+    const armor1 = generateEquipment(4, { forcedRarity: 'rare', forcedSlot: 'armor', rng });
+    const armor2 = {
+      ...generateEquipment(8, { forcedRarity: 'epic', forcedSlot: 'armor', rng }),
+      baseStats: { hpFlat: 56, prot: 14 },
+    };
 
     // Put run in post_room with dropped armors in bag & recentDrops
     state = {

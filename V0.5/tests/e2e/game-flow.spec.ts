@@ -1,7 +1,15 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
-  test('Starter 1 Tank + 300G, Recruit Board, Diamond Skill Tree, Unlocked-only Battle Skills, Forge & Auto-save', async ({
+async function expectPixelImageLoaded(page: Page, testId: string): Promise<void> {
+  const img = page.getByTestId(testId);
+  await expect(img).toBeVisible();
+  await expect
+    .poll(() => img.evaluate((el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0))
+    .toBe(true);
+}
+
+test.describe('Radiant Spire V0.6.5 Minimal UI & Drag-and-Drop — E2E Flow (Headless)', () => {
+  test('Persistent Right Roster Rail, Guild Drag-and-Drop + Stage Coach, Genshin Forge Grid (+1 Substat Unlock), Temple, Dungeon Gate Drag-and-Drop -> Combat -> Return to Hub', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -13,57 +21,98 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Radiant Spire' })).toBeVisible();
 
-    // 1. Verify Starter State: ONLY 1 Tank at Rank 1 + 300 Gold + empty Rank 2-4
+    // 1. Starts on Pixel Town Hub with Persistent Minimal Right Roster Rail
+    await expect(page.getByTestId('town-hub')).toBeVisible();
+    await expect(page.getByTestId('persistent-roster-rail')).toBeVisible();
+    await expectPixelImageLoaded(page, 'scene-bg-hub');
     await expect(page.getByTestId('res-gold')).toHaveText('300');
-    await expect(page.getByTestId('party-rank-1')).toBeVisible();
-    await expect(page.getByTestId('party-rank-2')).toHaveCount(0);
 
-    // 1b. Open Darkest Dungeon Hero Character Sheet modal -> check 7 stats & rename hero!
-    await page.getByTestId('btn-open-hero-sheet').click();
+    // Click starter Tank on persistent rail -> verify SP alert pip -> open Hero Character Sheet, rename & unlock skill directly!
+    const starterRailCard = page.locator('[data-testid^="hub-hero-card-"]').first();
+    await expect(page.locator('[data-testid^="rail-sp-alert-"]').first()).toBeVisible();
+    await starterRailCard.click();
     await expect(page.getByTestId('hero-detail-modal')).toBeVisible();
-    await expect(page.getByTestId('sheet-base-stats')).toContainText('DODGE');
-    await expect(page.getByTestId('sheet-base-stats')).toContainText('PROT');
-    await expect(page.getByTestId('sheet-base-stats')).toContainText('ACC MOD');
-    await expect(page.getByTestId('sheet-base-stats')).toContainText('CRIT');
     await page.getByTestId('btn-start-rename').click();
     await page.getByTestId('input-rename-hero').fill('เซอร์อาร์เธอร์');
     await page.getByTestId('btn-save-rename').click();
     await expect(page.getByTestId('sheet-hero-name')).toHaveText('เซอร์อาร์เธอร์');
-    await page.getByTestId('btn-close-hero-sheet').click();
-    await expect(page.getByTestId('hero-detail-modal')).toHaveCount(0);
 
-    // Check Hero Gear sub-tab: starter Tank has Weapon only (2 empty slots: armor & accessory)
-    await page.getByTestId('subtab-gear').click();
+    // Starter Tank has weapon only (2 empty slots) + unlock Provoke right inside HeroDetailModal!
     await expect(page.locator('.empty-slot-placeholder')).toHaveCount(2);
-
-    // 2. Test Diamond Constellation Skill Tree: unlock Provoke from center Shield Bash
-    await page.getByTestId('subtab-skills').click();
-    await expect(page.getByTestId('skill-tree-view')).toBeVisible();
-    await expect(page.getByTestId('selected-hero-sp')).toContainText('1');
+    await expect(page.getByTestId('selected-hero-sp')).toHaveText('1');
     await page.getByTestId('skill-node-provoke').click();
     await page.getByTestId('btn-upgrade-skill-provoke').click();
-    await expect(page.getByTestId('town-notice')).toContainText('ยั่วยุท้าชน');
+    await expect(page.getByTestId('selected-hero-sp')).toHaveText('0');
+    await page.getByTestId('btn-close-hero-sheet').click();
+    await expect(page.getByTestId('hero-detail-modal')).toHaveCount(0);
+    // SP alert icon disappears once SP is spent!
+    await expect(page.locator('[data-testid^="rail-sp-alert-"]')).toHaveCount(0);
 
-    // 3. Recruit Board: verify 4 candidates, hire 1 affordable teammate, and refresh board
+    // 2. Guild (Recruit-only Stage Coach!): no training drop slot, directly shows 4 recruits!
+    await page.getByTestId('hub-landmark-guild').click();
+    await expect(page.getByTestId('location-scene-guild')).toBeVisible();
+    await expect(page.getByTestId('persistent-roster-rail')).toBeVisible();
+    await expectPixelImageLoaded(page, 'scene-bg-guild');
+    await expect(page.getByTestId('guild-drop-slot')).toHaveCount(0);
+
     await expect(page.getByTestId('recruit-board')).toBeVisible();
     await expect(page.locator('[data-testid^="recruit-card-"]')).toHaveCount(4);
     await page.locator('[data-testid^="btn-hire-"]').first().click();
-    await expect(page.getByTestId('party-rank-2')).toBeVisible();
+    await expect(page.locator('[data-testid^="hub-hero-card-"]')).toHaveCount(2);
     await page.getByTestId('btn-refresh-board').click();
     await expect(page.getByTestId('town-notice')).toContainText('รีเฟรชรายชื่อผู้สมัคร');
 
-    // 4. Switch to Forge & Shop -> buy potion + upgrade weapon (+1)
-    await page.getByTestId('tab-forge').click();
+    // Return to Town Hub
+    await page.getByTestId('btn-back-to-hub').click();
+    await expect(page.getByTestId('town-hub')).toBeVisible();
+
+    // 3. Genshin-Style Forge: Icon Grid + Category Filters + Click to Inspect + Upgrade (+1 unlocks 1st Substat!)
+    await page.getByTestId('hub-landmark-forge').click();
+    await expect(page.getByTestId('location-scene-forge')).toBeVisible();
+    await expect(page.getByTestId('persistent-roster-rail')).toBeVisible();
+    await expectPixelImageLoaded(page, 'scene-bg-forge');
+
     const goldBeforeForge = Number(await page.getByTestId('res-gold').textContent());
+
+    // Buy potion via compact top button
     await page.getByTestId('btn-buy-potion').click();
     await expect(page.getByTestId('res-potions')).toHaveText('3');
-    await page.locator('[data-testid^="btn-forge-upgrade-"]').first().click();
-    await expect(page.getByTestId('town-notice')).toContainText('ตีบวก');
+
+    // Open Shop tab -> click first affordable tile -> buy into stash
+    await page.getByTestId('forge-tab-shop').click();
+    await expect(page.getByTestId('forge-equipment-shop')).toBeVisible();
+    await page.locator('[data-testid^="shop-tile-"]:not(.is-dimmed)').first().click();
+    await expect(page.getByTestId('forge-shop-inspector')).toBeVisible();
+    await expect(page.getByTestId('inspector-substats')).toContainText('0 /');
+    await page.locator('[data-testid^="btn-buy-forge-item-"]').click();
+    await expect(page.getByTestId('town-notice')).toContainText('เข้าคลังเมืองแล้ว');
+
+    // Switch back to Inventory & Upgrade tab -> filter Weapons -> verify tile shows BOTH Main Stats before click -> upgrade +0 -> +1!
+    await page.getByTestId('forge-tab-inventory').click();
+    await page.getByTestId('forge-filter-weapon').click();
+    const firstWeaponTile = page.locator('[data-testid^="forge-tile-"]').first();
+    await expect(firstWeaponTile.locator('.tile-main-stat')).toHaveCount(2);
+    await firstWeaponTile.click();
+    await expect(page.getByTestId('forge-item-inspector')).toBeVisible();
+    await expect(page.getByTestId('inspector-substats')).toContainText('0 /');
+    await page.locator('[data-testid^="btn-forge-upgrade-"]').click();
+    await expect(page.getByTestId('inspector-substats')).toContainText('1 /');
+    await expect(page.getByTestId('town-notice')).toContainText('ปลดล็อก Substat');
     expect(Number(await page.getByTestId('res-gold').textContent())).toBeLessThan(goldBeforeForge);
 
-    // 5. Temple tab empty state + invalid JSON import error handling
-    await page.getByTestId('tab-temple').click();
+    // Escape returns to Town Hub
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('town-hub')).toBeVisible();
+
+    // 4. Temple: Golden Angel Statue + Empty Drop Slot + Invalid JSON test
+    await page.getByTestId('hub-landmark-temple').click();
+    await expect(page.getByTestId('location-scene-temple')).toBeVisible();
+    await expect(page.getByTestId('persistent-roster-rail')).toBeVisible();
+    await expectPixelImageLoaded(page, 'scene-bg-temple');
+    await expect(page.getByTestId('temple-statue-showcase')).toBeVisible();
+    await expect(page.getByTestId('temple-drop-slot')).toBeVisible();
     await expect(page.getByTestId('temple-empty')).toBeVisible();
+
     await page.getByTestId('input-import-save').setInputFiles({
       name: 'broken-save.json',
       mimeType: 'application/json',
@@ -71,23 +120,28 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
     });
     await expect(page.getByTestId('town-notice')).toContainText('นำเข้าเซฟล้มเหลว');
 
-    // 6. Enter Floor 1 Combat 4v4 -> verify Battle Command shows ONLY unlocked skills!
+    await page.getByTestId('btn-back-to-hub').click();
+    await expect(page.getByTestId('town-hub')).toBeVisible();
+
+    // 5. Dungeon Gate: Drag hero to Rank slot + Enter Floor 1 Combat -> Retreat -> Auto-return to Hub
+    await page.getByTestId('hub-landmark-dungeon').click();
+    await expect(page.getByTestId('location-scene-dungeon_gate')).toBeVisible();
+    await expect(page.getByTestId('persistent-roster-rail')).toBeVisible();
+    await expectPixelImageLoaded(page, 'scene-bg-dungeon_gate');
+    await expect(page.getByTestId('gate-party-rank-1')).toBeVisible();
+    await expect(page.getByTestId('gate-party-rank-2')).toBeVisible();
+
+    const rank1Before = await page.getByTestId('gate-party-rank-1').textContent();
+    await page.getByTestId('btn-gate-move-front-2').click();
+    const rank1After = await page.getByTestId('gate-party-rank-1').textContent();
+    expect(rank1After).not.toEqual(rank1Before);
+    await page.getByTestId('btn-gate-move-front-2').click();
+
     await page.getByTestId('btn-start-floor-1').click();
     await expect(page.getByTestId('combat-arena')).toBeVisible();
-    await expect(page.getByTestId('current-floor-label')).toContainText('ชั้นที่ 1 / 10');
-
     await expect(page.getByTestId('btn-combat-flee')).toBeEnabled({ timeout: 8000 });
-    // Locked skills must NOT appear in battle command tray, and tactical forecast + Pass Turn are visible
     await expect(page.getByTestId('battle-command-skills')).not.toContainText('ล็อก');
-    await expect(page.getByTestId('skill-btn-guard_ally')).toHaveCount(0);
-    await expect(page.getByTestId('tactical-forecast')).toBeVisible();
-    await expect(page.getByTestId('btn-combat-pass')).toBeEnabled();
-    // Toggle combat speed 1x -> 2x
-    await expect(page.getByTestId('btn-combat-speed')).toContainText('1×');
-    await page.getByTestId('btn-combat-speed').click();
-    await expect(page.getByTestId('btn-combat-speed')).toContainText('2×');
 
-    // Execute 1 hero skill then retreat safely
     const firstEnabledSkill = page
       .locator('[data-testid^="skill-btn-"]:not([disabled])')
       .first();
@@ -104,18 +158,18 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
       await page.getByTestId('btn-combat-flee').click();
     }
 
-    await expect(page.getByTestId('tab-guild')).toBeVisible();
+    await expect(page.getByTestId('town-hub')).toBeVisible();
     await expect(page.getByTestId('town-notice')).toContainText('ถอยกลับเมือง');
 
-    // 7. Reload -> verify Auto-save preserved gold
     const savedGold = await page.getByTestId('res-gold').textContent();
     await page.reload();
+    await expect(page.getByTestId('town-hub')).toBeVisible();
     await expect(page.getByTestId('res-gold')).toHaveText(savedGold!);
 
     expect(consoleErrors).toEqual([]);
   });
 
-  test('Valid Save Import -> Temple Resurrection preserves LV. -> Broke Anti Soft-lock Free Recruit -> Reset Game', async ({
+  test('Legacy Save Import -> Fallen Hero Grayscale on Rail -> Drag into Temple Slot to Resurrect LV.4 -> Emergency Free Recruit -> Reset to Hub', async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -193,23 +247,34 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
       buffer: Buffer.from(JSON.stringify(customSave)),
     });
     await expect(page.getByTestId('town-notice')).toContainText('นำเข้าไฟล์เซฟสำเร็จ');
-    await expect(page.getByTestId('btn-start-floor-5')).toBeEnabled();
 
-    // Resurrect LV.4 Tank in Temple (gold: 120 -> 20, which triggers broke emergency free recruit!)
+    // Verify fallen Tank appears grayed-out on the persistent right rail!
+    const fallenCard = page.getByTestId('hub-hero-card-hero_fallen_tank');
+    await expect(fallenCard).toBeVisible();
+    await expect(fallenCard).toHaveAttribute('data-hero-dead', 'true');
+
+    // Embark opens Dungeon Gate with Checkpoint 5 enabled
+    await page.getByTestId('btn-hub-embark').click();
+    await expect(page.getByTestId('choice-floor-5')).toBeEnabled();
+
+    // Switch to Temple -> Drag grayed-out fallen Tank from persistent rail into Temple Drop Slot!
     await page.getByTestId('tab-temple').click();
+    await fallenCard.dragTo(page.getByTestId('temple-drop-slot'));
     await page.getByTestId('btn-resurrect-hero_fallen_tank').click();
     await expect(page.getByTestId('town-notice')).toContainText('LV.4');
     await expect(page.getByTestId('res-tears')).toHaveText('1');
     await expect(page.getByTestId('res-gold')).toHaveText('20');
+    await expect(fallenCard).toHaveAttribute('data-hero-dead', 'false');
 
-    // Verify Anti Soft-lock emergency free recruit appears when living < 4 AND gold < 45
+    // Switch to Guild -> Recruit-only board immediately shows Emergency free recruit when living < 4 AND gold < 45
     await page.getByTestId('tab-guild').click();
     await expect(page.getByTestId('emergency-recruit-bar')).toBeVisible();
     await page.getByTestId('btn-recruit-healer').click();
-    await expect(page.getByTestId('res-gold')).toHaveText('20'); // Free recruit!
+    await expect(page.getByTestId('res-gold')).toHaveText('20');
 
-    // Reset back to clean new game (starter gold = 300)
+    // Reset returns cleanly to Town Hub with 300G
     await page.getByTestId('btn-reset-game').click();
+    await expect(page.getByTestId('town-hub')).toBeVisible();
     await expect(page.getByTestId('res-gold')).toHaveText('300');
 
     expect(consoleErrors).toEqual([]);
@@ -230,14 +295,13 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
       id: 'item_drop_rare_armor',
       name: 'เกราะเกล็ดรุ่งอรุณ แห่งแสงอรุณ',
       slot: 'armor',
-      rarity: 'rare',
+      rarity: 'epic',
       itemLevel: 6,
       upgradeLevel: 0,
-      baseStats: { maxHp: 55, prot: 14, dodge: 6 },
+      baseStats: { hpFlat: 55, prot: 14 },
       affixes: [
-        { stat: 'maxHp', value: 45, tier: 1 },
+        { stat: 'hpFlat', value: 45, tier: 1 },
         { stat: 'fireRes', value: 22, tier: 1 },
-        { stat: 'crit', value: 6, tier: 1 },
       ],
       sellValue: 130,
     };
@@ -305,13 +369,10 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
 
     await expect(page.getByTestId('modal-post-room')).toBeVisible();
     await expect(page.getByTestId('instant-equip-panel')).toBeVisible();
-
-    // Verify Old vs New Item Comparison & Stat Delta Pills appear!
     await expect(page.getByTestId('item-compare-panel')).toBeVisible();
-    await expect(page.getByTestId('compare-delta-strip')).toContainText('+100 MAX HP');
+    await expect(page.getByTestId('compare-delta-strip')).toContainText('+100 HP');
     await expect(page.getByTestId('compare-delta-strip')).toContainText('+14% PROT');
 
-    // Drag-and-drop the dropped Rare Armor onto Arthur's drop card!
     await page
       .getByTestId('bag-item-item_drop_rare_armor')
       .dragTo(page.getByTestId('bag-drop-hero-h_tank_1'));
@@ -321,7 +382,6 @@ test.describe('Radiant Spire V0.5 PC App — E2E Flow (Headless)', () => {
     );
     await expect(page.getByTestId('instant-equip-panel')).not.toBeVisible();
 
-    // Verify Mid-Dungeon Skill Tree & Formation tabs work right inside post-room modal!
     await page.getByTestId('btn-run-tab-skills').click();
     await expect(page.getByTestId('run-skills-panel')).toBeVisible();
     await page.getByTestId('btn-run-tab-formation').click();

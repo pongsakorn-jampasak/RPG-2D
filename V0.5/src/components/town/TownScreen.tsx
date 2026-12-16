@@ -1,96 +1,151 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useGame } from '../../state/gameStore';
+import { HeroDetailModal } from '../common/HeroDetailModal';
+import { DungeonGatePanel } from './DungeonGatePanel';
 import { ForgeShopPanel } from './ForgeShopPanel';
 import { GuildPanel } from './GuildPanel';
+import {
+  LocationSceneShell,
+  type LocationNavMeta,
+  type TownLocation,
+} from './LocationSceneShell';
+import { PersistentRosterRail } from './PersistentRosterRail';
 import { TemplePanel } from './TemplePanel';
+import { TownHubView } from './TownHubView';
 
-type TownTab = 'guild' | 'forge' | 'temple';
+const LOCATION_META: Record<
+  Exclude<TownLocation, 'hub'>,
+  {
+    title: string;
+    bgImage: string;
+    sceneTheme: 'guild' | 'forge' | 'temple' | 'dungeon';
+  }
+> = {
+  guild: {
+    title: 'สมาคมนักผจญภัย',
+    bgImage: './assets/pixel/guild-interior.png',
+    sceneTheme: 'guild',
+  },
+  forge: {
+    title: 'โรงตีเหล็กและร้านค้า',
+    bgImage: './assets/pixel/forge-interior.png',
+    sceneTheme: 'forge',
+  },
+  temple: {
+    title: 'วิหารแห่งแสง',
+    bgImage: './assets/pixel/temple-interior.png',
+    sceneTheme: 'temple',
+  },
+  dungeon_gate: {
+    title: 'ทางเข้าดันเจี้ยน',
+    bgImage: './assets/pixel/dungeon-gate.png',
+    sceneTheme: 'dungeon',
+  },
+};
 
 export const TownScreen: React.FC = () => {
   const { state, dispatch } = useGame();
-  const [activeTab, setActiveTab] = useState<TownTab>('guild');
+  const [activeLocation, setActiveLocation] = useState<TownLocation>('hub');
+  const [draggingHeroId, setDraggingHeroId] = useState<string | null>(null);
+  const [modalHeroId, setModalHeroId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (activeLocation === 'hub') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (document.querySelector('[data-testid="hero-detail-modal"]')) return;
+      setActiveLocation('hub');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeLocation]);
+
+  const livingHeroes = state.roster.filter((h) => h.status === 'alive');
   const deadInTempleCount = state.roster.filter((h) => h.status === 'dead_in_temple').length;
   const partyLivingCount = state.partyIds.filter((id) =>
-    state.roster.some((h) => h.id === id && h.status === 'alive')
+    livingHeroes.some((h) => h.id === id)
   ).length;
 
-  return (
-    <main className="town-screen">
-      <div className="town-header-bar">
-        <nav className="town-tabs" aria-label="เมนูเมืองฐานทัพ">
-          <button
-            type="button"
-            className={`town-tab ${activeTab === 'guild' ? 'is-active' : ''}`}
-            onClick={() => setActiveTab('guild')}
-            data-testid="tab-guild"
-          >
-            กิลด์ & จัดปาร์ตี้
-          </button>
-          <button
-            type="button"
-            className={`town-tab ${activeTab === 'forge' ? 'is-active' : ''}`}
-            onClick={() => setActiveTab('forge')}
-            data-testid="tab-forge"
-          >
-            โรงตีเหล็ก & ร้านค้า ({state.stash.length})
-          </button>
-          <button
-            type="button"
-            className={`town-tab ${activeTab === 'temple' ? 'is-active' : ''}`}
-            onClick={() => setActiveTab('temple')}
-            data-testid="tab-temple"
-          >
-            วิหารชุบชีวิต {deadInTempleCount > 0 ? `(${deadInTempleCount})` : ''}
-          </button>
-        </nav>
+  const navItems: LocationNavMeta[] = [
+    {
+      id: 'guild',
+      label: 'กิลด์',
+      badge: state.recruitBoard.length > 0 ? state.recruitBoard.length : null,
+      badgeTone: 'gold',
+    },
+    {
+      id: 'forge',
+      label: 'โรงตีเหล็ก',
+      badge: state.stash.length > 0 ? state.stash.length : null,
+      badgeTone: 'info',
+    },
+    {
+      id: 'temple',
+      label: 'วิหาร',
+      badge: deadInTempleCount > 0 ? deadInTempleCount : null,
+      badgeTone: 'danger',
+    },
+    {
+      id: 'dungeon_gate',
+      label: 'ดันเจี้ยน',
+      badge: `${partyLivingCount}/4`,
+      badgeTone: 'info',
+    },
+  ];
 
-        <div className="dungeon-launch-dock">
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={partyLivingCount === 0}
-            onClick={() => dispatch({ type: 'START_RUN', checkpoint: 1 })}
-            data-testid="btn-start-floor-1"
+  const handleRailHeroClick = (heroId: string, isDead: boolean) => {
+    if (isDead) {
+      setActiveLocation('temple');
+      return;
+    }
+    setModalHeroId(heroId);
+  };
+
+  return (
+    <main className="town-shell-grid">
+      <div className="town-main-stage">
+        {activeLocation === 'hub' ? (
+          <TownHubView onSelectLocation={(loc) => setActiveLocation(loc)} />
+        ) : (
+          <LocationSceneShell
+            location={activeLocation}
+            title={LOCATION_META[activeLocation].title}
+            bgImage={LOCATION_META[activeLocation].bgImage}
+            sceneTheme={LOCATION_META[activeLocation].sceneTheme}
+            townNotice={state.townNotice}
+            onClearNotice={() => dispatch({ type: 'CLEAR_NOTICE' })}
+            onBackToHub={() => setActiveLocation('hub')}
+            onSwitchLocation={(loc) => setActiveLocation(loc)}
+            navItems={navItems}
           >
-            ลงดันเจี้ยนชั้น 1 (ป่าแสงอรุณ)
-          </button>
-          <button
-            type="button"
-            className="btn btn-gold"
-            disabled={partyLivingCount === 0 || state.unlockedCheckpoint < 5}
-            onClick={() => dispatch({ type: 'START_RUN', checkpoint: 5 })}
-            data-testid="btn-start-floor-5"
-            title={
-              state.unlockedCheckpoint < 5
-                ? 'เคลียร์ชั้น 5 เพื่อปลดล็อกจุดเซฟนี้'
-                : 'เริ่มลงจาก Checkpoint ชั้น 5'
-            }
-          >
-            วาร์ป Checkpoint ชั้น 5
-          </button>
-        </div>
+            {activeLocation === 'guild' && <GuildPanel />}
+            {activeLocation === 'forge' && <ForgeShopPanel />}
+            {activeLocation === 'temple' && (
+              <TemplePanel draggingHeroId={draggingHeroId} />
+            )}
+            {activeLocation === 'dungeon_gate' && (
+              <DungeonGatePanel
+                draggingHeroId={draggingHeroId}
+                onSwitchLocation={(loc) => setActiveLocation(loc)}
+                onInspectHero={(heroId) => setModalHeroId(heroId)}
+              />
+            )}
+          </LocationSceneShell>
+        )}
       </div>
 
-      {state.townNotice && (
-        <div className="town-notice" role="status" data-testid="town-notice">
-          <span>{state.townNotice}</span>
-          <button
-            type="button"
-            className="notice-close"
-            onClick={() => dispatch({ type: 'CLEAR_NOTICE' })}
-            aria-label="ปิดข้อความแจ้งเตือน"
-          >
-            ×
-          </button>
-        </div>
-      )}
+      <PersistentRosterRail
+        activeLocation={activeLocation}
+        draggingHeroId={draggingHeroId}
+        onDragStartHero={(id) => setDraggingHeroId(id)}
+        onDragEndHero={() => setDraggingHeroId(null)}
+        onClickHero={handleRailHeroClick}
+        onOpenGuildRecruit={() => setActiveLocation('guild')}
+      />
 
-      <section className="town-body">
-        {activeTab === 'guild' && <GuildPanel />}
-        {activeTab === 'forge' && <ForgeShopPanel />}
-        {activeTab === 'temple' && <TemplePanel />}
-      </section>
+      {modalHeroId && (
+        <HeroDetailModal heroId={modalHeroId} onClose={() => setModalHeroId(null)} />
+      )}
     </main>
   );
 };

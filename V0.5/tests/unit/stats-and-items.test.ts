@@ -1,75 +1,188 @@
 import { describe, expect, it } from 'vitest';
+import { getMaxUpgradeLevel, SLOT_MAIN_STAT_RULES } from '../../src/data/items';
+import { calculateDamage } from '../../src/engine/combat';
 import {
+  canEquipItem,
   generateEquipment,
   salvageEquipmentItem,
   upgradeEquipmentItem,
 } from '../../src/engine/items';
 import { createSeededRng } from '../../src/engine/rng';
-import { applyExpToHero, computeHeroStats } from '../../src/engine/stats';
+import {
+  applyExpToHero,
+  computeDodgeFromSpeed,
+  computeGenshinResMultiplier,
+  computeHeroStats,
+  getEffectiveItemBaseStats,
+  getGroupedSubstats,
+  getItemTotalStats,
+} from '../../src/engine/stats';
 import { createHero } from '../../src/engine/town';
 
-describe('PoE-Lite Equipment & Hero Stats', () => {
-  it('generates correct affix counts per rarity with no duplicate stats', () => {
+describe('Genshin × Darkest Dungeon Equipment & Hero Stats', () => {
+  it('enforces slot-specific 2 Main Stats (Weapon locks ATK flat, Armor locks HP flat, Accessory rolls pools) and 0 Substats at +0', () => {
     const rng = createSeededRng(42);
-    const normal = generateEquipment(2, { forcedRarity: 'normal', rng });
-    const magic = generateEquipment(3, { forcedRarity: 'magic', rng });
-    const rare = generateEquipment(8, { forcedRarity: 'rare', rng });
+    for (let i = 0; i < 12; i++) {
+      const wpn = generateEquipment(3, { forcedSlot: 'weapon', rng });
+      const arm = generateEquipment(4, { forcedSlot: 'armor', rng });
+      const acc = generateEquipment(8, { forcedSlot: 'accessory', rng });
 
-    expect(normal.affixes).toHaveLength(0);
-    expect(magic.affixes.length).toBeGreaterThanOrEqual(1);
-    expect(magic.affixes.length).toBeLessThanOrEqual(2);
-    expect(rare.affixes).toHaveLength(3);
-    expect(rare.affixes.every((a) => a.tier === 1)).toBe(true);
+      expect(Object.keys(wpn.baseStats)).toHaveLength(2);
+      expect(wpn.baseStats.atkFlat).toBeGreaterThan(0);
+      expect(wpn.affixes).toHaveLength(0);
 
-    const uniqueStats = new Set(rare.affixes.map((a) => a.stat));
-    expect(uniqueStats.size).toBe(3);
+      expect(Object.keys(arm.baseStats)).toHaveLength(2);
+      expect(arm.baseStats.hpFlat).toBeGreaterThan(0);
+      expect(arm.affixes).toHaveLength(0);
+
+      const accKeys = Object.keys(acc.baseStats);
+      expect(accKeys).toHaveLength(2);
+      expect(SLOT_MAIN_STAT_RULES.accessory.main1).toContain(accKeys[0]);
+      expect(SLOT_MAIN_STAT_RULES.accessory.main2).toContain(accKeys[1]);
+      expect(acc.affixes).toHaveLength(0);
+
+      // Class-agnostic: any hero class can equip any item
+      expect(canEquipItem('tank', wpn)).toBe(true);
+      expect(canEquipItem('mage', wpn)).toBe(true);
+      expect(canEquipItem('healer', arm)).toBe(true);
+    }
   });
 
-  it('upgrades equipment +1 to +5 (+10% base stat per level) and rejects beyond +5', () => {
+  it('enforces upgrade caps by rarity: Common +1, Rare +3, Epic +5 and unlocks 1 Substat per upgrade', () => {
     const rng = createSeededRng(7);
-    let item = generateEquipment(1, { forcedRarity: 'normal', forcedSlot: 'weapon', classHint: 'mage', rng });
-    let gold = 2000;
-    let shards = 100;
+    expect(getMaxUpgradeLevel('common')).toBe(1);
+    expect(getMaxUpgradeLevel('rare')).toBe(3);
+    expect(getMaxUpgradeLevel('epic')).toBe(5);
 
-    for (let step = 1; step <= 5; step++) {
-      const res = upgradeEquipmentItem(item, gold, shards);
+    for (const rarity of ['common', 'rare', 'epic'] as const) {
+      const cap = getMaxUpgradeLevel(rarity);
+      let item = generateEquipment(6, { forcedRarity: rarity, forcedSlot: 'weapon', rng });
+      let gold = 5000;
+      let shards = 200;
+      let prevMains = getEffectiveItemBaseStats(item);
+
+      for (let step = 1; step <= cap; step++) {
+        const res = upgradeEquipmentItem(item, gold, shards, rng);
+        expect(res.ok).toBe(true);
+        if (res.ok) {
+          item = res.item;
+          gold = res.gold;
+          shards = res.shards;
+          expect(item.upgradeLevel).toBe(step);
+          expect(item.affixes).toHaveLength(step);
+
+          const nextMains = getEffectiveItemBaseStats(item);
+          for (const [k, prevVal] of Object.entries(prevMains)) {
+            expect(nextMains[k as keyof typeof nextMains]).toBeGreaterThan(prevVal!);
+          }
+          prevMains = nextMains;
+        }
+      }
+
+      const overflow = upgradeEquipmentItem(item, gold, shards, rng);
+      expect(overflow.ok).toBe(false);
+    }
+  });
+
+  it('allows duplicate Substats to roll on Epic upgrades and sums them cleanly', () => {
+    const rng = createSeededRng(100);
+    let item = generateEquipment(6, { forcedRarity: 'epic', forcedSlot: 'armor', rng });
+    const fixedRng = () => 0.0; // index 0 in SUBSTAT_POOL -> 'atkPct'
+    let gold = 5000;
+    let shards = 200;
+
+    for (let step = 1; step <= 4; step++) {
+      const res = upgradeEquipmentItem(item, gold, shards, fixedRng);
       expect(res.ok).toBe(true);
       if (res.ok) {
         item = res.item;
         gold = res.gold;
         shards = res.shards;
-        expect(item.upgradeLevel).toBe(step);
       }
     }
 
-    const overflow = upgradeEquipmentItem(item, gold, shards);
-    expect(overflow.ok).toBe(false);
+    expect(item.affixes).toHaveLength(4);
+    expect(item.affixes.every((a) => a.stat === 'atkPct')).toBe(true);
+
+    const grouped = getGroupedSubstats(item.affixes);
+    expect(grouped).toHaveLength(1);
+    expect(grouped[0].stat).toBe('atkPct');
+    expect(grouped[0].count).toBe(4);
+
+    const totals = getItemTotalStats(item);
+    const expectedSub = item.affixes.reduce((s, a) => s + a.value, 0);
+    const baseAtkPct = getEffectiveItemBaseStats(item).atkPct ?? 0;
+    expect(totals.atkPct).toBe(baseAtkPct + expectedSub);
   });
 
-  it('clamps Fire/Water resistance between -50% and +75% when computing hero stats', () => {
-    const rng = createSeededRng(10);
-    const hero = createHero('tank', 'TestTank', rng);
-    hero.equipment.accessory = {
-      id: 'res_ring',
-      name: 'Overcapped Ring',
-      slot: 'accessory',
-      rarity: 'rare',
-      itemLevel: 10,
+  it('computes Genshin ATK/HP, SPD->DODGE% diminishing curve, uncapped CRIT DMG%, and piecewise RES', () => {
+    const hero = createHero('mage', 'TestMage', createSeededRng(10), {
+      rarity: 'common',
+      traits: [],
+    });
+    // Base Mage: HP 88, ATK 26, SPD 10, CRIT RATE 5%, CRIT DMG 150%
+    hero.equipment.weapon = {
+      id: 'w1',
+      name: 'Test Blade',
+      slot: 'weapon',
+      rarity: 'epic',
+      itemLevel: 6,
       upgradeLevel: 0,
-      baseStats: { fireRes: 60, waterRes: -80 },
-      affixes: [{ stat: 'fireRes', value: 40, tier: 1 }],
-      sellValue: 50,
+      baseStats: { atkFlat: 24, atkPct: 20 },
+      affixes: [{ stat: 'atkFlat', value: 10, tier: 1 }],
+      sellValue: 100,
+    };
+    hero.equipment.armor = {
+      id: 'a1',
+      name: 'Test Armor',
+      slot: 'armor',
+      rarity: 'epic',
+      itemLevel: 6,
+      upgradeLevel: 0,
+      baseStats: { hpFlat: 50, hpPct: 25 },
+      affixes: [],
+      sellValue: 100,
+    };
+    hero.equipment.accessory = {
+      id: 'acc1',
+      name: 'Test Ring',
+      slot: 'accessory',
+      rarity: 'epic',
+      itemLevel: 6,
+      upgradeLevel: 0,
+      baseStats: { critDmg: 75, fireDmgPct: 20 },
+      affixes: [{ stat: 'speed', value: 20, tier: 1 }],
+      sellValue: 100,
     };
 
     const stats = computeHeroStats(hero);
-    expect(stats.fireRes).toBe(75);
-    expect(stats.waterRes).toBe(-50);
+    // MaxHP = 88 * 1.25 + 50 = 160
+    expect(stats.maxHp).toBe(160);
+    // Total ATK = (26 + 24) * 1.20 + 10 = 70
+    expect(stats.atk).toBe(70);
+    // SPD = 10 + 20 = 30 -> DODGE = round(30 / 120 * 100) = 25%
+    expect(stats.speed).toBe(30);
+    expect(stats.dodge).toBe(computeDodgeFromSpeed(30));
+    expect(stats.dodge).toBe(25);
+    // CRIT DMG = 150 + 75 = 225% (uncapped!)
+    expect(stats.critDmg).toBe(225);
+    expect(stats.fireDmgPct).toBe(20);
+
+    // Genshin piecewise RES checks
+    expect(computeGenshinResMultiplier(-20)).toBeCloseTo(1.1, 4);
+    expect(computeGenshinResMultiplier(30)).toBeCloseTo(0.7, 4);
+    expect(computeGenshinResMultiplier(80)).toBeCloseTo(1 / (1 + 3.2), 4);
+
+    // CRIT DMG 225% actually scales crit damage by 2.25x
+    const nonCrit = calculateDamage(100, 1.0, 0, 0, 1.0, 0, false, 225);
+    const crit = calculateDamage(100, 1.0, 0, 0, 1.0, 0, true, 225);
+    expect(crit).toBe(Math.round(nonCrit * 2.25));
   });
 
   it('salvages items into upgrade shards and partial gold', () => {
     const rng = createSeededRng(12);
-    const rare = generateEquipment(6, { forcedRarity: 'rare', rng });
-    const out = salvageEquipmentItem(rare);
+    const epic = generateEquipment(6, { forcedRarity: 'epic', rng });
+    const out = salvageEquipmentItem(epic);
     expect(out.shards).toBe(4);
     expect(out.gold).toBeGreaterThan(0);
   });
@@ -80,7 +193,7 @@ describe('PoE-Lite Equipment & Hero Stats', () => {
     const beforeStats = computeHeroStats(hero);
     const { hero: leveled, leveledUp } = applyExpToHero(hero, 180);
 
-    expect(leveledUp).toBe(2); // LV.1->2 (60) + LV.2->3 (120)
+    expect(leveledUp).toBe(2);
     expect(leveled.level).toBe(3);
     expect(leveled.skillPoints).toBe(hero.skillPoints + 2);
     expect(computeHeroStats(leveled)).toEqual(beforeStats);

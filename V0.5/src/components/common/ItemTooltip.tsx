@@ -1,7 +1,6 @@
 import React from 'react';
-import { CLASSES } from '../../data/classes';
 import { AFFIX_LABELS, RARITY_LABELS, SLOT_LABELS } from '../../data/items';
-import { getEffectiveItemBaseStats } from '../../engine/stats';
+import { getEffectiveItemBaseStats, getGroupedSubstats } from '../../engine/stats';
 import type { AffixStat, EquipmentItem } from '../../types/game';
 import { SlotIcon } from '../visuals/Icons';
 
@@ -31,9 +30,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, actions, compact }) =>
 
       <div className="item-meta">
         <span>{SLOT_LABELS[item.slot]}</span>
-        {item.classRestriction && (
-          <span>เฉพาะ: {CLASSES[item.classRestriction].name}</span>
-        )}
+        <span>ใส่ได้ทุกอาชีพ</span>
       </div>
 
       <div className="item-stats-list">
@@ -46,12 +43,13 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, actions, compact }) =>
             </div>
           );
         })}
-        {item.affixes.map((affix, idx) => {
-          const meta = AFFIX_LABELS[affix.stat];
+        {getGroupedSubstats(item.affixes).map((sub) => {
+          const meta = AFFIX_LABELS[sub.stat];
           return (
-            <div key={`${affix.stat}_${idx}`} className="item-stat-affix">
-              +{affix.value}
-              {meta.suffix} {meta.label} <span className="affix-tier">T{affix.tier}</span>
+            <div key={sub.stat} className="item-stat-affix">
+              +{sub.total}
+              {meta.suffix} {meta.label}{' '}
+              {sub.count > 1 && <span className="affix-tier">×{sub.count}</span>}
             </div>
           );
         })}

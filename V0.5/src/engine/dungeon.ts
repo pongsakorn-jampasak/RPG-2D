@@ -227,7 +227,7 @@ export function resolveCombatAftermath(state: GameState, rng: RngFn = defaultRng
     livingHeroes.length > 0 ? pickRandom(livingHeroes, rng).primaryClassId : undefined;
   if (run.currentFloor === 5 || run.currentFloor === 10) {
     droppedItems.push(
-      generateEquipment(run.currentFloor, { forcedRarity: 'rare', classHint, rng })
+      generateEquipment(run.currentFloor, { forcedRarity: 'epic', rng })
     );
   } else {
     droppedItems.push(generateEquipment(run.currentFloor, { classHint, rng }));
@@ -507,7 +507,7 @@ export function resolveRoomEventChoice(
   } else if (eventId === 'mysterious_chest') {
     if (choiceId === 'open') {
       if (rng() < 0.65) {
-        const rarity = rng() < 0.45 ? 'rare' : 'magic';
+        const rarity = rng() < 0.45 ? 'epic' : 'rare';
         const item = generateEquipment(run.currentFloor, { forcedRarity: rarity, rng });
         const goldFound = 35 + run.currentFloor * 5;
         nextBag = {
@@ -545,7 +545,7 @@ export function resolveRoomEventChoice(
       elementBuffFloorsLeft = 3;
       summary = 'ถวายพลังชีวิต 15% — ปาร์ตี้ได้รับบัฟ +20% ดาเมจไฟและน้ำ นาน 3 ชั้น!';
     } else if (choiceId === 'shatter') {
-      const rareItem = generateEquipment(run.currentFloor, { forcedRarity: 'rare', rng });
+      const rareItem = generateEquipment(run.currentFloor, { forcedRarity: 'epic', rng });
       nextBag = {
         ...nextBag,
         shards: nextBag.shards + 3,

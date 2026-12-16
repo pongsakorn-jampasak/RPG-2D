@@ -1,71 +1,146 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CLASSES } from '../../data/classes';
 import { getResurrectionCost } from '../../engine/town';
 import { useGame } from '../../state/gameStore';
 import { UnitSprite } from '../visuals/UnitSprite';
 
-export const TemplePanel: React.FC = () => {
+interface TemplePanelProps {
+  draggingHeroId: string | null;
+}
+
+export const TemplePanel: React.FC<TemplePanelProps> = ({ draggingHeroId }) => {
   const { state, dispatch } = useGame();
+  const [slottedHeroId, setSlottedHeroId] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const [dropWarning, setDropWarning] = useState<string | null>(null);
+
   const deadHeroes = state.roster.filter((h) => h.status === 'dead_in_temple');
+  const slottedHero = deadHeroes.find((h) => h.id === slottedHeroId) ?? null;
+
+  // Clear slot automatically if the hero was resurrected or removed
+  useEffect(() => {
+    if (slottedHeroId && !deadHeroes.some((h) => h.id === slottedHeroId)) {
+      setSlottedHeroId(null);
+    }
+  }, [slottedHeroId, deadHeroes]);
+
+  const draggingHero = draggingHeroId
+    ? state.roster.find((h) => h.id === draggingHeroId) ?? null
+    : null;
+  const isDraggingDead = draggingHero?.status === 'dead_in_temple';
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    const heroId =
+      e.dataTransfer.getData('application/x-radiant-hero') ||
+      e.dataTransfer.getData('text/plain') ||
+      draggingHeroId;
+    if (!heroId) return;
+    const hero = state.roster.find((h) => h.id === heroId);
+    if (!hero) return;
+    if (hero.status !== 'dead_in_temple') {
+      setDropWarning(`${hero.name} ยังมีชีวิตอยู่ — ลากเฉพาะฮีโร่สีเทาที่เสียชีวิตมาวางที่นี่`);
+      return;
+    }
+    setDropWarning(null);
+    setSlottedHeroId(hero.id);
+  };
 
   return (
-    <div className="temple-container">
-      <div className="panel-block">
-        <div className="panel-head">
-          <h2>วิหารแห่งแสง — พิธีชุบชีวิต (Resurrection Temple)</h2>
-          <span className="muted-tag">
-            หยดน้ำตาฟีนิกซ์ที่มี: {state.phoenixTears} | ทองที่มี: {state.gold}
-          </span>
-        </div>
+    <div className="temple-minimal-layout" data-testid="temple-panel">
+      {/* Open clear view of the Golden Angel Statue */}
+      <div
+        className="temple-statue-window"
+        data-testid="temple-statue-showcase"
+        aria-label="รูปปั้นเทวทูตแห่งแสง"
+      />
 
-        <div className="temple-rules-banner">
-          <p>
-            • ชุบชีวิตได้เฉพาะฮีโร่ที่เสียชีวิต 1–3 คนและมีเพื่อนพาร่างกลับเมืองได้สำเร็จเท่านั้น
-            (เมื่อชุบแล้ว <strong>เลเวล, EXP, สกิล และอุปกรณ์จะคงเดิม 100%</strong>)
-          </p>
-          <p>
-            • <strong>คำเตือน:</strong> หากตายยกตี้ทั้ง 4 คน (Party Wipe) ตัวละครและของทั้งหมดจะสูญหายถาวรและไม่สามารถชุบชีวิตที่นี่ได้
-          </p>
-        </div>
-
-        {deadHeroes.length === 0 ? (
-          <div className="empty-state" data-testid="temple-empty">
-            <p>ยังไม่มีฮีโร่รอการชุบชีวิตในวิหาร — ปาร์ตี้ของคุณยังคงปลอดภัยดี</p>
-          </div>
-        ) : (
-          <div className="temple-list">
-            {deadHeroes.map((hero) => {
-              const cost = getResurrectionCost(hero);
-              const canAfford =
-                state.phoenixTears >= cost.phoenixTears && state.gold >= cost.gold;
-              const cls = CLASSES[hero.primaryClassId];
-              return (
-                <div key={hero.id} className="temple-hero-card">
-                  <div className="temple-hero-info">
-                    <UnitSprite kind="hero" classId={hero.primaryClassId} isDead size={64} />
-                    <div>
-                      <h3>
-                        {hero.name} <span style={{ color: cls.accentColor }}>({cls.name})</span>
-                      </h3>
-                      <p className="muted-text">
-                        LV.{hero.level} · EXP {hero.exp} · เคยตายมาแล้ว {hero.deathCount} ครั้ง
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-gold"
-                    disabled={!canAfford}
-                    onClick={() => dispatch({ type: 'RESURRECT_HERO', heroId: hero.id })}
-                    data-testid={`btn-resurrect-${hero.id}`}
-                  >
-                    ชุบชีวิต ({cost.phoenixTears} น้ำตาฟีนิกซ์ + {cost.gold} ทอง)
-                  </button>
+      {/* Minimal Darkest-Dungeon-style Altar Drop Box */}
+      <div className="temple-altar-box pixel-panel">
+        <div className="temple-altar-main">
+          <div
+            className={`hero-drop-slot temple-drop-slot ${isDragOver ? 'is-drag-over' : ''} ${
+              isDraggingDead ? 'is-drag-hint' : ''
+            } ${slottedHero ? 'has-hero' : ''}`}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragOver(true);
+            }}
+            onDragLeave={() => setIsDragOver(false)}
+            onDrop={handleDrop}
+            data-testid="temple-drop-slot"
+          >
+            {slottedHero ? (
+              <div className="slotted-hero-chip">
+                <UnitSprite kind="hero" classId={slottedHero.primaryClassId} isDead size={54} />
+                <div className="slotted-hero-text">
+                  <strong>{slottedHero.name}</strong>
+                  <span style={{ color: CLASSES[slottedHero.primaryClassId].accentColor }}>
+                    {CLASSES[slottedHero.primaryClassId].name} · LV.{slottedHero.level}
+                  </span>
                 </div>
-              );
-            })}
+                <button
+                  type="button"
+                  className="slot-clear-btn"
+                  onClick={() => setSlottedHeroId(null)}
+                  aria-label="นำออกจากแท่นพิธี"
+                >
+                  ×
+                </button>
+              </div>
+            ) : (
+              <div className="drop-slot-placeholder">
+                <span className="drop-slot-icon">☀</span>
+                <span>ลากฮีโร่สีเทาจากแถบขวามาวางที่นี่</span>
+              </div>
+            )}
           </div>
-        )}
+
+          <div className="temple-altar-action">
+            {slottedHero ? (
+              (() => {
+                const cost = getResurrectionCost(slottedHero);
+                const canAfford =
+                  state.phoenixTears >= cost.phoenixTears && state.gold >= cost.gold;
+                return (
+                  <>
+                    <div className="altar-cost-line">
+                      <span>ค่าพิธี:</span>
+                      <strong>
+                        {cost.phoenixTears} น้ำตาฟีนิกซ์ + {cost.gold} ทอง
+                      </strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-pixel btn-pixel-gold"
+                      disabled={!canAfford}
+                      onClick={() => {
+                        dispatch({ type: 'RESURRECT_HERO', heroId: slottedHero.id });
+                        setSlottedHeroId(null);
+                      }}
+                      data-testid={`btn-resurrect-${slottedHero.id}`}
+                    >
+                      ✨ ชุบชีวิต ({slottedHero.name})
+                    </button>
+                  </>
+                );
+              })()
+            ) : deadHeroes.length === 0 ? (
+              <div className="temple-serene-status" data-testid="temple-empty">
+                <strong>ไม่มีฮีโร่รอการชุบชีวิต</strong>
+                <span>ปาร์ตี้ของคุณปลอดภัยดี · น้ำตาฟีนิกซ์ที่มี: {state.phoenixTears}</span>
+              </div>
+            ) : (
+              <div className="temple-serene-status">
+                <strong>รอชุบชีวิต {deadHeroes.length} คน</strong>
+                <span>ลากฮีโร่สีเทาจากแถบขวาลงช่องแท่น · คง LV. และสกิลเดิม 100%</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {dropWarning && <div className="inline-drop-warning">{dropWarning}</div>}
       </div>
     </div>
   );

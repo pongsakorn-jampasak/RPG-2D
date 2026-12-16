@@ -12,7 +12,7 @@ export const TopBar: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'radiant-spire-v05-save.json';
+    a.download = 'radiant-spire-v06-save.json';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -38,7 +38,7 @@ export const TopBar: React.FC = () => {
         <div>
           <h1 className="brand-title">Radiant Spire</h1>
           <span className="brand-sub">
-            V0.5 PC Prototype | Checkpoint สูงสุด: ชั้น {state.unlockedCheckpoint}
+            V0.6 Pixel City | Checkpoint สูงสุด: ชั้น {state.unlockedCheckpoint}
             {state.demoCleared ? ' (พิชิตชั้น 10 แล้ว!)' : ''}
           </span>
         </div>

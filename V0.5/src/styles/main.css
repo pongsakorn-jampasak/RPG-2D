@@ -2907,3 +2907,2290 @@ body,
     animation: none;
   }
 }
+
+/* =====================================================================
+   RADIANT SPIRE V0.6 — PIXEL CITY HUB & 4 FULL-SCREEN PIXEL LOCATIONS
+   ===================================================================== */
+
+.pixel-art-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Authentic 16-bit / 32-bit Beveled Pixel RPG Frame */
+.pixel-panel {
+  border-radius: 0 !important;
+  background: rgba(17, 19, 28, 0.86);
+  border: 2px solid #c99c4e;
+  box-shadow:
+    inset 0 0 0 2px #2c241b,
+    inset 0 2px 0 2px rgba(247, 217, 141, 0.2),
+    0 0 0 2px #0b0d14,
+    0 8px 24px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.pixel-notice {
+  border-radius: 0;
+  border: 2px solid #f0c96d;
+  background: rgba(24, 21, 18, 0.94);
+  box-shadow:
+    inset 0 0 0 2px #3b2d1b,
+    0 0 0 2px #090b10,
+    0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.btn-pixel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 0;
+  border: 2px solid #b78a44;
+  background: linear-gradient(180deg, #322a24 0%, #1d1917 100%);
+  color: #f7eedc;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 180, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    0 0 0 2px #0c0e15;
+  transition: transform 0.08s ease, filter 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-pixel:hover:not(:disabled) {
+  filter: brightness(1.14);
+  border-color: #f4d284;
+  transform: translateY(-1px);
+}
+
+.btn-pixel:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-pixel:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-pixel-back {
+  background: linear-gradient(180deg, #4b351b 0%, #2b1e10 100%);
+  border-color: #e4ba67;
+  color: #fff2ce;
+}
+
+.btn-pixel-primary {
+  background: linear-gradient(180deg, #25689b 0%, #174469 100%);
+  border-color: #7cc9f7;
+  color: #f0f9ff;
+}
+
+.btn-pixel-gold {
+  background: linear-gradient(180deg, #b87e22 0%, #7d5010 100%);
+  border-color: #fbe198;
+  color: #fff9e6;
+}
+
+.btn-pixel-ghost {
+  background: rgba(20, 24, 34, 0.85);
+  border-color: rgba(201, 156, 78, 0.6);
+  color: #e8dec8;
+}
+
+.btn-pixel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 0;
+  border: 2px solid #594a36;
+  background: rgba(18, 20, 29, 0.88);
+  color: #d7cdb8;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px #090b10;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.btn-pixel-tab:hover {
+  border-color: #d8b268;
+  color: #fff6df;
+}
+
+.btn-pixel-tab.is-active {
+  background: linear-gradient(180deg, #543d1d 0%, #312310 100%);
+  border-color: #f5d380;
+  color: #fff8e2;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 170, 0.28),
+    0 0 0 2px #090b10;
+}
+
+.pixel-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.pixel-mini-badge.tone-gold,
+.landmark-badge.tone-gold {
+  background: #9f6a16;
+  color: #fff6d1;
+  border-color: #fce297;
+}
+
+.pixel-mini-badge.tone-danger,
+.landmark-badge.tone-danger {
+  background: #9b1c1c;
+  color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.pixel-mini-badge.tone-info,
+.landmark-badge.tone-info {
+  background: #1b4f78;
+  color: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+/* ============ TOWN SCREEN CONTAINERS (V0.6) ============ */
+.town-screen.town-screen-hub,
+.town-screen.town-screen-location {
+  padding: 0;
+  gap: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 58px);
+}
+
+/* ============ PIXEL TOWN HUB PANORAMA ============ */
+.town-hub-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #0d121c;
+  min-height: calc(100vh - 58px);
+}
+
+.town-hub-stage-wrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 276px;
+  min-height: 540px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid #b78a44;
+}
+
+.town-hub-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  overflow: hidden;
+  background: #172335;
+}
+
+.town-hub-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 66% 50%;
+  display: block;
+}
+
+.town-hub-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(9, 13, 22, 0.36) 0%, transparent 22%, transparent 78%, rgba(9, 13, 22, 0.42) 100%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(8, 12, 20, 0.36) 100%);
+}
+
+/* Top-left Radiant City Crest Banner */
+.city-crest-banner {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  background: linear-gradient(180deg, rgba(35, 29, 24, 0.94) 0%, rgba(20, 18, 22, 0.94) 100%);
+}
+
+.city-crest-emblem {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #f3cd74 0%, #9b6b1e 100%);
+  border: 2px solid #fff0be;
+  color: #1c1306;
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px #140f08;
+}
+
+.city-crest-copy h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.15;
+  color: #fde8a8;
+  text-shadow: 2px 2px 0 #140f08;
+}
+
+.city-crest-copy span {
+  display: block;
+  font-size: 11px;
+  color: #d6cbb6;
+}
+
+.hub-notice {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  max-width: 560px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 13px;
+  color: #fff4d6;
+  font-size: 12.5px;
+}
+
+/* 4 Interactive Building Landmarks on the Pixel Town Panorama */
+.hub-landmarks-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.hub-landmark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 0;
+  border: 2px solid #e7be6a;
+  background: linear-gradient(180deg, rgba(44, 32, 22, 0.94) 0%, rgba(24, 18, 15, 0.94) 100%);
+  color: #fff7e2;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 173, 0.25),
+    0 0 0 2px #0c0d14,
+    0 6px 14px rgba(0, 0, 0, 0.6);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hub-landmark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid #e7be6a;
+}
+
+.hub-landmark:hover {
+  transform: translate(-50%, calc(-50% - 4px)) scale(1.03);
+  border-color: #fff0b3;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 195, 0.4),
+    0 0 0 2px #0c0d14,
+    0 0 18px rgba(245, 211, 128, 0.55),
+    0 10px 20px rgba(0, 0, 0, 0.65);
+  z-index: 5;
+}
+
+.hub-landmark.has-alert {
+  border-color: #ffd670;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 173, 0.3),
+    0 0 0 2px #0c0d14,
+    0 0 16px rgba(250, 204, 21, 0.45);
+}
+
+.landmark-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 13, 18, 0.8);
+  border: 2px solid #b5883e;
+  font-size: 15px;
+  color: #fbd986;
+  flex-shrink: 0;
+}
+
+.landmark-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.landmark-text strong {
+  font-size: 14px;
+  color: #fff6dc;
+  text-shadow: 1px 1px 0 #120c06;
+  white-space: nowrap;
+}
+
+.landmark-text small {
+  font-size: 11px;
+  color: #d6c5a3;
+  white-space: nowrap;
+}
+
+.landmark-badge {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  padding: 2px 6px;
+  border: 2px solid #fff3cf;
+  font-size: 10.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Landmark Positions Calibrated to radiant_city_pixel_art_final (object-position: 66% 50%) */
+.landmark-forge {
+  left: 33%;
+  top: 63%;
+}
+
+.landmark-temple {
+  left: 52%;
+  top: 39%;
+}
+
+.landmark-guild {
+  left: 72%;
+  top: 62%;
+}
+
+.landmark-dungeon {
+  left: 88.5%;
+  top: 32%;
+}
+
+/* Right Hero Roster Rail (modeled after Image 1) */
+.hub-roster-rail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  background: linear-gradient(180deg, #171d2c 0%, #101420 100%);
+  overflow: hidden;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 2px solid rgba(201, 156, 78, 0.45);
+  background: rgba(11, 14, 22, 0.72);
+}
+
+.rail-head h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #f7da8f;
+}
+
+.rail-sub {
+  font-size: 11.5px;
+  color: #a9b6cc;
+  font-weight: 700;
+}
+
+.rail-hero-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rail-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 0;
+  border: 2px solid #48546e;
+  background: linear-gradient(180deg, #1e2638 0%, #151b29 100%);
+  color: #f4f1ea;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.12s ease, transform 0.1s ease, background 0.12s ease;
+}
+
+.rail-hero-card:hover {
+  border-color: #f3cd74;
+  background: linear-gradient(180deg, #27324a 0%, #1b2234 100%);
+  transform: translateX(-2px);
+}
+
+.rail-hero-card.in-active-party {
+  border-left: 4px solid #f0c96d;
+}
+
+.rail-hero-card.is-fallen {
+  opacity: 0.78;
+  border-color: #883333;
+  background: linear-gradient(180deg, #27191f 0%, #191015 100%);
+}
+
+.rail-avatar-frame {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #0d121c;
+  border: 2px solid #8a6c3a;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.rail-hero-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rail-hero-name {
+  font-size: 13px;
+  color: #fff6e0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-rank-tag {
+  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #8f6218;
+  color: #fff4ce;
+  border: 1px solid #f5d380;
+  flex-shrink: 0;
+}
+
+.rail-rank-tag.is-standby {
+  background: #273247;
+  color: #b7c4d9;
+  border-color: #546582;
+}
+
+.rail-rank-tag.is-dead {
+  background: #8b1e24;
+  color: #fee2e2;
+  border-color: #f87171;
+}
+
+.rail-hero-stars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.star-row {
+  color: #facc15;
+  letter-spacing: -1px;
+}
+
+.rail-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-rarity-dot {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rail-rarity-dot.rarity-common {
+  color: #cbd5e1;
+}
+
+.rail-rarity-dot.rarity-rare {
+  color: #60a5fa;
+}
+
+.rail-rarity-dot.rarity-epic {
+  color: #facc15;
+}
+
+.rail-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: #b4c0d4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Bottom Ornate Town Dock */
+.town-hub-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  background: linear-gradient(180deg, #211c19 0%, #121015 100%);
+}
+
+.hub-dock-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dock-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  background: rgba(12, 15, 22, 0.85);
+  border: 2px solid rgba(201, 156, 78, 0.45);
+  font-size: 12.5px;
+}
+
+.dock-chip-label {
+  color: #a8b3c7;
+}
+
+.dock-chip strong {
+  color: #fde8a8;
+}
+
+.btn-pixel-embark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 34px;
+  border-radius: 0;
+  border: 3px solid #ffe49c;
+  background: linear-gradient(180deg, #d89228 0%, #995810 55%, #733c09 100%);
+  color: #fffaf0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-shadow: 2px 2px 0 #3c1e04;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 246, 209, 0.55),
+    inset 0 -3px 0 rgba(62, 30, 5, 0.65),
+    0 0 0 2px #160e06,
+    0 0 20px rgba(235, 168, 52, 0.42);
+  transition: transform 0.1s ease, filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-pixel-embark:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 246, 209, 0.7),
+    inset 0 -3px 0 rgba(62, 30, 5, 0.65),
+    0 0 0 2px #160e06,
+    0 0 28px rgba(250, 204, 80, 0.68);
+}
+
+.btn-pixel-embark:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+.embark-diamond {
+  color: #ffecaa;
+  font-size: 12px;
+}
+
+.hub-dock-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============ FULL-SCREEN PIXEL LOCATION SHELL ============ */
+.location-scene {
+  position: relative;
+  flex: 1;
+  min-height: calc(100vh - 58px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0d1018;
+}
+
+.location-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.location-scene-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+}
+
+.location-theme-temple .location-scene-bg {
+  object-position: center 54%;
+}
+
+.location-theme-forge .location-scene-bg {
+  object-position: center 52%;
+}
+
+.location-theme-dungeon .location-scene-bg {
+  object-position: center 46%;
+}
+
+.location-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 18, 0.62) 0%,
+    rgba(10, 12, 18, 0.14) 26%,
+    rgba(10, 12, 18, 0.22) 48%,
+    rgba(10, 12, 18, 0.84) 76%,
+    rgba(10, 12, 18, 0.94) 100%
+  );
+}
+
+.location-theme-temple .location-backdrop-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 13, 18, 0.54) 0%,
+    rgba(14, 13, 18, 0.06) 24%,
+    rgba(14, 13, 18, 0.08) 54%,
+    rgba(12, 13, 20, 0.86) 78%,
+    rgba(10, 12, 18, 0.95) 100%
+  );
+}
+
+.location-foreground {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 18px 20px;
+}
+
+.location-top-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: rgba(16, 17, 25, 0.9);
+}
+
+.location-ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.location-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.location-title {
+  margin: 0;
+  font-size: 16.5px;
+  color: #fde8a8;
+  line-height: 1.2;
+  text-shadow: 1px 1px 0 #0b0d14;
+}
+
+.location-subtitle {
+  font-size: 11.5px;
+  color: #c9bfab;
+}
+
+.location-quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.location-content-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Scene Showcase Windows — preserve iconic pixel art focal points! */
+.scene-showcase-window {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 8px 2px;
+}
+
+.temple-statue-window {
+  min-height: 330px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+
+.dungeon-showcase-window {
+  min-height: 135px;
+  pointer-events: none;
+}
+
+.forge-showcase-window {
+  min-height: 135px;
+  pointer-events: none;
+}
+
+.guild-showcase-window {
+  min-height: 120px;
+  pointer-events: none;
+}
+
+.scene-plaque {
+  padding: 10px 16px;
+  max-width: 560px;
+  background: rgba(15, 16, 24, 0.8);
+}
+
+.scene-plaque h3,
+.temple-sanctuary-tag h3 {
+  margin: 2px 0 3px;
+  font-size: 16px;
+  color: #fff2cc;
+}
+
+.scene-plaque p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #d6cebe;
+}
+
+.plaque-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f3cd74;
+}
+
+.temple-sanctuary-tag {
+  padding: 8px 22px;
+  text-align: center;
+  background: rgba(17, 17, 26, 0.78);
+  border-color: #f3cd74;
+}
+
+.temple-altar-panel {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Enhance existing panel blocks when inside a pixel location scene */
+.location-scene .panel-block {
+  background: rgba(16, 20, 31, 0.88);
+  border: 2px solid rgba(208, 165, 86, 0.72);
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 232, 175, 0.12),
+    0 0 0 2px rgba(9, 11, 17, 0.85),
+    0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.guild-scene-layout,
+.forge-scene-layout,
+.dungeon-gate-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ============ DUNGEON GATE EXPEDITION PREP ============ */
+.dungeon-gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.gate-mini-stats {
+  font-size: 10.5px;
+  color: #b7c6dc;
+  font-variant-numeric: tabular-nums;
+}
+
+.gate-warning-banner {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: rgba(127, 29, 29, 0.36);
+  border: 2px solid #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #fecaca;
+  font-size: 12.5px;
+}
+
+.gate-warning-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.floor-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.floor-choice-card {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 0;
+  border: 2px solid #45526b;
+  background: rgba(13, 18, 29, 0.88);
+  color: #f4f1ea;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.floor-choice-card:hover:not(:disabled) {
+  border-color: #d8b268;
+}
+
+.floor-choice-card.is-chosen {
+  border-color: #f5d380;
+  background: rgba(45, 36, 22, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 165, 0.25);
+}
+
+.floor-choice-card.is-locked {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.floor-choice-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.floor-choice-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #bac5d8;
+}
+
+.provisions-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: rgba(11, 15, 24, 0.85);
+  border: 2px solid rgba(125, 211, 252, 0.35);
+}
+
+.provisions-box p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+}
+
+.expedition-launch-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-launch-full {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+
+.btn-launch-secondary {
+  width: 100%;
+  padding: 9px 14px;
+}
+
+/* Keep TopBar slightly sleeker & layered above fixed location backdrop */
+.top-bar {
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 1060px) {
+  .town-hub-stage-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-roster-rail {
+    max-height: 220px;
+  }
+
+  .dungeon-gate-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================================
+   V0.6.5 MINIMAL TOWN SHELL, PERSISTENT ROSTER RAIL, DRAG-AND-DROP &
+   GENSHIN-STYLE EQUIPMENT GRID
+   ===================================================================== */
+
+.town-shell-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  height: calc(100vh - 54px);
+  min-height: 620px;
+  overflow: hidden;
+  background: #0b0e16;
+}
+
+.town-main-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Override TownHub & LocationScene to live cleanly inside .town-main-stage */
+.town-main-stage .town-hub-screen {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.town-main-stage .town-hub-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.town-main-stage .town-hub-dock {
+  flex-shrink: 0;
+  padding: 8px 18px;
+}
+
+.dock-mini-stat {
+  font-size: 12px;
+  color: #cbd5e1;
+  padding: 4px 9px;
+  background: rgba(12, 15, 22, 0.85);
+  border: 1px solid rgba(201, 156, 78, 0.35);
+}
+
+.hub-dock-spacer {
+  width: 140px;
+}
+
+/* Landmark pills — Minimal, compact single-line labels */
+.hub-landmark {
+  padding: 6px 11px;
+  gap: 7px;
+}
+
+.hub-landmark .landmark-icon {
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+}
+
+.hub-landmark .landmark-text strong {
+  font-size: 13.5px;
+}
+
+/* Persistent Minimal Right Roster Rail (Darkest Dungeon style) */
+.persistent-roster-rail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: 2px solid #b78a44;
+  background: linear-gradient(180deg, #131722 0%, #0d1018 100%);
+  overflow: hidden;
+  z-index: 6;
+}
+
+.rail-fallen-count {
+  padding: 1px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: rgba(153, 27, 27, 0.7);
+  color: #fecaca;
+  border: 1px solid #f87171;
+}
+
+.rail-minimal-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 2px solid #3c465c;
+  background: linear-gradient(180deg, #1b2131 0%, #131824 100%);
+  cursor: grab;
+  user-select: none;
+  transition: border-color 0.12s ease, transform 0.1s ease, filter 0.15s ease;
+}
+
+.rail-minimal-card:hover {
+  border-color: #e8be6a;
+  transform: translateX(-2px);
+}
+
+.rail-minimal-card:active {
+  cursor: grabbing;
+}
+
+.rail-minimal-card.is-dragging {
+  opacity: 0.48;
+  border-color: #fde047;
+}
+
+/* Fallen heroes in Temple: clean grayscale per user spec */
+.rail-minimal-card.is-fallen-gray {
+  filter: grayscale(1) contrast(0.95);
+  opacity: 0.62;
+  border-color: #475569;
+  background: linear-gradient(180deg, #1c1f26 0%, #121419 100%);
+}
+
+.rail-minimal-card.is-fallen-gray:hover {
+  opacity: 0.85;
+  border-color: #cbd5e1;
+}
+
+.rail-minimal-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail-minimal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rail-lv-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.rail-minimal-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.rail-class-label {
+  font-weight: 600;
+}
+
+.rail-foot-hint {
+  padding: 7px 10px;
+  font-size: 11px;
+  color: #9aa7bd;
+  text-align: center;
+  border-top: 1px solid rgba(201, 156, 78, 0.25);
+  background: rgba(9, 11, 17, 0.85);
+}
+
+/* Scoped Location Scene inside .town-main-stage */
+.town-main-stage .location-scene {
+  height: 100%;
+  min-height: 0;
+}
+
+.town-main-stage .location-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.town-main-stage .location-foreground {
+  height: 100%;
+  padding: 10px 14px 14px;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.town-main-stage .location-content-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Minimal Building Overlay Windows */
+.minimal-building-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 44px;
+  min-height: 0;
+}
+
+.minimal-window {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  background: rgba(13, 16, 24, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.minimal-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(217, 176, 97, 0.28);
+}
+
+.minimal-tab-group,
+.minimal-subtab-group,
+.forge-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.minimal-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 2px solid #3c465c;
+  background: rgba(18, 22, 33, 0.85);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.minimal-tab:hover:not(:disabled) {
+  border-color: #d9b061;
+  color: #fff7e0;
+}
+
+.minimal-tab.is-active {
+  border-color: #f3cd74;
+  background: linear-gradient(180deg, #4b361a 0%, #2b1f0f 100%);
+  color: #fff6db;
+}
+
+.minimal-tab:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.minimal-subtab {
+  padding: 4px 10px;
+  border: 1px solid #48546e;
+  background: rgba(16, 20, 31, 0.85);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.minimal-subtab.is-active {
+  border-color: #f3cd74;
+  background: rgba(139, 98, 24, 0.4);
+  color: #fff6d9;
+}
+
+.btn-compact {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.minimal-section-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: #d8c7a3;
+  margin-bottom: 6px;
+}
+
+.minimal-empty-line {
+  padding: 20px 12px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12.5px;
+  background: rgba(10, 13, 20, 0.55);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+}
+
+/* ============ DRAG-AND-DROP SLOTS (TEMPLE / GUILD / GATE) ============ */
+.hero-drop-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 10px 14px;
+  background: rgba(11, 14, 22, 0.78);
+  border: 2px dashed rgba(217, 176, 97, 0.45);
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.hero-drop-slot.has-hero {
+  border-style: solid;
+  border-color: #d9b061;
+  background: rgba(24, 29, 43, 0.92);
+}
+
+.hero-drop-slot.is-drag-hint,
+.gate-drop-slot.is-drag-hint {
+  border-color: #facc15;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.3), inset 0 0 18px rgba(250, 204, 21, 0.12);
+}
+
+.hero-drop-slot.is-drag-over,
+.gate-drop-slot.is-drag-over {
+  border-style: solid;
+  border-color: #fef08a;
+  background: rgba(217, 176, 97, 0.22);
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.42);
+}
+
+.drop-slot-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #c8bfa8;
+  font-size: 13px;
+}
+
+.drop-slot-icon {
+  font-size: 20px;
+  color: #f3cd74;
+}
+
+.slotted-hero-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slotted-hero-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.slotted-hero-text strong {
+  font-size: 14px;
+  color: #fff6de;
+}
+
+.slotted-hero-text span {
+  font-size: 12px;
+}
+
+.slot-clear-btn {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(127, 29, 29, 0.32);
+  color: #fecaca;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.slot-clear-btn:hover {
+  background: rgba(185, 28, 28, 0.55);
+}
+
+.inline-drop-warning {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.35);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+}
+
+/* ============ MINIMAL TEMPLE ALTAR ============ */
+.temple-minimal-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.temple-minimal-layout .temple-statue-window {
+  flex: 1;
+  min-height: 280px;
+}
+
+.temple-altar-box {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  background: rgba(14, 16, 24, 0.88);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.temple-altar-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.temple-altar-action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.altar-cost-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #d8cdb8;
+}
+
+.altar-cost-line strong {
+  color: #fde68a;
+}
+
+.temple-serene-status {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.temple-serene-status strong {
+  font-size: 14px;
+  color: #fde8a8;
+}
+
+.temple-serene-status span {
+  font-size: 12px;
+  color: #b7c2d6;
+}
+
+/* ============ MINIMAL GUILD (IMAGE 3 & STAGE COACH IMAGE 5) ============ */
+.guild-train-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guild-slotted-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.guild-slotted-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guild-workspace-panel {
+  max-height: 455px;
+  overflow-y: auto;
+}
+
+.guild-gear-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(270px, 0.95fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.guild-equipped-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.guild-equip-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.equip-mini-label {
+  font-size: 11px;
+  color: #a6b2c7;
+  text-align: center;
+}
+
+.empty-tile-slot {
+  height: 94px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #7c899e;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  background: rgba(11, 14, 22, 0.55);
+}
+
+.stagecoach-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stagecoach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stagecoach-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 2px solid #3c465c;
+  background: rgba(18, 23, 35, 0.9);
+}
+
+.stagecoach-row-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.stagecoach-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stagecoach-name-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.stagecoach-sub-hint {
+  font-size: 11.5px;
+  color: #9ba8be;
+}
+
+.stagecoach-traits-expanded {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+/* ============ GENSHIN-STYLE FORGE & ITEM TILES ============ */
+.forge-genshin-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.forge-grid-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-pill-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-pill-btn {
+  padding: 5px 12px;
+  border: 1px solid #3f4b63;
+  background: rgba(15, 19, 29, 0.85);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cat-pill-btn:hover {
+  border-color: #d9b061;
+}
+
+.cat-pill-btn.is-active {
+  border-color: #f3cd74;
+  background: rgba(217, 176, 97, 0.22);
+  color: #fff6dc;
+}
+
+.genshin-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.guild-stash-grid {
+  max-height: 210px;
+}
+
+.item-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5px;
+  min-height: 94px;
+  border: 2px solid #475569;
+  background: linear-gradient(180deg, #242b3d 0%, #161b28 100%);
+  color: #f4f1ea;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.item-tile.rarity-tile-normal {
+  border-color: #64748b;
+  background: linear-gradient(180deg, #2c3548 0%, #181e2c 100%);
+}
+
+.item-tile.rarity-tile-magic {
+  border-color: #3b82f6;
+  background: linear-gradient(180deg, #1e3a6d 0%, #131c31 100%);
+}
+
+.item-tile.rarity-tile-rare {
+  border-color: #eab308;
+  background: linear-gradient(180deg, #5c4314 0%, #1e1a16 100%);
+}
+
+.item-tile:hover {
+  transform: translateY(-2px);
+  border-color: #fde68a;
+}
+
+.item-tile.is-selected {
+  border-color: #fff2b2;
+  box-shadow: 0 0 0 2px #0b0e16, 0 0 14px rgba(250, 204, 21, 0.55);
+}
+
+.item-tile.is-dimmed {
+  opacity: 0.58;
+}
+
+.item-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.tile-ilvl {
+  color: #cbd5e1;
+}
+
+.tile-plus {
+  color: #94a3b8;
+}
+
+.tile-plus.has-plus {
+  color: #fde047;
+}
+
+.tile-price {
+  color: #fde047;
+}
+
+.item-tile-icon-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2px 0;
+}
+
+.tile-owner-pip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-weight: 800;
+  background: #0f172a;
+  border: 1px solid #d9b061;
+  color: #fde68a;
+}
+
+.item-tile-foot {
+  background: rgba(9, 12, 19, 0.82);
+  padding: 2px 4px;
+  text-align: center;
+}
+
+.tile-main-stat {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Minimal Right-Side Item Inspector Card */
+.item-inspector-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(15, 19, 29, 0.94);
+  border: 2px solid #52607a;
+}
+
+.item-inspector-card.rarity-border-magic {
+  border-color: #60a5fa;
+}
+
+.item-inspector-card.rarity-border-rare {
+  border-color: #facc15;
+}
+
+.inspector-item-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inspector-icon-box {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #64748b;
+  flex-shrink: 0;
+}
+
+.inspector-item-title-col {
+  min-width: 0;
+  flex: 1;
+}
+
+.inspector-title-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.inspector-title-line h3 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.rarity-text-normal {
+  color: #f1f5f9;
+}
+
+.rarity-text-magic {
+  color: #93c5fd;
+}
+
+.rarity-text-rare {
+  color: #fde047;
+}
+
+.rarity-pill {
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.rarity-pill-normal {
+  color: #cbd5e1;
+}
+
+.rarity-pill-magic {
+  color: #60a5fa;
+}
+
+.rarity-pill-rare {
+  color: #facc15;
+}
+
+.inspector-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.owner-inline-tag {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.inspector-section {
+  padding: 8px 10px;
+  background: rgba(10, 13, 20, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inspector-section-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9ba8be;
+}
+
+.inspector-main-list,
+.inspector-substat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inspector-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.main-stat-name {
+  color: #e2e8f0;
+}
+
+.main-stat-vals {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.main-stat-vals strong {
+  color: #fde68a;
+}
+
+.upgrade-arrow-val {
+  color: #34d399;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.inspector-substat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #93c5fd;
+}
+
+.substat-val-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.substat-dup-badge {
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(234, 179, 8, 0.25);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.65);
+}
+
+.substat-empty-hint {
+  font-size: 11.5px;
+  color: #7c899e;
+}
+
+.locked-substat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.locked-slot-chip {
+  padding: 2px 6px;
+  font-size: 10px;
+  color: #7c899e;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+}
+
+.inspector-actions-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.forge-inspector-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.forge-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.inspector-idle-box {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #9aa7bd;
+  background: rgba(11, 14, 22, 0.72);
+  border: 1px dashed rgba(217, 176, 97, 0.35);
+}
+
+/* ============ MINIMAL DUNGEON GATE (DRAG-AND-DROP R1-R4) ============ */
+.dungeon-gate-minimal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dungeon-gate-minimal .dungeon-showcase-window {
+  flex: 1;
+  min-height: 200px;
+}
+
+.gate-bottom-bar {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  background: rgba(13, 16, 24, 0.9);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.gate-rank-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gate-drop-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 138px;
+  padding: 8px 6px;
+  background: rgba(14, 18, 28, 0.85);
+  border: 2px dashed rgba(217, 176, 97, 0.4);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gate-drop-slot.has-hero {
+  border-style: solid;
+  border-color: #8f7240;
+}
+
+.gate-drop-slot .rank-pill {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+}
+
+.gate-hero-name {
+  font-size: 12.5px;
+  color: #fff6df;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gate-hero-sub {
+  font-size: 11px;
+}
+
+.gate-drop-slot .rail-rarity-dot {
+  margin-left: 0;
+}
+
+.gate-empty-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #8190a8;
+  font-size: 11px;
+}
+
+.gate-launch-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gate-floor-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.gate-floor-pills .minimal-tab {
+  justify-content: center;
+  font-size: 11.5px;
+  padding: 6px 8px;
+}
+
+.gate-provision-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #cbd5e1;
+  padding: 6px 8px;
+  background: rgba(10, 13, 20, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+
+.btn-link-mini {
+  border: none;
+  background: transparent;
+  color: #7dd3fc;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ============ V0.6.6 REFINEMENTS: RAIL SP PIP, SHEET UPGRADE & 2-MAIN-STAT TILE ============ */
+.persistent-roster-rail .rail-avatar-frame {
+  position: relative;
+  overflow: visible;
+}
+
+.rail-sp-alert-pip {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #fde047 0%, #ca8a04 100%);
+  color: #1c1306;
+  border: 1.5px solid #fff7cc;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
+  z-index: 2;
+}
+
+.guild-recruit-heading {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fde8a8;
+}
+
+/* Fix ItemTile spacing + show BOTH Main Stats cleanly before click */
+.item-tile {
+  min-height: 108px;
+  padding: 5px 6px;
+  gap: 3px;
+}
+
+.item-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-tile-foot {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(9, 12, 19, 0.86);
+  padding: 3px 4px;
+  text-align: center;
+}
+
+.tile-main-stat {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+/* HeroDetailModal: inline Skill Upgrade & Gear Swap */
+.sheet-section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sheet-section-head-row h3 {
+  margin: 0;
+}
+
+.sheet-skill-tile {
+  position: relative;
+}
+
+.sheet-skill-tile.can-upgrade-sp {
+  border-color: rgba(250, 204, 21, 0.75);
+  box-shadow: inset 0 0 12px rgba(250, 204, 21, 0.14);
+}
+
+.skill-tile-sp-pip {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 9px;
+  font-weight: 900;
+  color: #fde047;
+  text-shadow: 0 0 6px rgba(250, 204, 21, 0.7);
+}
+
+.sheet-next-lv-preview {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: #6ee7b7;
+}
+
+.sheet-skill-upgrade-bar {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(217, 176, 97, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.sheet-equip-slot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sheet-equip-slot-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Item Rarity Colors: Common / Rare / Epic (Genshin-style ItemTile & Inspector & ItemCard) */
+.item-tile.rarity-tile-common,
+.inspector-icon-box.rarity-tile-common {
+  border-color: #64748b;
+  background: linear-gradient(180deg, #2c3548 0%, #181e2c 100%);
+}
+
+.item-tile.rarity-tile-rare,
+.inspector-icon-box.rarity-tile-rare {
+  border-color: #3b82f6;
+  background: linear-gradient(180deg, #1e3a6d 0%, #131c31 100%);
+}
+
+.item-tile.rarity-tile-epic,
+.inspector-icon-box.rarity-tile-epic {
+  border-color: #eab308;
+  background: linear-gradient(180deg, #5c4314 0%, #1e1a16 100%);
+}
+
+.item-inspector-card.rarity-border-common,
+.item-card.rarity-common {
+  border-color: #64748b;
+}
+
+.item-inspector-card.rarity-border-rare,
+.item-card.rarity-rare {
+  border-color: #60a5fa;
+}
+
+.item-inspector-card.rarity-border-epic,
+.item-card.rarity-epic {
+  border-color: #facc15;
+}
+
+.rarity-text-common,
+.rarity-pill-common,
+.rarity-badge.rarity-common {
+  color: #e2e8f0;
+}
+
+.rarity-text-rare,
+.rarity-pill-rare,
+.rarity-badge.rarity-rare {
+  color: #7dd3fc;
+}
+
+.rarity-text-epic,
+.rarity-pill-epic,
+.rarity-badge.rarity-epic {
+  color: #fde047;
+}
+
+.sheet-stash-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px;
+  background: rgba(9, 12, 20, 0.85);
+  border: 1px solid rgba(217, 176, 97, 0.35);
+}
+
+
+

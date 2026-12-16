@@ -159,7 +159,7 @@ const PostCombatBagDrawer: React.FC = () => {
                             ({CLASSES[hero.primaryClassId].name})
                           </span>
                           <div className="muted-tag">
-                            HP {snap?.hp ?? stats.maxHp}/{stats.maxHp} · DMG {stats.dmgMin}–{stats.dmgMax} · PROT {stats.prot}%
+                            HP {snap?.hp ?? stats.maxHp}/{stats.maxHp} · ATK {stats.atk} · PROT {stats.prot}%
                           </div>
                         </div>
                       </div>

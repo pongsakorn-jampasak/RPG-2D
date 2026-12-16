@@ -5,12 +5,12 @@ import { TownScreen } from './components/town/TownScreen';
 import { GameProvider, useGame } from './state/gameStore';
 
 const GameShell: React.FC = () => {
-  const { state } = useGame();
+  const { state, townResetEpoch } = useGame();
 
   return (
     <div className="app-shell">
       <TopBar />
-      {state.activeRun ? <DungeonScreen /> : <TownScreen />}
+      {state.activeRun ? <DungeonScreen /> : <TownScreen key={townResetEpoch} />}
     </div>
   );
 };

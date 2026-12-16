@@ -1,7 +1,7 @@
 {
   "name": "radiant-spire-v05",
-  "version": "0.5.0",
-  "description": "Project: Radiant Spire (V0.5 Solo-Dev Prototype) — High Fantasy 4v4 Turn-Based PC Dungeon Crawler",
+  "version": "0.6.0",
+  "description": "Project: Radiant Spire (V0.6 Pixel City Edition) — High Fantasy 4v4 Turn-Based PC Dungeon Crawler",
   "private": true,
   "main": "electron/main.cjs",
   "scripts": {
@@ -36,7 +36,7 @@
   },
   "build": {
     "appId": "com.radiantspire.v05",
-    "productName": "Radiant Spire V0.5",
+    "productName": "Radiant Spire V0.6",
     "directories": {
       "output": "release"
     },

@@ -1,15 +1,15 @@
 # Game Design Document (GDD) — สารบัญและแผนพัฒนา
 
-> **สถานะเอกสาร:** Draft V1.0 (Requirement Signed-off — ยังไม่ล็อก Tech Stack)  
+> **สถานะเอกสาร:** Draft V1.1 (Updated with Radiant City Lore, 7 Deadly Sins Bosses & HD-2D Pixel Art Direction)  
 > **แนวเกม:** Solo-Player Turn-Based Party Dungeon Crawler (4v4 Rank-Based)  
-> **ธีม:** High Fantasy (แฟนตาซีสดใส คลาสสิก — ไม่มีระบบ Stress)
+> **ธีม:** Two-World Contrast — เมืองวงกลมเรเดียนต์สว่างคึกคักเบื้องบน vs ดันเจี้ยนใต้พิภพ 100 ชั้นมืดมนความตายอยู่เคียงข้าง (HD-2D Pixel Art สไตล์ *Final Fantasy Resonance* — ไม่มีระบบ Stress)
 
 ---
 
 ## 1. ภาพรวมแกนหลักของเกม (Design Pillars)
 
 1. **Tactical 4v4 Positioning (ตำแหน่งยืนคือกลยุทธ์):** ระบบแถว **Rank 1–4** สไตล์ *Darkest Dungeon* ที่สกิลขึ้นอยู่กับตำแหน่งยืนและเป้าหมาย พร้อมการผลัก ดึง และสลับตำแหน่ง โดยไม่มีระบบความเครียด (Stress)
-2. **Accessible Yet Deep Elemental Combat (เข้าใจง่ายแต่คอมโบลึก):** ไม่ใช้ Mana — คุมจังหวะด้วย **Cooldown สกิล + Ultimate Gauge** ผสาน **4 ธาตุหลัก (ไฟ / น้ำ / น้ำแข็ง / สายฟ้า)** และคอมโบธาตุสไตล์ *Genshin Impact* ที่เชื่อมโยงกับการขยับตำแหน่งแถว
+2. **Accessible Yet Deep Elemental Combat (เข้าใจง่ายแต่คอมโบลึก):** ไม่ใช้ Mana — คุมจังหวะด้วย **Cooldown สกิล + Ultimate Gauge** ผสาน **ระบบธาตุแบบเปิดกว้าง (Extensible Multi-Element — รองรับมากกว่า 4 ธาตุ)** และคอมโบธาตุที่เชื่อมโยงกับการขยับตำแหน่งแถว
 3. **Gear-Driven Power & Free Skill Mixing (เก่งด้วยของ + ผสมสกิลอิสระ):** พลังต่อสู้หลักมาจาก **อุปกรณ์ 6 ช่องสไตล์ Path of Exile** (Rarity + สุ่ม Prefix/Suffix + Unique) ส่วน **เลเวล (LV.)** ใช้ปลดล็อกและอัปสกิลอย่างอิสระภายในอาชีพ (เช่น จอมเวทอัปทั้ง *กำแพงไฟ* และ *บอลน้ำ* ในตัวเดียวกันได้)
 4. **High-Stakes Push-Your-Luck Descent (เดิมพันชีวิตทุกก้าวในดันเจี้ยน 100 ชั้น):** ตะลุยแบบเส้นตรง **1 ชั้น = 1 ห้อง** โดยมีจุดเซฟทุก 5 ชั้น หากเพื่อนตาย 1–3 คนยังเลือกถอยกลับเมืองเพื่อรักษาของและนำศพไปชุบด้วยไอเทมหายากมากได้ — แต่หาก **ตายยกตี้ (Party Wipe) ของทั้งหมดหายถาวรและชุบชีวิตไม่ได้**
 
@@ -24,7 +24,8 @@
 | 02 | [02-combat.md](./02-combat.md) | ระบบต่อสู้ 4v4 Rank 1–4, Speed, Cooldown, Ultimate, 4 ธาตุ & ตารางคอมโบธาตุ, Death's Door |
 | 03 | [03-classes-skills.md](./03-classes-skills.md) | 6 อาชีพหลัก, ระบบ LV./Skill Points ผสมสกิลอิสระ, ตัวอย่างสกิล, กติกาปาร์ตี้ และแผนอาชีพรองอนาคต |
 | 04 | [04-items-poe.md](./04-items-poe.md) | อุปกรณ์ 6 ช่องสไตล์ PoE, ความหายาก, ระบบสุ่ม Prefix/Suffix, ต้านทานธาตุ, Unique และตีบวก |
-| 05 | [05-dungeon-town.md](./05-dungeon-town.md) | ดันเจี้ยน 100 ชั้นแยกไบโอม, 1 ชั้น 1 ห้อง, อีเวนต์ในห้อง, เช็กพอยต์ทุก 5 ชั้น, ระบบเมืองและเนื้อเรื่อง |
+| 05 | [05-dungeon-town.md](./05-dungeon-town.md) | ดันเจี้ยน 100 ชั้น, จอมปีศาจบาปทั้ง 7 (ชั้น 30–90), อสูรชั้น 100, Boss Artifacts ดรอปครั้งเดียว และเมืองวงกลมเรเดียนต์ |
+| 06 | [06-lore-and-art-direction.md](./06-lore-and-art-direction.md) | เนื้อเรื่องนครวงกลมเรเดียนต์, ตำนานจอมปีศาจแห่งบาปทั้ง 7 พร้อมชื่อ/ฉายา/กลไก, ระบบธาตุขยายได้ และ HD-2D Pixel Art Direction |
 
 ---
 

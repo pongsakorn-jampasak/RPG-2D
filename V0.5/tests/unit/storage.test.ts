@@ -203,12 +203,13 @@ describe('Save Storage & JSON Export/Import Validation', () => {
     if (res.ok) {
       const heroUnit = res.state.activeRun!.combat!.heroes[0];
       const enemyUnit = res.state.activeRun!.combat!.enemies[0];
-      expect(Number.isFinite(heroUnit.dmgMin)).toBe(true);
+      expect(Number.isFinite(heroUnit.atk)).toBe(true);
       expect(Number.isFinite(heroUnit.prot)).toBe(true);
-      expect(Number.isFinite(heroUnit.dodge)).toBe(true);
-      expect(Number.isFinite(enemyUnit.dmgMin)).toBe(true);
+      expect(Number.isFinite(heroUnit.speed)).toBe(true);
+      expect(Number.isFinite(heroUnit.critDmg)).toBe(true);
+      expect(Number.isFinite(enemyUnit.atk)).toBe(true);
       expect(Number.isFinite(enemyUnit.prot)).toBe(true);
-      expect(Number.isFinite(enemyUnit.dodge)).toBe(true);
+      expect(Number.isFinite(enemyUnit.speed)).toBe(true);
     }
   });
 });

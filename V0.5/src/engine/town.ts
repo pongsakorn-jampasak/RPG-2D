@@ -1,4 +1,5 @@
 import { CLASS_ORDER, HERO_NAME_POOL } from '../data/classes';
+import { AFFIX_LABELS } from '../data/items';
 import { canUnlockOrUpgradeSkill, getInitialSkillLevels, SKILLS } from '../data/skills';
 import {
   ALL_TRAIT_IDS,
@@ -8,7 +9,9 @@ import {
 } from '../data/traits';
 import type {
   ClassId,
+  EquipmentItem,
   EquipmentSlot,
+  ForgeShopOffer,
   GameState,
   Hero,
   HeroRarity,
@@ -18,6 +21,7 @@ import type {
 import {
   canEquipItem,
   createStarterItem,
+  generateEquipment,
   salvageEquipmentItem,
   upgradeEquipmentItem,
 } from './items';
@@ -26,7 +30,40 @@ import { defaultRng, makeId, pickRandom, randInt, type RngFn } from './rng';
 export const RECRUIT_BASE_COST = 45;
 export const RECRUIT_REFRESH_COST = 20;
 export const POTION_PRICE = 30;
+export const FORGE_SHOP_REFRESH_COST = 25;
 export const MAX_SKILL_LEVEL = 3;
+
+export function getForgeItemPrice(item: EquipmentItem): number {
+  return Math.max(35, Math.round(item.sellValue * 2.2));
+}
+
+export function generateForgeShop(
+  floorHint = 1,
+  rng: RngFn = defaultRng
+): ForgeShopOffer[] {
+  const effectiveFloor = Math.max(1, Math.min(10, floorHint));
+  const slots: EquipmentSlot[] = [
+    'weapon',
+    'armor',
+    'accessory',
+    pickRandom(['weapon', 'armor', 'accessory'] as EquipmentSlot[], rng),
+  ];
+
+  return slots.map((slot, idx) => {
+    // Guarantee at least one Rare item in slot 1 (armor) so the Blacksmith shop feels rewarding early
+    const forcedRarity = idx === 1 ? 'rare' : undefined;
+    const item = generateEquipment(effectiveFloor, {
+      forcedSlot: slot,
+      forcedRarity,
+      rng,
+    });
+    return {
+      id: makeId('shop', rng),
+      item,
+      price: getForgeItemPrice(item),
+    };
+  });
+}
 
 export function rollHeroRarity(rng: RngFn = defaultRng): HeroRarity {
   const r = rng();
@@ -179,10 +216,11 @@ export function createInitialGameState(rng: RngFn = defaultRng): GameState {
     roster,
     partyIds: [tank.id],
     recruitBoard: starterBoard,
+    forgeShop: generateForgeShop(1, rng),
     stash: [],
     activeRun: null,
     townNotice:
-      'เริ่มต้นผจญภัยด้วยแทงก์ 1 คนและทุน 300 ทอง — เลือกจ้างสมาชิกจากบอร์ดกิลด์และปลดล็อกสกิลจากผังธาตุก่อนลงดันเจี้ยน!',
+      'ยินดีต้อนรับสู่เมืองเรเดียนต์ V0.6! คลิกเข้ากิลด์รับสมัครทีม โรงตีเหล็กซื้อ/ตีบวกอุปกรณ์ วิหาร หรือทางเข้าดันเจี้ยนเพื่อจัดทีมออกสำรวจ',
   };
 }
 
@@ -323,6 +361,50 @@ export function movePartyMemberRank(
   return { ...state, partyIds: next };
 }
 
+export function assignHeroToPartySlot(
+  state: GameState,
+  heroId: string,
+  slotIndex: number
+): GameState {
+  const hero = state.roster.find((h) => h.id === heroId && h.status === 'alive');
+  if (!hero) {
+    return { ...state, townNotice: 'สามารถจัดลงปาร์ตี้ได้เฉพาะฮีโร่ที่ยังมีชีวิตเท่านั้น' };
+  }
+  const clampedSlot = Math.max(0, Math.min(3, slotIndex));
+  const current = [...state.partyIds];
+  const existingIdx = current.indexOf(heroId);
+
+  if (existingIdx !== -1) {
+    // Reorder / swap within active party
+    if (clampedSlot < current.length) {
+      const temp = current[clampedSlot];
+      current[clampedSlot] = heroId;
+      current[existingIdx] = temp;
+    } else {
+      current.splice(existingIdx, 1);
+      current.push(heroId);
+    }
+    return { ...state, partyIds: current, townNotice: null };
+  }
+
+  // Hero not currently in party
+  if (clampedSlot < current.length) {
+    // Replace occupant at that slot (if party full) or insert if room
+    if (current.length >= 4) {
+      current[clampedSlot] = heroId;
+    } else {
+      current.splice(clampedSlot, 0, heroId);
+    }
+  } else {
+    if (current.length >= 4) {
+      current[3] = heroId;
+    } else {
+      current.push(heroId);
+    }
+  }
+  return { ...state, partyIds: current.slice(0, 4), townNotice: null };
+}
+
 export function upgradeHeroSkill(state: GameState, heroId: string, skillId: string): GameState {
   const hero = state.roster.find((h) => h.id === heroId);
   const skill = SKILLS[skillId];
@@ -409,8 +491,14 @@ export function unequipHeroItem(
 export function upgradeItemInTown(
   state: GameState,
   itemId: string,
-  ownerHeroId?: string
+  ownerHeroId?: string,
+  rng: RngFn = defaultRng
 ): GameState {
+  const formatSubstat = (stat: keyof typeof AFFIX_LABELS, value: number) => {
+    const meta = AFFIX_LABELS[stat];
+    return `+${value}${meta.suffix} ${meta.label}`;
+  };
+
   if (ownerHeroId) {
     const hero = state.roster.find((h) => h.id === ownerHeroId);
     if (!hero) return state;
@@ -418,7 +506,7 @@ export function upgradeItemInTown(
       (s) => hero.equipment[s]?.id === itemId
     );
     if (!slot || !hero.equipment[slot]) return state;
-    const res = upgradeEquipmentItem(hero.equipment[slot]!, state.gold, state.shards);
+    const res = upgradeEquipmentItem(hero.equipment[slot]!, state.gold, state.shards, rng);
     if (!res.ok) return { ...state, townNotice: res.reason };
 
     return {
@@ -430,13 +518,16 @@ export function upgradeItemInTown(
           ? { ...h, equipment: { ...h.equipment, [slot]: res.item } }
           : h
       ),
-      townNotice: `ตีบวก ${res.item.name} เป็น +${res.item.upgradeLevel} สำเร็จ!`,
+      townNotice: `ตีบวก ${res.item.name} เป็น +${res.item.upgradeLevel} สำเร็จ! ปลดล็อก Substat: ${formatSubstat(
+        res.unlockedSubstat.stat,
+        res.unlockedSubstat.value
+      )}`,
     };
   }
 
   const item = state.stash.find((i) => i.id === itemId);
   if (!item) return state;
-  const res = upgradeEquipmentItem(item, state.gold, state.shards);
+  const res = upgradeEquipmentItem(item, state.gold, state.shards, rng);
   if (!res.ok) return { ...state, townNotice: res.reason };
 
   return {
@@ -444,7 +535,10 @@ export function upgradeItemInTown(
     gold: res.gold,
     shards: res.shards,
     stash: state.stash.map((i) => (i.id === itemId ? res.item : i)),
-    townNotice: `ตีบวก ${res.item.name} เป็น +${res.item.upgradeLevel} สำเร็จ!`,
+    townNotice: `ตีบวก ${res.item.name} เป็น +${res.item.upgradeLevel} สำเร็จ! ปลดล็อก Substat: ${formatSubstat(
+      res.unlockedSubstat.stat,
+      res.unlockedSubstat.value
+    )}`,
   };
 }
 
@@ -481,6 +575,43 @@ export function buyPotionInTown(state: GameState): GameState {
     gold: state.gold - POTION_PRICE,
     potionsOwned: state.potionsOwned + 1,
     townNotice: `ซื้อโพชันฟื้นฟูสำเร็จ (มีทั้งหมด ${state.potionsOwned + 1} ขวด)`,
+  };
+}
+
+export function buyForgeShopItem(state: GameState, offerId: string): GameState {
+  const offer = state.forgeShop.find((o) => o.id === offerId);
+  if (!offer) return state;
+
+  if (state.gold < offer.price) {
+    return {
+      ...state,
+      townNotice: `ทองไม่พอซื้อ ${offer.item.name} (ราคา ${offer.price} ทอง)`,
+    };
+  }
+
+  return {
+    ...state,
+    gold: state.gold - offer.price,
+    stash: [...state.stash, offer.item],
+    forgeShop: state.forgeShop.filter((o) => o.id !== offerId),
+    townNotice: `ซื้อ ${offer.item.name} เข้าคลังเมืองแล้ว (-${offer.price} ทอง)`,
+  };
+}
+
+export function refreshForgeShop(state: GameState, rng: RngFn = defaultRng): GameState {
+  if (state.gold < FORGE_SHOP_REFRESH_COST) {
+    return {
+      ...state,
+      townNotice: `ทองไม่พอรีเฟรชร้านค้าโรงตีเหล็ก (ต้องการ ${FORGE_SHOP_REFRESH_COST} ทอง)`,
+    };
+  }
+
+  const floorHint = Math.max(1, Math.min(10, state.highestFloorCleared + 1));
+  return {
+    ...state,
+    gold: state.gold - FORGE_SHOP_REFRESH_COST,
+    forgeShop: generateForgeShop(floorHint, rng),
+    townNotice: `รีเฟรชสินค้าในโรงตีเหล็กแล้ว (-${FORGE_SHOP_REFRESH_COST} ทอง)`,
   };
 }
 

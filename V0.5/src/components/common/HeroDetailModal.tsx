@@ -1,20 +1,28 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CLASSES } from '../../data/classes';
 import { EQUIPMENT_SLOTS, SLOT_LABELS } from '../../data/items';
-import { getScaledSkill, getSkillsByClass } from '../../data/skills';
+import {
+  canUnlockOrUpgradeSkill,
+  getScaledSkill,
+  getSkillsByClass,
+  SKILLS,
+} from '../../data/skills';
 import { HERO_RARITIES, HERO_TRAITS } from '../../data/traits';
+import { canEquipItem } from '../../engine/items';
 import { computeHeroStats, getExpToNextLevel, MAX_HERO_LEVEL } from '../../engine/stats';
+import { MAX_SKILL_LEVEL } from '../../engine/town';
 import { useGame } from '../../state/gameStore';
-import type { Hero } from '../../types/game';
+import type { EquipmentSlot, Hero } from '../../types/game';
 import { ElementIcon } from '../visuals/Icons';
 import { UnitSprite } from '../visuals/UnitSprite';
+import { ItemTile } from './ItemTile';
 import { ItemCard } from './ItemTooltip';
 import { RankDots } from './RankDots';
 
 interface HeroDetailModalProps {
   heroId: string;
   onClose: () => void;
-  readOnly?: boolean; // true during dungeon combat (no dismiss)
+  readOnly?: boolean; // true during dungeon combat (no dismiss/gear swap)
 }
 
 export const HeroDetailModal: React.FC<HeroDetailModalProps> = ({
@@ -27,17 +35,29 @@ export const HeroDetailModal: React.FC<HeroDetailModalProps> = ({
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(hero?.name ?? '');
   const [confirmDismiss, setConfirmDismiss] = useState(false);
+  const [pickingSlot, setPickingSlot] = useState<EquipmentSlot | null>(null);
 
   const classSkills = hero ? getSkillsByClass(hero.primaryClassId) : [];
   const [focusedSkillId, setFocusedSkillId] = useState<string>(
-    () => classSkills.find((s) => (hero?.skillLevels[s.id] ?? 0) >= 1)?.id ?? classSkills[0]?.id ?? ''
+    () =>
+      classSkills.find((s) => (hero?.skillLevels[s.id] ?? 0) >= 1)?.id ??
+      classSkills[0]?.id ??
+      ''
   );
+
+  const stashForSlot = useMemo(() => {
+    if (!hero || !pickingSlot) return [];
+    return state.stash.filter(
+      (item) => item.slot === pickingSlot && canEquipItem(hero.primaryClassId, item)
+    );
+  }, [hero, pickingSlot, state.stash]);
 
   if (!hero) return null;
 
   const stats = computeHeroStats(hero);
   const cls = CLASSES[hero.primaryClassId];
   const rarityCfg = HERO_RARITIES[hero.rarity ?? 'common'];
+  const canEditInTown = !readOnly && !state.activeRun && hero.status === 'alive';
 
   const positiveTraits = hero.traits
     .map((id) => HERO_TRAITS[id])
@@ -184,30 +204,82 @@ export const HeroDetailModal: React.FC<HeroDetailModalProps> = ({
 
         {/* 3-Column Darkest Dungeon Character Sheet Body */}
         <div className="sheet-body-grid">
-          {/* Left Column: Portrait + Equipment */}
+          {/* Left Column: Portrait + Equipment (with clean swap/unequip in town) */}
           <div className="sheet-col sheet-col-left">
             <div className="sheet-portrait-stage">
               <UnitSprite
                 kind="hero"
                 classId={hero.primaryClassId}
                 isDead={hero.status === 'dead_in_temple'}
-                size={120}
+                size={112}
               />
               <p className="sheet-role-caption">{cls.role}</p>
             </div>
 
-            <div className="sheet-section">
+            <div className="sheet-section" data-testid="hero-gear-section">
               <h3>อุปกรณ์สวมใส่ (Equipment)</h3>
               <div className="sheet-equip-stack">
                 {EQUIPMENT_SLOTS.map((slot) => {
                   const item = hero.equipment[slot];
+                  const compatCount = state.stash.filter(
+                    (i) => i.slot === slot && canEquipItem(hero.primaryClassId, i)
+                  ).length;
+                  const isPicking = pickingSlot === slot;
                   return (
                     <div key={slot} className="sheet-equip-row">
-                      <span className="equip-slot-label">{SLOT_LABELS[slot]}</span>
+                      <div className="sheet-equip-slot-bar">
+                        <span className="equip-slot-label">{SLOT_LABELS[slot]}</span>
+                        {canEditInTown && (
+                          <div className="sheet-equip-slot-actions">
+                            {compatCount > 0 && (
+                              <button
+                                type="button"
+                                className="btn btn-xs btn-ghost"
+                                onClick={() => setPickingSlot(isPicking ? null : slot)}
+                                data-testid={`btn-pick-gear-${slot}`}
+                              >
+                                {isPicking ? 'ปิด' : `เปลี่ยน (${compatCount})`}
+                              </button>
+                            )}
+                            {item && (
+                              <button
+                                type="button"
+                                className="btn btn-xs btn-ghost"
+                                onClick={() =>
+                                  dispatch({ type: 'UNEQUIP_ITEM', heroId: hero.id, slot })
+                                }
+                              >
+                                ถอด
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
                       {item ? (
                         <ItemCard item={item} compact />
                       ) : (
                         <div className="empty-slot-placeholder">ยังไม่ได้สวมใส่</div>
+                      )}
+
+                      {canEditInTown && isPicking && stashForSlot.length > 0 && (
+                        <div className="sheet-stash-picker" data-testid={`sheet-picker-${slot}`}>
+                          {stashForSlot.map((stItem) => (
+                            <ItemTile
+                              key={stItem.id}
+                              item={stItem}
+                              onClick={() => {
+                                dispatch({
+                                  type: 'EQUIP_ITEM',
+                                  heroId: hero.id,
+                                  itemId: stItem.id,
+                                });
+                                setPickingSlot(null);
+                              }}
+                              testId={`btn-equip-${stItem.id}`}
+                            />
+                          ))}
+                        </div>
                       )}
                     </div>
                   );
@@ -261,80 +333,131 @@ export const HeroDetailModal: React.FC<HeroDetailModalProps> = ({
             </div>
 
             <div className="sheet-section" data-testid="sheet-base-stats">
-              <h3>ค่าสถานะทั่วไป (Base Stats)</h3>
+              <h3>ค่าสถานะทั่วไป (Combat Stats)</h3>
               <div className="dd-stats-table">
                 <div className="dd-stat-row">
                   <span>MAX HP</span>
                   <strong>{stats.maxHp}</strong>
                 </div>
                 <div className="dd-stat-row">
-                  <span>ACC MOD</span>
-                  <strong>{stats.accMod >= 0 ? `+${stats.accMod}` : stats.accMod}</strong>
-                </div>
-                <div className="dd-stat-row">
-                  <span>DODGE</span>
-                  <strong>{stats.dodge}</strong>
-                </div>
-                <div className="dd-stat-row">
-                  <span>CRIT (2×)</span>
-                  <strong>{stats.crit}%</strong>
+                  <span>ATK</span>
+                  <strong>{stats.atk}</strong>
                 </div>
                 <div className="dd-stat-row">
                   <span>PROT</span>
                   <strong>{stats.prot}%</strong>
                 </div>
                 <div className="dd-stat-row">
-                  <span>DMG</span>
-                  <strong>
-                    {stats.dmgMin}–{stats.dmgMax}
-                  </strong>
-                </div>
-                <div className="dd-stat-row">
                   <span>SPD</span>
                   <strong>{stats.speed}</strong>
                 </div>
                 <div className="dd-stat-row">
+                  <span>DODGE (จาก SPD)</span>
+                  <strong>{stats.dodge}%</strong>
+                </div>
+                <div className="dd-stat-row">
+                  <span>ACC</span>
+                  <strong>{stats.acc >= 0 ? `+${stats.acc}%` : `${stats.acc}%`}</strong>
+                </div>
+                <div className="dd-stat-row">
+                  <span>CRIT RATE</span>
+                  <strong>{stats.critRate}%</strong>
+                </div>
+                <div className="dd-stat-row">
+                  <span>CRIT DMG</span>
+                  <strong>{stats.critDmg}%</strong>
+                </div>
+                <div className="dd-stat-row">
+                  <span>🔥 โบนัสไฟ</span>
+                  <strong>+{stats.fireDmgPct}%</strong>
+                </div>
+                <div className="dd-stat-row">
+                  <span>💧 โบนัสน้ำ</span>
+                  <strong>+{stats.waterDmgPct}%</strong>
+                </div>
+                <div className="dd-stat-row">
+                  <span>💚 โบนัสฮีล</span>
+                  <strong>+{stats.healBonusPct}%</strong>
+                </div>
+                <div className="dd-stat-row">
                   <span>แต้มสกิล (SP)</span>
-                  <strong>{hero.skillPoints}</strong>
+                  <strong data-testid="selected-hero-sp">{hero.skillPoints}</strong>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Combat Skills + Visual Position/Target Dots + Resistances */}
+          {/* Right Column: Interactive Combat Skills (Unlock & Upgrade directly here!) + Resistances */}
           <div className="sheet-col sheet-col-right">
-            <div className="sheet-section">
-              <h3>สกิลตัวละคร (Combat Skills)</h3>
+            <div className="sheet-section" data-testid="sheet-skills-section">
+              <div className="sheet-section-head-row">
+                <h3>สกิลตัวละคร (Combat Skills)</h3>
+                {hero.skillPoints > 0 && (
+                  <span className="sp-badge">+{hero.skillPoints} SP</span>
+                )}
+              </div>
+
               {focusedSkill && (
                 <div className="sheet-rank-header">
                   <RankDots skill={focusedSkill} />
                 </div>
               )}
+
               <div className="sheet-skills-grid">
                 {classSkills.map((sk) => {
                   const lv = hero.skillLevels[sk.id] ?? 0;
                   const unlocked = lv >= 1;
                   const isFocused = focusedSkill?.id === sk.id;
+                  const check = canUnlockOrUpgradeSkill(
+                    hero.skillLevels,
+                    hero.skillPoints,
+                    sk.id,
+                    MAX_SKILL_LEVEL
+                  );
+                  const canUpgrade = canEditInTown && check.ok;
                   return (
                     <button
                       key={sk.id}
                       type="button"
                       className={`sheet-skill-tile element-${sk.element} ${
                         unlocked ? 'is-unlocked' : 'is-locked'
-                      } ${isFocused ? 'is-focused' : ''}`}
+                      } ${isFocused ? 'is-focused' : ''} ${canUpgrade ? 'can-upgrade-sp' : ''}`}
                       onClick={() => setFocusedSkillId(sk.id)}
-                      onMouseEnter={() => setFocusedSkillId(sk.id)}
+                      data-testid={`skill-node-${sk.id}`}
                     >
+                      {canUpgrade && (
+                        <span className="skill-tile-sp-pip" aria-label="อัปเกรดได้">
+                          ▲
+                        </span>
+                      )}
                       <ElementIcon element={sk.element} size={18} />
                       <span className="sheet-skill-name">{sk.name}</span>
-                      <span className="sheet-skill-lv">{unlocked ? `LV.${lv}` : '🔒'}</span>
+                      <span className="sheet-skill-lv">
+                        {unlocked ? `LV.${lv}` : check.ok ? '1 SP' : '🔒'}
+                      </span>
                     </button>
                   );
                 })}
               </div>
+
               {focusedSkill && (() => {
-                const lv = Math.max(1, hero.skillLevels[focusedSkill.id] ?? 0);
-                const scaled = getScaledSkill(focusedSkill, lv);
+                const currentLv = hero.skillLevels[focusedSkill.id] ?? 0;
+                const displayLv = Math.max(1, currentLv);
+                const scaled = getScaledSkill(focusedSkill, displayLv);
+                const nextScaled =
+                  currentLv >= 1 && currentLv < MAX_SKILL_LEVEL
+                    ? getScaledSkill(focusedSkill, currentLv + 1)
+                    : null;
+                const check = canUnlockOrUpgradeSkill(
+                  hero.skillLevels,
+                  hero.skillPoints,
+                  focusedSkill.id,
+                  MAX_SKILL_LEVEL
+                );
+                const parentName = focusedSkill.parentSkillId
+                  ? SKILLS[focusedSkill.parentSkillId]?.name
+                  : null;
+
                 return (
                   <div className="sheet-skill-readout">
                     <div className="sheet-skill-readout-top">
@@ -347,6 +470,41 @@ export const HeroDetailModal: React.FC<HeroDetailModalProps> = ({
                       </span>
                     </div>
                     <p>{scaled.dynamicDescription}</p>
+                    {nextScaled && (
+                      <p className="sheet-next-lv-preview">
+                        LV.{currentLv + 1}: {nextScaled.dynamicDescription}
+                      </p>
+                    )}
+
+                    {canEditInTown && (
+                      <div className="sheet-skill-upgrade-bar">
+                        {currentLv >= MAX_SKILL_LEVEL ? (
+                          <span className="muted-tag">อัปเกรดเต็ม LV.{MAX_SKILL_LEVEL} แล้ว</span>
+                        ) : check.ok ? (
+                          <button
+                            type="button"
+                            className="btn-pixel btn-pixel-gold btn-compact"
+                            onClick={() =>
+                              dispatch({
+                                type: 'UPGRADE_SKILL',
+                                heroId: hero.id,
+                                skillId: focusedSkill.id,
+                              })
+                            }
+                            data-testid={`btn-upgrade-skill-${focusedSkill.id}`}
+                          >
+                            {currentLv === 0
+                              ? `✦ ปลดล็อกสกิล (-1 SP)`
+                              : `▲ อัปเกรดเป็น LV.${currentLv + 1} (-1 SP)`}
+                          </button>
+                        ) : (
+                          <span className="muted-tag">
+                            {check.reason ??
+                              (parentName ? `ต้องปลดล็อก [${parentName}] ก่อน` : 'แต้ม SP ไม่พอ')}
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })()}
@@ -362,14 +520,6 @@ export const HeroDetailModal: React.FC<HeroDetailModalProps> = ({
                 <div className="res-row">
                   <span>💧 ต้านน้ำ (Water Res)</span>
                   <strong className={stats.waterRes < 0 ? 'stat-loss' : ''}>{stats.waterRes}%</strong>
-                </div>
-                <div className="res-row">
-                  <span>💀 ต้าน Deathblow</span>
-                  <strong>{stats.deathblowRes}%</strong>
-                </div>
-                <div className="res-row">
-                  <span>↔️ ต้านการผลัก (Move Res)</span>
-                  <strong>{stats.moveRes}%</strong>
                 </div>
               </div>
             </div>

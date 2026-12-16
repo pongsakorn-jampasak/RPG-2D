@@ -129,7 +129,7 @@ describe('Starter Rules, Hero Rarity, Personality Traits, Skill Tree & Recruit B
     const sGreedy = computeHeroStats(greedy);
 
     expect(sReck.atk).toBeGreaterThan(sBase.atk);
-    expect(sReck.crit).toBeGreaterThan(sBase.crit);
+    expect(sReck.critDmg).toBeGreaterThan(sBase.critDmg);
     expect(sReck.prot).toBeLessThan(sBase.prot);
     expect(sSturdy.maxHp).toBeGreaterThan(sBase.maxHp);
     expect(sSturdy.speed).toBe(sBase.speed - 1);

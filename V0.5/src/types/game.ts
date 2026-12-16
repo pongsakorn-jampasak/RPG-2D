@@ -4,7 +4,7 @@ export type ElementType = 'physical' | 'fire' | 'water';
 export type ElementAura = 'fire' | 'water';
 
 export type EquipmentSlot = 'weapon' | 'armor' | 'accessory';
-export type ItemRarity = 'normal' | 'magic' | 'rare';
+export type ItemRarity = 'common' | 'rare' | 'epic';
 export type HeroRarity = 'common' | 'rare' | 'epic';
 export type HeroTraitId =
   | 'quick_learner'
@@ -19,13 +19,18 @@ export type HeroTraitId =
   | 'greedy';
 
 export type AffixStat =
-  | 'dmg'
-  | 'maxHp'
+  | 'hpFlat'
+  | 'hpPct'
+  | 'atkFlat'
+  | 'atkPct'
   | 'prot'
-  | 'dodge'
+  | 'acc'
+  | 'critRate'
+  | 'critDmg'
   | 'speed'
-  | 'accMod'
-  | 'crit'
+  | 'fireDmgPct'
+  | 'waterDmgPct'
+  | 'healBonusPct'
   | 'fireRes'
   | 'waterRes';
 
@@ -48,13 +53,15 @@ export interface HeroTraitDef {
   maxHpPct?: number;
   atkPct?: number;
   protFlat?: number;
-  dodgeFlat?: number;
-  accModFlat?: number;
-  critFlat?: number;
+  accFlat?: number;
+  critRateFlat?: number;
+  critDmgFlat?: number;
   speedFlat?: number;
+  fireDmgPct?: number;
+  waterDmgPct?: number;
+  healBonusPct?: number;
   fireResFlat?: number;
   waterResFlat?: number;
-  deathblowResFlat?: number;
 }
 
 export interface Affix {
@@ -69,27 +76,30 @@ export interface EquipmentItem {
   slot: EquipmentSlot;
   rarity: ItemRarity;
   itemLevel: number;
-  upgradeLevel: number; // 0 to 5
-  classRestriction?: ClassId;
-  baseStats: Partial<Record<AffixStat, number>>;
-  affixes: Affix[];
+  upgradeLevel: number; // Common max 1, Rare max 3, Epic max 5
+  baseStats: Partial<Record<AffixStat, number>>; // 2 Main Stats (first key = Main 1, second = Main 2)
+  affixes: Affix[]; // Substats unlocked 1 per upgrade (duplicates allowed, max 1/3/5)
   sellValue: number;
 }
 
 export interface ComputedStats {
   maxHp: number;
-  dmgMin: number;
-  dmgMax: number;
-  atk: number; // midpoint of dmgMin..dmgMax for heal/shield scaling
+  hpFlatBonus: number;
+  hpPctBonus: number;
+  atk: number;
+  atkFlatBonus: number;
+  atkPctBonus: number;
   prot: number; // % damage reduction (0..75)
-  dodge: number; // dodge rating (0..70)
-  speed: number; // SPD
-  accMod: number; // bonus accuracy added to skill base ACC
-  crit: number; // crit chance % (0..80), crit deals 2.0x damage
-  fireRes: number; // clamped -50 to 75
-  waterRes: number; // clamped -50 to 75
-  deathblowRes: number; // clamped 15 to 85
-  moveRes: number; // clamped 0 to 85
+  dodge: number; // % derived from SPD via SPD / (SPD + 90) * 100, capped 55%
+  speed: number; // Base 10 for all heroes
+  acc: number; // ACC % bonus
+  critRate: number; // Base 5%, cap 100%
+  critDmg: number; // Base 150%, uncapped (multiplier = critDmg / 100)
+  fireDmgPct: number; // Fire DMG Bonus %
+  waterDmgPct: number; // Water DMG Bonus %
+  healBonusPct: number; // Healing Bonus %
+  fireRes: number; // Fire Resistance %
+  waterRes: number; // Water Resistance %
 }
 
 export interface ClassDef {
@@ -100,14 +110,12 @@ export interface ClassDef {
   preferredRanks: number[];
   baseStats: {
     maxHp: number;
-    dmgMin: number;
-    dmgMax: number;
+    atk: number;
     prot: number;
-    dodge: number;
     speed: number;
-    accMod: number;
-    crit: number;
-    moveRes: number;
+    acc: number;
+    critRate: number;
+    critDmg: number;
   };
   accentColor: string;
 }
@@ -124,9 +132,9 @@ export interface SkillDef {
   targetScope: TargetScope;
   targetRanks?: number[];
   cooldown: number;
-  multiplier: number; // e.g. 1.0 = full DMG, 0.85 = -15% DMG mod
-  accuracy: number; // Base Accuracy (e.g. 85..100)
-  critMod?: number; // Extra CRIT % for this skill
+  multiplier: number;
+  accuracy: number;
+  critMod?: number;
   isHeal?: boolean;
   push?: number;
   pushChance?: number;
@@ -141,12 +149,12 @@ export interface SkillDef {
     turns: number;
     atkPct?: number;
     protFlat?: number;
-    dodgeFlat?: number;
-    accModFlat?: number;
-    critFlat?: number;
+    accFlat?: number;
+    critRateFlat?: number;
+    critDmgFlat?: number;
     speedFlat?: number;
     allResFlat?: number;
-    deathblowResFlat?: number;
+    healBonusPct?: number;
   };
   cleanse?: boolean;
   unlockedAtStart?: boolean;
@@ -161,12 +169,12 @@ export interface StatusBuff {
   turns: number;
   atkPct?: number;
   protFlat?: number;
-  dodgeFlat?: number;
-  accModFlat?: number;
-  critFlat?: number;
+  accFlat?: number;
+  critRateFlat?: number;
+  critDmgFlat?: number;
   speedFlat?: number;
   allResFlat?: number;
-  deathblowResFlat?: number;
+  healBonusPct?: number;
   taunt?: boolean;
   guardedByHeroId?: string;
 }
@@ -202,6 +210,12 @@ export interface RecruitCandidate {
   cost: number;
 }
 
+export interface ForgeShopOffer {
+  id: string;
+  item: EquipmentItem;
+  price: number;
+}
+
 export interface CombatUnit {
   id: string;
   sourceId: string;
@@ -214,19 +228,18 @@ export interface CombatUnit {
   hp: number;
   maxHp: number;
   shield: number;
-  dmgMin: number;
-  dmgMax: number;
   atk: number;
   prot: number;
-  dodge: number;
   speed: number;
-  accMod: number;
-  crit: number;
+  acc: number;
+  critRate: number;
+  critDmg: number;
+  fireDmgPct: number;
+  waterDmgPct: number;
+  healBonusPct: number;
   fireRes: number;
   waterRes: number;
-  moveRes: number;
-  baseDeathblowRes: number;
-  deathblowResPenalty: number;
+  deathblowResPenalty: number; // Fixed Death's Door base 65% decays per save in combat
   isDeathsDoor: boolean;
   isDead: boolean;
   ultimateGauge: number;
@@ -249,6 +262,7 @@ export interface MonsterSkillDef {
   critMod?: number;
   applyAura?: ElementAura;
   push?: number;
+  pushChance?: number;
   tauntTurns?: number;
   protFlat?: number;
 }
@@ -265,16 +279,14 @@ export interface MonsterDef {
   preferredRanks: number[];
   stats: {
     maxHp: number;
-    dmgMin: number;
-    dmgMax: number;
+    atk: number;
     prot: number;
-    dodge: number;
     speed: number;
-    accMod: number;
-    crit: number;
+    acc: number;
+    critRate: number;
+    critDmg: number;
     fireRes: number;
     waterRes: number;
-    moveRes: number;
   };
   expReward: number;
   goldReward: number;
@@ -361,6 +373,7 @@ export interface GameState {
   roster: Hero[];
   partyIds: string[];
   recruitBoard: RecruitCandidate[];
+  forgeShop: ForgeShopOffer[];
   stash: EquipmentItem[];
   activeRun: ActiveRunState | null;
   townNotice: string | null;

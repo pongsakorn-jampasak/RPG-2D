@@ -23,12 +23,14 @@ describe('4v4 Rank-Based Combat & Vaporize Elemental Combo', () => {
     expect(getVaporizeMultiplier('water', 'physical')).toEqual({ triggered: false, multiplier: 1.0 });
 
     const normalDmg = calculateDamage(40, 1.0, 10, 0, 1.0, 0, false);
-    const critDmg = calculateDamage(40, 1.0, 10, 0, 1.0, 0, true);
-    const vapDmg = calculateDamage(40, 1.0, 10, 0, 1.75, 0, false);
-    expect(critDmg).toBe(normalDmg * 2); // CRIT = 2.0x damage
+    const critDmg150 = calculateDamage(40, 1.0, 10, 0, 1.0, 0, true, 150);
+    const critDmg175 = calculateDamage(40, 1.0, 10, 0, 1.0, 0, true, 175);
+    const vapDmg = calculateDamage(40, 1.0, 10, 0, 1.75, 0, false, 150);
+    expect(critDmg150).toBe(Math.round(normalDmg * 1.5)); // Base CRIT DMG = 150%
+    expect(critDmg175).toBe(Math.round(normalDmg * 1.75)); // Scaled CRIT DMG = 175%
     expect(vapDmg).toBeGreaterThan(normalDmg);
     expect(calculateHitChance(90, 5, 15)).toBe(80);
-    expect(calculateHitChance(70, 0, 90)).toBe(5); // clamped floor 5%
+    expect(calculateHitChance(70, 0, 90)).toBe(10); // clamped floor 10%
     expect(calculateHitChance(100, 30, 0)).toBe(95); // clamped cap 95%
   });
 
@@ -81,7 +83,8 @@ describe('4v4 Rank-Based Combat & Vaporize Elemental Combo', () => {
     // Goblin's turn started right after Mage's action, firing burn tick #1 (2 -> 1 turn left) & refreshing Fire aura
     expect(goblinAfterWall.burn?.turns).toBe(1);
     expect(combat.logs.some((l) => l.includes('โดนเผาจากกำแพงไฟ'))).toBe(true);
-    expect(combat.heroes.find((h) => h.id === mageUnit.id)!.ultimateGauge).toBe(20);
+    // At least 20% (20 Fire Wall, +10 if CRIT)
+    expect(combat.heroes.find((h) => h.id === mageUnit.id)!.ultimateGauge).toBeGreaterThanOrEqual(20);
 
     // Preview Water Ball on burning goblin -> expects Vaporize 1.75x!
     const preview = previewSkillOnTarget(
@@ -164,17 +167,17 @@ describe('4v4 Rank-Based Combat & Vaporize Elemental Combo', () => {
     combat = { ...combat, turnOrder: [uTank.id, uArcher.id], activeUnitIndex: 0 };
     combat = applySkillAction(combat, uTank.id, 'provoke', uTank.id, { rng });
 
-    // Verify LV.3 Provoke granted scaled +34% PROT & 3 turns & CD 1 (stored as 2 before next turn tick)
+    // Verify LV.3 Provoke granted scaled +36% PROT & 3 turns & CD 1 (stored as 2 before next turn tick)
     const tauntingTank = combat.heroes.find((h) => h.id === uTank.id)!;
-    expect(tauntingTank.buffs.some((b) => b.taunt && b.protFlat === 34 && b.turns === 3)).toBe(true);
+    expect(tauntingTank.buffs.some((b) => b.taunt && b.protFlat === 36 && b.turns === 3)).toBe(true);
     expect(tauntingTank.cooldowns['provoke']).toBe(2);
 
-    // Force Tank to Rank 1 with 0 dodge, Archer high acc -> Archer MUST hit Tank, NOT Mage!
+    // Force Tank low speed/dodge, Archer high acc -> Archer MUST hit Tank, NOT Mage!
     const mageHpBefore = uMage.hp;
     combat = {
       ...combat,
-      heroes: combat.heroes.map((h) => (h.id === uTank.id ? { ...h, dodge: 0 } : h)),
-      enemies: combat.enemies.map((e) => (e.id === uArcher.id ? { ...e, accMod: 80 } : e)),
+      heroes: combat.heroes.map((h) => (h.id === uTank.id ? { ...h, speed: 1 } : h)),
+      enemies: combat.enemies.map((e) => (e.id === uArcher.id ? { ...e, acc: 80 } : e)),
       turnOrder: [uArcher.id, uTank.id],
       activeUnitIndex: 0,
     };
