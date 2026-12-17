@@ -1,0 +1,980 @@
+{
+  "01-tank": [
+    {
+      "name": "shield-bash",
+      "label": "กระแทกโล่ (Shield Bash)",
+      "sourceEffect": "impacts/blunt-hit",
+      "file": "shield-bash.png",
+      "atlas": "shield-bash.json",
+      "frameWidth": 128,
+      "frameHeight": 88,
+      "frames": 19,
+      "columns": 4,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        64,
+        72
+      ],
+      "sheetSize": {
+        "w": 512,
+        "h": 440
+      }
+    },
+    {
+      "name": "guard-ally",
+      "label": "โล่คุ้มครอง (Guard Ally)",
+      "sourceEffect": "impacts/shield-block",
+      "file": "guard-ally.png",
+      "atlas": "guard-ally.json",
+      "frameWidth": 148,
+      "frameHeight": 104,
+      "frames": 23,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        40,
+        88
+      ],
+      "sheetSize": {
+        "w": 740,
+        "h": 520
+      }
+    },
+    {
+      "name": "bastion-riposte",
+      "label": "ตั้งโล่สวนกลับ (Riposte)",
+      "sourceEffect": "impacts/parry",
+      "file": "bastion-riposte.png",
+      "atlas": "bastion-riposte.json",
+      "frameWidth": 200,
+      "frameHeight": 112,
+      "frames": 25,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        100,
+        96
+      ],
+      "sheetSize": {
+        "w": 800,
+        "h": 784
+      }
+    },
+    {
+      "name": "tidal-slam",
+      "label": "คลื่นโล่วารี (Tidal Slam)",
+      "sourceEffect": "water/wave-crash",
+      "file": "tidal-slam.png",
+      "atlas": "tidal-slam.json",
+      "frameWidth": 224,
+      "frameHeight": 104,
+      "frames": 65,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        112,
+        86
+      ],
+      "sheetSize": {
+        "w": 1344,
+        "h": 1144
+      }
+    },
+    {
+      "name": "frost-bulwark",
+      "label": "กำแพงโล่น้ำแข็ง (Frost Bulwark)",
+      "sourceEffect": "ice/frost-nova",
+      "file": "frost-bulwark.png",
+      "atlas": "frost-bulwark.json",
+      "frameWidth": 288,
+      "frameHeight": 192,
+      "frames": 69,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        144,
+        150
+      ],
+      "sheetSize": {
+        "w": 2016,
+        "h": 1920
+      }
+    },
+    {
+      "name": "seismic-slam",
+      "label": "แผ่นดินสะเทือน (Seismic Slam)",
+      "sourceEffect": "impacts/ground-slam",
+      "file": "seismic-slam.png",
+      "atlas": "seismic-slam.json",
+      "frameWidth": 288,
+      "frameHeight": 208,
+      "frames": 65,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        144,
+        164
+      ],
+      "sheetSize": {
+        "w": 2016,
+        "h": 2080
+      }
+    },
+    {
+      "name": "hellfire-rampart",
+      "label": "ป้อมปราการนรก (Hellfire Rampart)",
+      "sourceEffect": "fire/fire-ring",
+      "file": "hellfire-rampart.png",
+      "atlas": "hellfire-rampart.json",
+      "frameWidth": 224,
+      "frameHeight": 128,
+      "frames": 79,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        112,
+        92
+      ],
+      "sheetSize": {
+        "w": 1568,
+        "h": 1536
+      }
+    }
+  ],
+  "02-swordsman": [
+    {
+      "name": "heroic-slash",
+      "label": "ฟันพิชิต (Heroic Slash)",
+      "sourceEffect": "melee/sword-slash",
+      "file": "heroic-slash.png",
+      "atlas": "heroic-slash.json",
+      "frameWidth": 136,
+      "frameHeight": 104,
+      "frames": 19,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        44,
+        92
+      ],
+      "sheetSize": {
+        "w": 544,
+        "h": 520
+      }
+    },
+    {
+      "name": "lunge-strike",
+      "label": "พุ่งทะลวง (Lunge Strike)",
+      "sourceEffect": "melee/thrust",
+      "file": "lunge-strike.png",
+      "atlas": "lunge-strike.json",
+      "frameWidth": 196,
+      "frameHeight": 76,
+      "frames": 19,
+      "columns": 3,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        34,
+        62
+      ],
+      "sheetSize": {
+        "w": 588,
+        "h": 532
+      }
+    },
+    {
+      "name": "feint-retreat",
+      "label": "ฟันถอยตั้งหลัก (Feint Retreat)",
+      "sourceEffect": "melee/double-slash",
+      "file": "feint-retreat.png",
+      "atlas": "feint-retreat.json",
+      "frameWidth": 164,
+      "frameHeight": 108,
+      "frames": 20,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        44,
+        92
+      ],
+      "sheetSize": {
+        "w": 656,
+        "h": 540
+      }
+    },
+    {
+      "name": "flame-charge",
+      "label": "ดาบเพลิงพุ่งชน (Flame Charge)",
+      "sourceEffect": "melee/heavy-cleave",
+      "file": "flame-charge.png",
+      "atlas": "flame-charge.json",
+      "frameWidth": 208,
+      "frameHeight": 116,
+      "frames": 39,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        68,
+        96
+      ],
+      "sheetSize": {
+        "w": 1040,
+        "h": 928
+      }
+    },
+    {
+      "name": "thunder-cleave",
+      "label": "คมดาบอัสนี (Thunder Cleave)",
+      "sourceEffect": "lightning/thunderclap",
+      "file": "thunder-cleave.png",
+      "atlas": "thunder-cleave.json",
+      "frameWidth": 288,
+      "frameHeight": 156,
+      "frames": 39,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        144,
+        124
+      ],
+      "sheetSize": {
+        "w": 1440,
+        "h": 1248
+      }
+    },
+    {
+      "name": "dawnbreaker",
+      "label": "คมดาบแห่งรุ่งอรุณ (Dawnbreaker)",
+      "sourceEffect": "fire/flame-pillar",
+      "file": "dawnbreaker.png",
+      "atlas": "dawnbreaker.json",
+      "frameWidth": 184,
+      "frameHeight": 256,
+      "frames": 91,
+      "columns": 12,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        92,
+        232
+      ],
+      "sheetSize": {
+        "w": 2208,
+        "h": 2048
+      }
+    },
+    {
+      "name": "crimson-sever",
+      "label": "ฟันสะบั้นชีพจร (Crimson Sever)",
+      "sourceEffect": "melee/scythe-reap",
+      "file": "crimson-sever.png",
+      "atlas": "crimson-sever.json",
+      "frameWidth": 184,
+      "frameHeight": 116,
+      "frames": 43,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        84,
+        98
+      ],
+      "sheetSize": {
+        "w": 1104,
+        "h": 928
+      }
+    }
+  ],
+  "03-mage": [
+    {
+      "name": "arcane-bolt",
+      "label": "ศรเวทแกนกลาง (Arcane Bolt)",
+      "sourceEffect": "arcane/arcane-missiles",
+      "file": "arcane-bolt.png",
+      "atlas": "arcane-bolt.json",
+      "frameWidth": 240,
+      "frameHeight": 116,
+      "frames": 36,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        26,
+        88
+      ],
+      "sheetSize": {
+        "w": 1200,
+        "h": 928
+      }
+    },
+    {
+      "name": "fire-bolt",
+      "label": "บอลไฟ / ศรเพลิง (Fire Bolt)",
+      "sourceEffect": "fire/fireball",
+      "file": "fire-bolt.png",
+      "atlas": "fire-bolt.json",
+      "frameWidth": 136,
+      "frameHeight": 56,
+      "frames": 29,
+      "columns": 4,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        112,
+        28
+      ],
+      "sheetSize": {
+        "w": 544,
+        "h": 448
+      }
+    },
+    {
+      "name": "fire-wall",
+      "label": "กำแพงไฟ (Fire Wall)",
+      "sourceEffect": "fire/flame-pillar",
+      "file": "fire-wall.png",
+      "atlas": "fire-wall.json",
+      "frameWidth": 184,
+      "frameHeight": 256,
+      "frames": 91,
+      "columns": 12,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        92,
+        232
+      ],
+      "sheetSize": {
+        "w": 2208,
+        "h": 2048
+      }
+    },
+    {
+      "name": "water-ball",
+      "label": "บอลน้ำ (Water Ball)",
+      "sourceEffect": "water/water-orb",
+      "file": "water-ball.png",
+      "atlas": "water-ball.json",
+      "frameWidth": 100,
+      "frameHeight": 108,
+      "frames": 60,
+      "columns": 9,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        50,
+        100
+      ],
+      "sheetSize": {
+        "w": 900,
+        "h": 756
+      }
+    },
+    {
+      "name": "ice-lance",
+      "label": "หอกน้ำแข็งทะลวง (Ice Lance)",
+      "sourceEffect": "ice/ice-lance",
+      "file": "ice-lance.png",
+      "atlas": "ice-lance.json",
+      "frameWidth": 176,
+      "frameHeight": 64,
+      "frames": 19,
+      "columns": 3,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        146,
+        32
+      ],
+      "sheetSize": {
+        "w": 528,
+        "h": 448
+      }
+    },
+    {
+      "name": "chain-lightning",
+      "label": "โซ่สายฟ้า (Chain Lightning)",
+      "sourceEffect": "lightning/chain-lightning",
+      "file": "chain-lightning.png",
+      "atlas": "chain-lightning.json",
+      "frameWidth": 248,
+      "frameHeight": 104,
+      "frames": 41,
+      "columns": 5,
+      "fps": 22,
+      "loop": false,
+      "pivot": [
+        40,
+        82
+      ],
+      "sheetSize": {
+        "w": 1240,
+        "h": 936
+      }
+    },
+    {
+      "name": "elemental-catalyst",
+      "label": "วงเวทแพร่ธาตุ (Elemental Catalyst)",
+      "sourceEffect": "arcane/magic-circle-cast",
+      "file": "elemental-catalyst.png",
+      "atlas": "elemental-catalyst.json",
+      "frameWidth": 200,
+      "frameHeight": 220,
+      "frames": 71,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        100,
+        192
+      ],
+      "sheetSize": {
+        "w": 1800,
+        "h": 1760
+      }
+    },
+    {
+      "name": "pyroclasm",
+      "label": "พายุเพลิงระเหย (Pyroclasm)",
+      "sourceEffect": "fire/meteor",
+      "file": "pyroclasm.png",
+      "atlas": "pyroclasm.json",
+      "frameWidth": 272,
+      "frameHeight": 232,
+      "frames": 91,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        150,
+        208
+      ],
+      "sheetSize": {
+        "w": 2448,
+        "h": 2552
+      }
+    },
+    {
+      "name": "blizzard-cataclysm",
+      "label": "มหาพายุหิมะ (Blizzard Cataclysm)",
+      "sourceEffect": "ice/blizzard-vortex",
+      "file": "blizzard-cataclysm.png",
+      "atlas": "blizzard-cataclysm.json",
+      "frameWidth": 128,
+      "frameHeight": 116,
+      "frames": 40,
+      "columns": 7,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        64,
+        102
+      ],
+      "sheetSize": {
+        "w": 896,
+        "h": 696
+      }
+    }
+  ],
+  "04-cleric": [
+    {
+      "name": "purifying-stream",
+      "label": "สายน้ำชำระล้าง (Purifying Stream)",
+      "sourceEffect": "water/water-jet",
+      "file": "purifying-stream.png",
+      "atlas": "purifying-stream.json",
+      "frameWidth": 188,
+      "frameHeight": 80,
+      "frames": 24,
+      "columns": 4,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        14,
+        32
+      ],
+      "sheetSize": {
+        "w": 752,
+        "h": 480
+      }
+    },
+    {
+      "name": "healing-tide",
+      "label": "พรแห่งวารี (Healing Tide)",
+      "sourceEffect": "holy/heal",
+      "file": "healing-tide.png",
+      "atlas": "healing-tide.json",
+      "frameWidth": 80,
+      "frameHeight": 104,
+      "frames": 39,
+      "columns": 8,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        40,
+        92
+      ],
+      "sheetSize": {
+        "w": 640,
+        "h": 520
+      }
+    },
+    {
+      "name": "sanctuary-spring",
+      "label": "น้ำพุฟื้นฟูหมู่ (Sanctuary Spring)",
+      "sourceEffect": "holy/heal-aoe",
+      "file": "sanctuary-spring.png",
+      "atlas": "sanctuary-spring.json",
+      "frameWidth": 256,
+      "frameHeight": 136,
+      "frames": 59,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        128,
+        104
+      ],
+      "sheetSize": {
+        "w": 1536,
+        "h": 1360
+      }
+    },
+    {
+      "name": "blessing-of-haste",
+      "label": "คำอวยพรเร่งจังหวะ (Blessing of Haste)",
+      "sourceEffect": "holy/blessing",
+      "file": "blessing-of-haste.png",
+      "atlas": "blessing-of-haste.json",
+      "frameWidth": 80,
+      "frameHeight": 128,
+      "frames": 60,
+      "columns": 10,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        40,
+        108
+      ],
+      "sheetSize": {
+        "w": 800,
+        "h": 768
+      }
+    },
+    {
+      "name": "elemental-ward",
+      "label": "ม่านต้านธาตุหมู่ (Elemental Ward)",
+      "sourceEffect": "holy/divine-shield",
+      "file": "elemental-ward.png",
+      "atlas": "elemental-ward.json",
+      "frameWidth": 88,
+      "frameHeight": 84,
+      "frames": 48,
+      "columns": 7,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        44,
+        68
+      ],
+      "sheetSize": {
+        "w": 616,
+        "h": 588
+      }
+    },
+    {
+      "name": "judgment-bolt",
+      "label": "อัสนีพิพากษา (Judgment Bolt)",
+      "sourceEffect": "lightning/lightning-strike",
+      "file": "judgment-bolt.png",
+      "atlas": "judgment-bolt.json",
+      "frameWidth": 240,
+      "frameHeight": 264,
+      "frames": 61,
+      "columns": 9,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        120,
+        228
+      ],
+      "sheetSize": {
+        "w": 2160,
+        "h": 1848
+      }
+    },
+    {
+      "name": "divine-miracle",
+      "label": "ปาฏิหาริย์แห่งแสง (Divine Miracle)",
+      "sourceEffect": "holy/resurrection",
+      "file": "divine-miracle.png",
+      "atlas": "divine-miracle.json",
+      "frameWidth": 192,
+      "frameHeight": 160,
+      "frames": 87,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        96,
+        140
+      ],
+      "sheetSize": {
+        "w": 1728,
+        "h": 1600
+      }
+    },
+    {
+      "name": "solar-judgment",
+      "label": "หอกสุริยะลงทัณฑ์ (Solar Judgment)",
+      "sourceEffect": "holy/smite",
+      "file": "solar-judgment.png",
+      "atlas": "solar-judgment.json",
+      "frameWidth": 224,
+      "frameHeight": 176,
+      "frames": 57,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        112,
+        148
+      ],
+      "sheetSize": {
+        "w": 1568,
+        "h": 1584
+      }
+    }
+  ],
+  "05-archer": [
+    {
+      "name": "precision-shot",
+      "label": "ศรเจาะจุดตาย (Precision Shot)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "precision-shot.png",
+      "atlas": "precision-shot.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "frost-arrow",
+      "label": "ศรน้ำแข็งตรึงร่าง (Frost Arrow)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "frost-arrow.png",
+      "atlas": "frost-arrow.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "explosive-arrow",
+      "label": "ศรเพลิงระเบิด (Explosive Arrow)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "explosive-arrow.png",
+      "atlas": "explosive-arrow.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "deadeye-snipe",
+      "label": "เล็งยิงปลิดวิญญาณ (Deadeye Snipe)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "deadeye-snipe.png",
+      "atlas": "deadeye-snipe.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "arrow-explosion",
+      "label": "แรงระเบิดศรเพลิง (Arrow Blast)",
+      "sourceEffect": "explosions/small-explosion",
+      "file": "arrow-explosion.png",
+      "atlas": "arrow-explosion.json",
+      "frameWidth": 300,
+      "frameHeight": 240,
+      "frames": 98,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        150,
+        196
+      ],
+      "sheetSize": {
+        "w": 2700,
+        "h": 2640
+      }
+    },
+    {
+      "name": "hunters-mark",
+      "label": "ล็อกเป้าสังหาร (Hunter's Mark)",
+      "sourceEffect": "impacts/crit-hit",
+      "file": "hunters-mark.png",
+      "atlas": "hunters-mark.json",
+      "frameWidth": 216,
+      "frameHeight": 136,
+      "frames": 23,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        84,
+        106
+      ],
+      "sheetSize": {
+        "w": 864,
+        "h": 816
+      }
+    },
+    {
+      "name": "snare-trap",
+      "label": "วางกับดัก (Snare Trap)",
+      "sourceEffect": "nature/root-snare",
+      "file": "snare-trap.png",
+      "atlas": "snare-trap.json",
+      "frameWidth": 128,
+      "frameHeight": 96,
+      "frames": 55,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        64,
+        78
+      ],
+      "sheetSize": {
+        "w": 896,
+        "h": 768
+      }
+    },
+    {
+      "name": "storm-volley",
+      "label": "ห่าฝนศรสายฟ้า (Storm Volley)",
+      "sourceEffect": "arcane/star-fall",
+      "file": "storm-volley.png",
+      "atlas": "storm-volley.json",
+      "frameWidth": 232,
+      "frameHeight": 172,
+      "frames": 51,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        124,
+        150
+      ],
+      "sheetSize": {
+        "w": 1624,
+        "h": 1376
+      }
+    }
+  ],
+  "06-rogue": [
+    {
+      "name": "twin-daggers",
+      "label": "มีดคู่ฉับไว (Twin Daggers)",
+      "sourceEffect": "melee/dagger-flurry",
+      "file": "twin-daggers.png",
+      "atlas": "twin-daggers.json",
+      "frameWidth": 148,
+      "frameHeight": 104,
+      "frames": 24,
+      "columns": 5,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        36,
+        86
+      ],
+      "sheetSize": {
+        "w": 740,
+        "h": 520
+      }
+    },
+    {
+      "name": "smoke-veil",
+      "label": "ระเบิดหมอกพรางตา (Smoke Veil)",
+      "sourceEffect": "explosions/smoke-bomb",
+      "file": "smoke-veil.png",
+      "atlas": "smoke-veil.json",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 91,
+      "columns": 8,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        130,
+        156
+      ],
+      "sheetSize": {
+        "w": 2080,
+        "h": 2112
+      }
+    },
+    {
+      "name": "shadow-ambush",
+      "label": "คมมีดทะลวงหลัง (Shadow Ambush)",
+      "sourceEffect": "shadow/dark-explosion",
+      "file": "shadow-ambush.png",
+      "atlas": "shadow-ambush.json",
+      "frameWidth": 280,
+      "frameHeight": 248,
+      "frames": 69,
+      "columns": 8,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        140,
+        206
+      ],
+      "sheetSize": {
+        "w": 2240,
+        "h": 2232
+      }
+    },
+    {
+      "name": "volt-ambush",
+      "label": "มีดอาบสายฟ้า (Volt Ambush)",
+      "sourceEffect": "lightning/zap-hit",
+      "file": "volt-ambush.png",
+      "atlas": "volt-ambush.json",
+      "frameWidth": 144,
+      "frameHeight": 112,
+      "frames": 23,
+      "columns": 5,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        76,
+        56
+      ],
+      "sheetSize": {
+        "w": 720,
+        "h": 560
+      }
+    },
+    {
+      "name": "rime-backstab",
+      "label": "มีดน้ำแข็งลอบสังหาร (Rime Backstab)",
+      "sourceEffect": "ice/ice-spikes",
+      "file": "rime-backstab.png",
+      "atlas": "rime-backstab.json",
+      "frameWidth": 264,
+      "frameHeight": 112,
+      "frames": 61,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        24,
+        96
+      ],
+      "sheetSize": {
+        "w": 1584,
+        "h": 1232
+      }
+    },
+    {
+      "name": "venom-rupture",
+      "label": "ระเบิดสารพิษ (Venom Rupture)",
+      "sourceEffect": "nature/acid-splash",
+      "file": "venom-rupture.png",
+      "atlas": "venom-rupture.json",
+      "frameWidth": 184,
+      "frameHeight": 116,
+      "frames": 57,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        92,
+        100
+      ],
+      "sheetSize": {
+        "w": 1104,
+        "h": 1160
+      }
+    },
+    {
+      "name": "plague-deluge",
+      "label": "ฝนพิษกลืนวิญญาณ (Plague Deluge)",
+      "sourceEffect": "nature/poison-cloud",
+      "file": "plague-deluge.png",
+      "atlas": "plague-deluge.json",
+      "frameWidth": 256,
+      "frameHeight": 100,
+      "frames": 72,
+      "columns": 6,
+      "fps": 18,
+      "loop": true,
+      "pivot": [
+        128,
+        86
+      ],
+      "sheetSize": {
+        "w": 1536,
+        "h": 1200
+      }
+    }
+  ]
+}

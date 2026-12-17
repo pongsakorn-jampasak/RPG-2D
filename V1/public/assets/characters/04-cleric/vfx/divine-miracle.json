@@ -1,0 +1,2151 @@
+{
+  "frames": [
+    {
+      "filename": "divine-miracle 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 1",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 2",
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 3",
+      "frame": {
+        "x": 576,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 4",
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 5",
+      "frame": {
+        "x": 960,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 6",
+      "frame": {
+        "x": 1152,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 7",
+      "frame": {
+        "x": 1344,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 8",
+      "frame": {
+        "x": 1536,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 9",
+      "frame": {
+        "x": 0,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 10",
+      "frame": {
+        "x": 192,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 11",
+      "frame": {
+        "x": 384,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 12",
+      "frame": {
+        "x": 576,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 13",
+      "frame": {
+        "x": 768,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 14",
+      "frame": {
+        "x": 960,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 15",
+      "frame": {
+        "x": 1152,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 16",
+      "frame": {
+        "x": 1344,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 17",
+      "frame": {
+        "x": 1536,
+        "y": 160,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 18",
+      "frame": {
+        "x": 0,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 19",
+      "frame": {
+        "x": 192,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 20",
+      "frame": {
+        "x": 384,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 21",
+      "frame": {
+        "x": 576,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 22",
+      "frame": {
+        "x": 768,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 23",
+      "frame": {
+        "x": 960,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 24",
+      "frame": {
+        "x": 1152,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 25",
+      "frame": {
+        "x": 1344,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 26",
+      "frame": {
+        "x": 1536,
+        "y": 320,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 27",
+      "frame": {
+        "x": 0,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 28",
+      "frame": {
+        "x": 192,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 29",
+      "frame": {
+        "x": 384,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 30",
+      "frame": {
+        "x": 576,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 31",
+      "frame": {
+        "x": 768,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 32",
+      "frame": {
+        "x": 960,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 33",
+      "frame": {
+        "x": 1152,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 34",
+      "frame": {
+        "x": 1344,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 35",
+      "frame": {
+        "x": 1536,
+        "y": 480,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 36",
+      "frame": {
+        "x": 0,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 37",
+      "frame": {
+        "x": 192,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 38",
+      "frame": {
+        "x": 384,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 39",
+      "frame": {
+        "x": 576,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 40",
+      "frame": {
+        "x": 768,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 41",
+      "frame": {
+        "x": 960,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 42",
+      "frame": {
+        "x": 1152,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 43",
+      "frame": {
+        "x": 1344,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 44",
+      "frame": {
+        "x": 1536,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 45",
+      "frame": {
+        "x": 0,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 46",
+      "frame": {
+        "x": 192,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 47",
+      "frame": {
+        "x": 384,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 48",
+      "frame": {
+        "x": 576,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 49",
+      "frame": {
+        "x": 768,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 50",
+      "frame": {
+        "x": 960,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 51",
+      "frame": {
+        "x": 1152,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 52",
+      "frame": {
+        "x": 1344,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 53",
+      "frame": {
+        "x": 1536,
+        "y": 800,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 54",
+      "frame": {
+        "x": 0,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 55",
+      "frame": {
+        "x": 192,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 56",
+      "frame": {
+        "x": 384,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 57",
+      "frame": {
+        "x": 576,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 58",
+      "frame": {
+        "x": 768,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 59",
+      "frame": {
+        "x": 960,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 60",
+      "frame": {
+        "x": 1152,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 61",
+      "frame": {
+        "x": 1344,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 62",
+      "frame": {
+        "x": 1536,
+        "y": 960,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 63",
+      "frame": {
+        "x": 0,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 64",
+      "frame": {
+        "x": 192,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 65",
+      "frame": {
+        "x": 384,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 66",
+      "frame": {
+        "x": 576,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 67",
+      "frame": {
+        "x": 768,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 68",
+      "frame": {
+        "x": 960,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 69",
+      "frame": {
+        "x": 1152,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 70",
+      "frame": {
+        "x": 1344,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 71",
+      "frame": {
+        "x": 1536,
+        "y": 1120,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 72",
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 73",
+      "frame": {
+        "x": 192,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 74",
+      "frame": {
+        "x": 384,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 75",
+      "frame": {
+        "x": 576,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 76",
+      "frame": {
+        "x": 768,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 77",
+      "frame": {
+        "x": 960,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 78",
+      "frame": {
+        "x": 1152,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 79",
+      "frame": {
+        "x": 1344,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 80",
+      "frame": {
+        "x": 1536,
+        "y": 1280,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 81",
+      "frame": {
+        "x": 0,
+        "y": 1440,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 82",
+      "frame": {
+        "x": 192,
+        "y": 1440,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 83",
+      "frame": {
+        "x": 384,
+        "y": 1440,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 84",
+      "frame": {
+        "x": 576,
+        "y": 1440,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 85",
+      "frame": {
+        "x": 768,
+        "y": 1440,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    },
+    {
+      "filename": "divine-miracle 86",
+      "frame": {
+        "x": 960,
+        "y": 1440,
+        "w": 192,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 160
+      },
+      "duration": 56
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "divine-miracle.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1728,
+      "h": 1600
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "divine-miracle",
+        "from": 0,
+        "to": 86,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "holy/resurrection",
+      "name": "Resurrection",
+      "fps": 18,
+      "loop": false,
+      "frames": 87,
+      "frameSize": [
+        192,
+        160
+      ],
+      "pivot": [
+        96,
+        140
+      ],
+      "columns": 9,
+      "act": {
+        "windup": 0,
+        "recovery": 0,
+        "onBody": true,
+        "targets": [],
+        "hits": [],
+        "poses": [
+          {
+            "t": 0,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.9,
+              "crouch": 8,
+              "lean": 6,
+              "hy": 2,
+              "fx": -4,
+              "fy": -10,
+              "bx": 9,
+              "by": -10,
+              "ffx": 8,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 0.5,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.9,
+              "crouch": 8,
+              "lean": 6,
+              "hy": 2,
+              "fx": -4,
+              "fy": -10,
+              "bx": 9,
+              "by": -10,
+              "ffx": 8,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 0.85,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.9,
+              "crouch": 6,
+              "lean": 4,
+              "hy": 1,
+              "fx": -4,
+              "fy": -10,
+              "bx": 9,
+              "by": -10,
+              "ffx": 8,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 1.15,
+            "how": "smooth",
+            "pose": {
+              "turn": 1,
+              "crouch": 2,
+              "fx": -8,
+              "fy": -17,
+              "bx": 9,
+              "by": -17
+            }
+          },
+          {
+            "t": 1.5,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": -1,
+              "fx": -15,
+              "fy": -33,
+              "bx": 16,
+              "by": -33,
+              "hy": -1,
+              "ffx": -3,
+              "ffy": -5,
+              "fbx": 4,
+              "fby": -5,
+              "y": -2
+            }
+          },
+          {
+            "t": 1.95,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": -1,
+              "fx": -15,
+              "fy": -33,
+              "bx": 16,
+              "by": -33,
+              "hy": -1,
+              "ffx": -3,
+              "ffy": -5,
+              "fbx": 4,
+              "fby": -5,
+              "y": -3
+            }
+          },
+          {
+            "t": 2.1,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": 1,
+              "fx": -15,
+              "fy": -37,
+              "bx": 16,
+              "by": -37,
+              "hy": -1,
+              "ffx": -3,
+              "ffy": -5,
+              "fbx": 4,
+              "fby": -5,
+              "y": -2
+            }
+          },
+          {
+            "t": 2.3,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": -1,
+              "fx": -15,
+              "fy": -38,
+              "bx": 16,
+              "by": -38,
+              "hy": -1,
+              "ffx": -3,
+              "ffy": -5,
+              "fbx": 4,
+              "fby": -5,
+              "y": -9
+            }
+          },
+          {
+            "t": 2.95,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": -1,
+              "fx": -15,
+              "fy": -33,
+              "bx": 16,
+              "by": -33,
+              "hy": -1,
+              "ffx": -3,
+              "ffy": -5,
+              "fbx": 4,
+              "fby": -5,
+              "y": -6
+            }
+          },
+          {
+            "t": 3.8,
+            "how": "smooth",
+            "pose": {
+              "turn": 1,
+              "y": 0,
+              "crouch": 2,
+              "fx": -8,
+              "fy": -17,
+              "bx": 9,
+              "by": -17
+            }
+          },
+          {
+            "t": 4.3,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 4.8,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          }
+        ]
+      }
+    }
+  }
+}

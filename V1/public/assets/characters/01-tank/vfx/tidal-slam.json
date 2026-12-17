@@ -1,0 +1,1469 @@
+{
+  "frames": [
+    {
+      "filename": "tidal-slam 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 1",
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 2",
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 3",
+      "frame": {
+        "x": 672,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 4",
+      "frame": {
+        "x": 896,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 5",
+      "frame": {
+        "x": 1120,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 6",
+      "frame": {
+        "x": 0,
+        "y": 104,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 7",
+      "frame": {
+        "x": 224,
+        "y": 104,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 8",
+      "frame": {
+        "x": 448,
+        "y": 104,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 9",
+      "frame": {
+        "x": 672,
+        "y": 104,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 10",
+      "frame": {
+        "x": 896,
+        "y": 104,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 11",
+      "frame": {
+        "x": 1120,
+        "y": 104,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 12",
+      "frame": {
+        "x": 0,
+        "y": 208,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 13",
+      "frame": {
+        "x": 224,
+        "y": 208,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 14",
+      "frame": {
+        "x": 448,
+        "y": 208,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 15",
+      "frame": {
+        "x": 672,
+        "y": 208,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 16",
+      "frame": {
+        "x": 896,
+        "y": 208,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 17",
+      "frame": {
+        "x": 1120,
+        "y": 208,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 18",
+      "frame": {
+        "x": 0,
+        "y": 312,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 19",
+      "frame": {
+        "x": 224,
+        "y": 312,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 20",
+      "frame": {
+        "x": 448,
+        "y": 312,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 21",
+      "frame": {
+        "x": 672,
+        "y": 312,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 22",
+      "frame": {
+        "x": 896,
+        "y": 312,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 23",
+      "frame": {
+        "x": 1120,
+        "y": 312,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 24",
+      "frame": {
+        "x": 0,
+        "y": 416,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 25",
+      "frame": {
+        "x": 224,
+        "y": 416,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 26",
+      "frame": {
+        "x": 448,
+        "y": 416,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 27",
+      "frame": {
+        "x": 672,
+        "y": 416,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 28",
+      "frame": {
+        "x": 896,
+        "y": 416,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 29",
+      "frame": {
+        "x": 1120,
+        "y": 416,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 30",
+      "frame": {
+        "x": 0,
+        "y": 520,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 31",
+      "frame": {
+        "x": 224,
+        "y": 520,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 32",
+      "frame": {
+        "x": 448,
+        "y": 520,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 33",
+      "frame": {
+        "x": 672,
+        "y": 520,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 34",
+      "frame": {
+        "x": 896,
+        "y": 520,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 35",
+      "frame": {
+        "x": 1120,
+        "y": 520,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 36",
+      "frame": {
+        "x": 0,
+        "y": 624,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 37",
+      "frame": {
+        "x": 224,
+        "y": 624,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 38",
+      "frame": {
+        "x": 448,
+        "y": 624,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 39",
+      "frame": {
+        "x": 672,
+        "y": 624,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 40",
+      "frame": {
+        "x": 896,
+        "y": 624,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 41",
+      "frame": {
+        "x": 1120,
+        "y": 624,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 42",
+      "frame": {
+        "x": 0,
+        "y": 728,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 43",
+      "frame": {
+        "x": 224,
+        "y": 728,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 44",
+      "frame": {
+        "x": 448,
+        "y": 728,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 45",
+      "frame": {
+        "x": 672,
+        "y": 728,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 46",
+      "frame": {
+        "x": 896,
+        "y": 728,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 47",
+      "frame": {
+        "x": 1120,
+        "y": 728,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 48",
+      "frame": {
+        "x": 0,
+        "y": 832,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 49",
+      "frame": {
+        "x": 224,
+        "y": 832,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 50",
+      "frame": {
+        "x": 448,
+        "y": 832,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 51",
+      "frame": {
+        "x": 672,
+        "y": 832,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 52",
+      "frame": {
+        "x": 896,
+        "y": 832,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 53",
+      "frame": {
+        "x": 1120,
+        "y": 832,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 54",
+      "frame": {
+        "x": 0,
+        "y": 936,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 55",
+      "frame": {
+        "x": 224,
+        "y": 936,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 56",
+      "frame": {
+        "x": 448,
+        "y": 936,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 57",
+      "frame": {
+        "x": 672,
+        "y": 936,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 58",
+      "frame": {
+        "x": 896,
+        "y": 936,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 59",
+      "frame": {
+        "x": 1120,
+        "y": 936,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 60",
+      "frame": {
+        "x": 0,
+        "y": 1040,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 61",
+      "frame": {
+        "x": 224,
+        "y": 1040,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 62",
+      "frame": {
+        "x": 448,
+        "y": 1040,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 63",
+      "frame": {
+        "x": 672,
+        "y": 1040,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    },
+    {
+      "filename": "tidal-slam 64",
+      "frame": {
+        "x": 896,
+        "y": 1040,
+        "w": 224,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 104
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "tidal-slam.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1344,
+      "h": 1144
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "tidal-slam",
+        "from": 0,
+        "to": 64,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "water/wave-crash",
+      "name": "Wave crash",
+      "fps": 20,
+      "loop": false,
+      "frames": 65,
+      "frameSize": [
+        224,
+        104
+      ],
+      "pivot": [
+        112,
+        86
+      ],
+      "columns": 6
+    }
+  }
+}

@@ -1,0 +1,1623 @@
+{
+  "frames": [
+    {
+      "filename": "plague-deluge 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 1",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 2",
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 3",
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 4",
+      "frame": {
+        "x": 1024,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 5",
+      "frame": {
+        "x": 1280,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 6",
+      "frame": {
+        "x": 0,
+        "y": 100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 7",
+      "frame": {
+        "x": 256,
+        "y": 100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 8",
+      "frame": {
+        "x": 512,
+        "y": 100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 9",
+      "frame": {
+        "x": 768,
+        "y": 100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 10",
+      "frame": {
+        "x": 1024,
+        "y": 100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 11",
+      "frame": {
+        "x": 1280,
+        "y": 100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 12",
+      "frame": {
+        "x": 0,
+        "y": 200,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 13",
+      "frame": {
+        "x": 256,
+        "y": 200,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 14",
+      "frame": {
+        "x": 512,
+        "y": 200,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 15",
+      "frame": {
+        "x": 768,
+        "y": 200,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 16",
+      "frame": {
+        "x": 1024,
+        "y": 200,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 17",
+      "frame": {
+        "x": 1280,
+        "y": 200,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 18",
+      "frame": {
+        "x": 0,
+        "y": 300,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 19",
+      "frame": {
+        "x": 256,
+        "y": 300,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 20",
+      "frame": {
+        "x": 512,
+        "y": 300,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 21",
+      "frame": {
+        "x": 768,
+        "y": 300,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 22",
+      "frame": {
+        "x": 1024,
+        "y": 300,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 23",
+      "frame": {
+        "x": 1280,
+        "y": 300,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 24",
+      "frame": {
+        "x": 0,
+        "y": 400,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 25",
+      "frame": {
+        "x": 256,
+        "y": 400,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 26",
+      "frame": {
+        "x": 512,
+        "y": 400,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 27",
+      "frame": {
+        "x": 768,
+        "y": 400,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 28",
+      "frame": {
+        "x": 1024,
+        "y": 400,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 29",
+      "frame": {
+        "x": 1280,
+        "y": 400,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 30",
+      "frame": {
+        "x": 0,
+        "y": 500,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 31",
+      "frame": {
+        "x": 256,
+        "y": 500,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 32",
+      "frame": {
+        "x": 512,
+        "y": 500,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 33",
+      "frame": {
+        "x": 768,
+        "y": 500,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 34",
+      "frame": {
+        "x": 1024,
+        "y": 500,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 35",
+      "frame": {
+        "x": 1280,
+        "y": 500,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 36",
+      "frame": {
+        "x": 0,
+        "y": 600,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 37",
+      "frame": {
+        "x": 256,
+        "y": 600,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 38",
+      "frame": {
+        "x": 512,
+        "y": 600,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 39",
+      "frame": {
+        "x": 768,
+        "y": 600,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 40",
+      "frame": {
+        "x": 1024,
+        "y": 600,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 41",
+      "frame": {
+        "x": 1280,
+        "y": 600,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 42",
+      "frame": {
+        "x": 0,
+        "y": 700,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 43",
+      "frame": {
+        "x": 256,
+        "y": 700,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 44",
+      "frame": {
+        "x": 512,
+        "y": 700,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 45",
+      "frame": {
+        "x": 768,
+        "y": 700,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 46",
+      "frame": {
+        "x": 1024,
+        "y": 700,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 47",
+      "frame": {
+        "x": 1280,
+        "y": 700,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 48",
+      "frame": {
+        "x": 0,
+        "y": 800,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 49",
+      "frame": {
+        "x": 256,
+        "y": 800,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 50",
+      "frame": {
+        "x": 512,
+        "y": 800,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 51",
+      "frame": {
+        "x": 768,
+        "y": 800,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 52",
+      "frame": {
+        "x": 1024,
+        "y": 800,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 53",
+      "frame": {
+        "x": 1280,
+        "y": 800,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 54",
+      "frame": {
+        "x": 0,
+        "y": 900,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 55",
+      "frame": {
+        "x": 256,
+        "y": 900,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 56",
+      "frame": {
+        "x": 512,
+        "y": 900,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 57",
+      "frame": {
+        "x": 768,
+        "y": 900,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 58",
+      "frame": {
+        "x": 1024,
+        "y": 900,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 59",
+      "frame": {
+        "x": 1280,
+        "y": 900,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 60",
+      "frame": {
+        "x": 0,
+        "y": 1000,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 61",
+      "frame": {
+        "x": 256,
+        "y": 1000,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 62",
+      "frame": {
+        "x": 512,
+        "y": 1000,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 63",
+      "frame": {
+        "x": 768,
+        "y": 1000,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 64",
+      "frame": {
+        "x": 1024,
+        "y": 1000,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 65",
+      "frame": {
+        "x": 1280,
+        "y": 1000,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 66",
+      "frame": {
+        "x": 0,
+        "y": 1100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 67",
+      "frame": {
+        "x": 256,
+        "y": 1100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 68",
+      "frame": {
+        "x": 512,
+        "y": 1100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 69",
+      "frame": {
+        "x": 768,
+        "y": 1100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 70",
+      "frame": {
+        "x": 1024,
+        "y": 1100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    },
+    {
+      "filename": "plague-deluge 71",
+      "frame": {
+        "x": 1280,
+        "y": 1100,
+        "w": 256,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 100
+      },
+      "duration": 56
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "plague-deluge.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1536,
+      "h": 1200
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "plague-deluge",
+        "from": 0,
+        "to": 71,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "nature/poison-cloud",
+      "name": "Poison cloud",
+      "fps": 18,
+      "loop": true,
+      "frames": 72,
+      "frameSize": [
+        256,
+        100
+      ],
+      "pivot": [
+        128,
+        86
+      ],
+      "columns": 6
+    }
+  }
+}

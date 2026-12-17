@@ -1,0 +1,173 @@
+{
+  "classId": "05-archer",
+  "vfx": [
+    {
+      "name": "precision-shot",
+      "label": "ศรเจาะจุดตาย (Precision Shot)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "precision-shot.png",
+      "atlas": "precision-shot.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "frost-arrow",
+      "label": "ศรน้ำแข็งตรึงร่าง (Frost Arrow)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "frost-arrow.png",
+      "atlas": "frost-arrow.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "explosive-arrow",
+      "label": "ศรเพลิงระเบิด (Explosive Arrow)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "explosive-arrow.png",
+      "atlas": "explosive-arrow.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "deadeye-snipe",
+      "label": "เล็งยิงปลิดวิญญาณ (Deadeye Snipe)",
+      "sourceEffect": "projectiles/arrow",
+      "file": "deadeye-snipe.png",
+      "atlas": "deadeye-snipe.json",
+      "frameWidth": 112,
+      "frameHeight": 32,
+      "frames": 14,
+      "columns": 2,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        92,
+        16
+      ],
+      "sheetSize": {
+        "w": 224,
+        "h": 224
+      }
+    },
+    {
+      "name": "arrow-explosion",
+      "label": "แรงระเบิดศรเพลิง (Arrow Blast)",
+      "sourceEffect": "explosions/small-explosion",
+      "file": "arrow-explosion.png",
+      "atlas": "arrow-explosion.json",
+      "frameWidth": 300,
+      "frameHeight": 240,
+      "frames": 98,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        150,
+        196
+      ],
+      "sheetSize": {
+        "w": 2700,
+        "h": 2640
+      }
+    },
+    {
+      "name": "hunters-mark",
+      "label": "ล็อกเป้าสังหาร (Hunter's Mark)",
+      "sourceEffect": "impacts/crit-hit",
+      "file": "hunters-mark.png",
+      "atlas": "hunters-mark.json",
+      "frameWidth": 216,
+      "frameHeight": 136,
+      "frames": 23,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        84,
+        106
+      ],
+      "sheetSize": {
+        "w": 864,
+        "h": 816
+      }
+    },
+    {
+      "name": "snare-trap",
+      "label": "วางกับดัก (Snare Trap)",
+      "sourceEffect": "nature/root-snare",
+      "file": "snare-trap.png",
+      "atlas": "snare-trap.json",
+      "frameWidth": 128,
+      "frameHeight": 96,
+      "frames": 55,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        64,
+        78
+      ],
+      "sheetSize": {
+        "w": 896,
+        "h": 768
+      }
+    },
+    {
+      "name": "storm-volley",
+      "label": "ห่าฝนศรสายฟ้า (Storm Volley)",
+      "sourceEffect": "arcane/star-fall",
+      "file": "storm-volley.png",
+      "atlas": "storm-volley.json",
+      "frameWidth": 232,
+      "frameHeight": 172,
+      "frames": 51,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        124,
+        150
+      ],
+      "sheetSize": {
+        "w": 1624,
+        "h": 1376
+      }
+    }
+  ]
+}

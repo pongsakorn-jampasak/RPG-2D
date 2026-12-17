@@ -1,0 +1,1161 @@
+{
+  "frames": [
+    {
+      "filename": "storm-volley 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 1",
+      "frame": {
+        "x": 232,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 2",
+      "frame": {
+        "x": 464,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 3",
+      "frame": {
+        "x": 696,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 4",
+      "frame": {
+        "x": 928,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 5",
+      "frame": {
+        "x": 1160,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 6",
+      "frame": {
+        "x": 1392,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 7",
+      "frame": {
+        "x": 0,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 8",
+      "frame": {
+        "x": 232,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 9",
+      "frame": {
+        "x": 464,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 10",
+      "frame": {
+        "x": 696,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 11",
+      "frame": {
+        "x": 928,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 12",
+      "frame": {
+        "x": 1160,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 13",
+      "frame": {
+        "x": 1392,
+        "y": 172,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 14",
+      "frame": {
+        "x": 0,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 15",
+      "frame": {
+        "x": 232,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 16",
+      "frame": {
+        "x": 464,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 17",
+      "frame": {
+        "x": 696,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 18",
+      "frame": {
+        "x": 928,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 19",
+      "frame": {
+        "x": 1160,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 20",
+      "frame": {
+        "x": 1392,
+        "y": 344,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 21",
+      "frame": {
+        "x": 0,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 22",
+      "frame": {
+        "x": 232,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 23",
+      "frame": {
+        "x": 464,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 24",
+      "frame": {
+        "x": 696,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 25",
+      "frame": {
+        "x": 928,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 26",
+      "frame": {
+        "x": 1160,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 27",
+      "frame": {
+        "x": 1392,
+        "y": 516,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 28",
+      "frame": {
+        "x": 0,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 29",
+      "frame": {
+        "x": 232,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 30",
+      "frame": {
+        "x": 464,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 31",
+      "frame": {
+        "x": 696,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 32",
+      "frame": {
+        "x": 928,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 33",
+      "frame": {
+        "x": 1160,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 34",
+      "frame": {
+        "x": 1392,
+        "y": 688,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 35",
+      "frame": {
+        "x": 0,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 36",
+      "frame": {
+        "x": 232,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 37",
+      "frame": {
+        "x": 464,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 38",
+      "frame": {
+        "x": 696,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 39",
+      "frame": {
+        "x": 928,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 40",
+      "frame": {
+        "x": 1160,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 41",
+      "frame": {
+        "x": 1392,
+        "y": 860,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 42",
+      "frame": {
+        "x": 0,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 43",
+      "frame": {
+        "x": 232,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 44",
+      "frame": {
+        "x": 464,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 45",
+      "frame": {
+        "x": 696,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 46",
+      "frame": {
+        "x": 928,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 47",
+      "frame": {
+        "x": 1160,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 48",
+      "frame": {
+        "x": 1392,
+        "y": 1032,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 49",
+      "frame": {
+        "x": 0,
+        "y": 1204,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    },
+    {
+      "filename": "storm-volley 50",
+      "frame": {
+        "x": 232,
+        "y": 1204,
+        "w": 232,
+        "h": 172
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 232,
+        "h": 172
+      },
+      "sourceSize": {
+        "w": 232,
+        "h": 172
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "storm-volley.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1624,
+      "h": 1376
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "storm-volley",
+        "from": 0,
+        "to": 50,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "arcane/star-fall",
+      "name": "Star fall",
+      "fps": 20,
+      "loop": false,
+      "frames": 51,
+      "frameSize": [
+        232,
+        172
+      ],
+      "pivot": [
+        124,
+        150
+      ],
+      "columns": 7
+    }
+  }
+}

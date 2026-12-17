@@ -1,0 +1,166 @@
+import type { ClassDef, ClassId } from '../types/game';
+
+export const CLASS_ORDER: ClassId[] = [
+  'tank',
+  'swordsman',
+  'mage',
+  'healer',
+  'archer',
+  'rogue',
+];
+
+export const BASE_HERO_SPEED = 10;
+export const BASE_HERO_CRIT_RATE = 5;
+export const BASE_HERO_CRIT_DMG = 150;
+
+export const CLASSES: Record<ClassId, ClassDef> = {
+  tank: {
+    id: 'tank',
+    name: 'แทงก์',
+    nameEn: 'Tank',
+    role: 'แนวหน้าคุ้มครอง (Guard), สวนกลับ (Riposte), ดึง/ผลักแถว & แปะน้ำ/น้ำแข็ง',
+    preferredRanks: [1, 2],
+    spriteFolder: '01-tank',
+    spriteBaseName: 'bastion',
+    baseStats: {
+      maxHp: 150,
+      atk: 18,
+      prot: 20,
+      speed: 8,
+      acc: 2,
+      critRate: 5,
+      critDmg: 150,
+    },
+    levelGrowth: {
+      hpPerOddLv: 16,
+      atkPerOddLv: 2,
+      protPer4Lv: 1,
+    },
+    accentColor: '#60a5fa',
+  },
+  swordsman: {
+    id: 'swordsman',
+    name: 'นักดาบ',
+    nameEn: 'Swordsman',
+    role: 'รำดาบสลับแถว (Rank Dance), ฟันตามเพื่อน (Chaser) & ไฟ/สายฟ้า/เลือดไหล',
+    preferredRanks: [1, 2],
+    spriteFolder: '02-swordsman',
+    spriteBaseName: 'blademaster',
+    baseStats: {
+      maxHp: 118,
+      atk: 26,
+      prot: 10,
+      speed: 11,
+      acc: 4,
+      critRate: 8,
+      critDmg: 150,
+    },
+    levelGrowth: {
+      hpPerOddLv: 12,
+      atkPerOddLv: 3,
+    },
+    accentColor: '#f87171',
+  },
+  mage: {
+    id: 'mage',
+    name: 'นักเวท',
+    nameEn: 'Mage',
+    role: 'ดาเมจหมู่ 4 ธาตุ (ไฟ/น้ำ/น้ำแข็ง/สายฟ้า) & แพร่ออร่าธาตุจุดชนวนคอมโบ',
+    preferredRanks: [2, 3, 4],
+    spriteFolder: '03-mage',
+    spriteBaseName: 'arcanist',
+    baseStats: {
+      maxHp: 84,
+      atk: 27,
+      prot: 4,
+      speed: 10,
+      acc: 5,
+      critRate: 5,
+      critDmg: 150,
+    },
+    levelGrowth: {
+      hpPerOddLv: 8,
+      atkPerOddLv: 3,
+    },
+    accentColor: '#fb923c',
+  },
+  healer: {
+    id: 'healer',
+    name: 'นักบวช',
+    nameEn: 'Cleric',
+    role: 'ฮีลกู้วิกฤต (Triage), ดึงเทิร์นเพื่อน (Turn Pull) & ซัพพอร์ตน้ำ/สายฟ้า/แสง',
+    preferredRanks: [3, 4],
+    spriteFolder: '04-cleric',
+    spriteBaseName: 'hierophant',
+    baseStats: {
+      maxHp: 106,
+      atk: 20,
+      prot: 8,
+      speed: 10,
+      acc: 4,
+      critRate: 5,
+      critDmg: 150,
+    },
+    levelGrowth: {
+      hpPerOddLv: 11,
+      atkPerOddLv: 2,
+      healBonusPerOddLv: 2,
+    },
+    accentColor: '#34d399',
+  },
+  archer: {
+    id: 'archer',
+    name: 'นักธนู',
+    nameEn: 'Archer',
+    role: 'ล็อกเป้า (Hunter\'s Mark), Over-Crit ทะลุ 100%, วางกับดัก Rank Trap & ศรธาตุ',
+    preferredRanks: [3, 4],
+    spriteFolder: '05-archer',
+    spriteBaseName: 'ranger',
+    baseStats: {
+      maxHp: 94,
+      atk: 24,
+      prot: 5,
+      speed: 12,
+      acc: 8,
+      critRate: 12,
+      critDmg: 165,
+    },
+    levelGrowth: {
+      hpPerOddLv: 9,
+      atkPerOddLv: 3,
+    },
+    accentColor: '#a3e635',
+  },
+  rogue: {
+    id: 'rogue',
+    name: 'โจร',
+    nameEn: 'Rogue',
+    role: 'เร็วที่สุด, พรางตัว (Stealth), เปิด [เสียหลัก] ซ้ำเป้าติดสถานะ & พิษ/คำสาป',
+    preferredRanks: [1, 2, 3],
+    spriteFolder: '06-rogue',
+    spriteBaseName: 'shadowblade',
+    baseStats: {
+      maxHp: 96,
+      atk: 25,
+      prot: 5,
+      speed: 14,
+      acc: 6,
+      critRate: 10,
+      critDmg: 160,
+    },
+    levelGrowth: {
+      hpPerOddLv: 9,
+      atkPerOddLv: 3,
+    },
+    accentColor: '#c084fc',
+  },
+};
+
+export const HERO_NAME_POOL: Record<ClassId, string[]> = {
+  tank: ['อาร์เธอร์', 'โรแลนด์', 'การ์เร็ต', 'วัลคอร์', 'บรันน์', 'เซดริก'],
+  swordsman: ['ลีออน', 'คาสเตอร์', 'เร็น', 'วาลิแอนท์', 'เกรย์สัน', 'อัลดริก'],
+  mage: ['ไลรา', 'เอลารา', 'ซอลาริส', 'เมอร์ลิน', 'คาเอล', 'เซเรน่า'],
+  healer: ['ไอริส', 'คลาร่า', 'ลูเมน', 'เอเวลีน', 'โซเฟีย', 'ออร่า'],
+  archer: ['ซิลเวีย', 'คิเรียน', 'เฟย์', 'โรแวน', 'ทาลอน', 'เอลลีน'],
+  rogue: ['น็อกซ์', 'เวกซ์', 'ชาร์ด', 'มิราจ', 'ซาเบล', 'เคย์น'],
+};

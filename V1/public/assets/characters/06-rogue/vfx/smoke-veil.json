@@ -1,0 +1,2041 @@
+{
+  "frames": [
+    {
+      "filename": "smoke-veil 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 1",
+      "frame": {
+        "x": 260,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 2",
+      "frame": {
+        "x": 520,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 3",
+      "frame": {
+        "x": 780,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 4",
+      "frame": {
+        "x": 1040,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 5",
+      "frame": {
+        "x": 1300,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 6",
+      "frame": {
+        "x": 1560,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 7",
+      "frame": {
+        "x": 1820,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 8",
+      "frame": {
+        "x": 0,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 9",
+      "frame": {
+        "x": 260,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 10",
+      "frame": {
+        "x": 520,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 11",
+      "frame": {
+        "x": 780,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 12",
+      "frame": {
+        "x": 1040,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 13",
+      "frame": {
+        "x": 1300,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 14",
+      "frame": {
+        "x": 1560,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 15",
+      "frame": {
+        "x": 1820,
+        "y": 176,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 16",
+      "frame": {
+        "x": 0,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 17",
+      "frame": {
+        "x": 260,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 18",
+      "frame": {
+        "x": 520,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 19",
+      "frame": {
+        "x": 780,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 20",
+      "frame": {
+        "x": 1040,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 21",
+      "frame": {
+        "x": 1300,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 22",
+      "frame": {
+        "x": 1560,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 23",
+      "frame": {
+        "x": 1820,
+        "y": 352,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 24",
+      "frame": {
+        "x": 0,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 25",
+      "frame": {
+        "x": 260,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 26",
+      "frame": {
+        "x": 520,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 27",
+      "frame": {
+        "x": 780,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 28",
+      "frame": {
+        "x": 1040,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 29",
+      "frame": {
+        "x": 1300,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 30",
+      "frame": {
+        "x": 1560,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 31",
+      "frame": {
+        "x": 1820,
+        "y": 528,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 32",
+      "frame": {
+        "x": 0,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 33",
+      "frame": {
+        "x": 260,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 34",
+      "frame": {
+        "x": 520,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 35",
+      "frame": {
+        "x": 780,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 36",
+      "frame": {
+        "x": 1040,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 37",
+      "frame": {
+        "x": 1300,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 38",
+      "frame": {
+        "x": 1560,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 39",
+      "frame": {
+        "x": 1820,
+        "y": 704,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 40",
+      "frame": {
+        "x": 0,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 41",
+      "frame": {
+        "x": 260,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 42",
+      "frame": {
+        "x": 520,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 43",
+      "frame": {
+        "x": 780,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 44",
+      "frame": {
+        "x": 1040,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 45",
+      "frame": {
+        "x": 1300,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 46",
+      "frame": {
+        "x": 1560,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 47",
+      "frame": {
+        "x": 1820,
+        "y": 880,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 48",
+      "frame": {
+        "x": 0,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 49",
+      "frame": {
+        "x": 260,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 50",
+      "frame": {
+        "x": 520,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 51",
+      "frame": {
+        "x": 780,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 52",
+      "frame": {
+        "x": 1040,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 53",
+      "frame": {
+        "x": 1300,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 54",
+      "frame": {
+        "x": 1560,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 55",
+      "frame": {
+        "x": 1820,
+        "y": 1056,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 56",
+      "frame": {
+        "x": 0,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 57",
+      "frame": {
+        "x": 260,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 58",
+      "frame": {
+        "x": 520,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 59",
+      "frame": {
+        "x": 780,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 60",
+      "frame": {
+        "x": 1040,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 61",
+      "frame": {
+        "x": 1300,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 62",
+      "frame": {
+        "x": 1560,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 63",
+      "frame": {
+        "x": 1820,
+        "y": 1232,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 64",
+      "frame": {
+        "x": 0,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 65",
+      "frame": {
+        "x": 260,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 66",
+      "frame": {
+        "x": 520,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 67",
+      "frame": {
+        "x": 780,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 68",
+      "frame": {
+        "x": 1040,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 69",
+      "frame": {
+        "x": 1300,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 70",
+      "frame": {
+        "x": 1560,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 71",
+      "frame": {
+        "x": 1820,
+        "y": 1408,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 72",
+      "frame": {
+        "x": 0,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 73",
+      "frame": {
+        "x": 260,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 74",
+      "frame": {
+        "x": 520,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 75",
+      "frame": {
+        "x": 780,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 76",
+      "frame": {
+        "x": 1040,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 77",
+      "frame": {
+        "x": 1300,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 78",
+      "frame": {
+        "x": 1560,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 79",
+      "frame": {
+        "x": 1820,
+        "y": 1584,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 80",
+      "frame": {
+        "x": 0,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 81",
+      "frame": {
+        "x": 260,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 82",
+      "frame": {
+        "x": 520,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 83",
+      "frame": {
+        "x": 780,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 84",
+      "frame": {
+        "x": 1040,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 85",
+      "frame": {
+        "x": 1300,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 86",
+      "frame": {
+        "x": 1560,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 87",
+      "frame": {
+        "x": 1820,
+        "y": 1760,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 88",
+      "frame": {
+        "x": 0,
+        "y": 1936,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 89",
+      "frame": {
+        "x": 260,
+        "y": 1936,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    },
+    {
+      "filename": "smoke-veil 90",
+      "frame": {
+        "x": 520,
+        "y": 1936,
+        "w": 260,
+        "h": 176
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 260,
+        "h": 176
+      },
+      "sourceSize": {
+        "w": 260,
+        "h": 176
+      },
+      "duration": 56
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "smoke-veil.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 2080,
+      "h": 2112
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "smoke-veil",
+        "from": 0,
+        "to": 90,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "explosions/smoke-bomb",
+      "name": "Smoke bomb",
+      "fps": 18,
+      "loop": false,
+      "frames": 91,
+      "frameSize": [
+        260,
+        176
+      ],
+      "pivot": [
+        130,
+        156
+      ],
+      "columns": 8
+    }
+  }
+}

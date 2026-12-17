@@ -1,0 +1,589 @@
+{
+  "frames": [
+    {
+      "filename": "bastion-riposte 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 1",
+      "frame": {
+        "x": 200,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 2",
+      "frame": {
+        "x": 400,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 3",
+      "frame": {
+        "x": 600,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 4",
+      "frame": {
+        "x": 0,
+        "y": 112,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 5",
+      "frame": {
+        "x": 200,
+        "y": 112,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 6",
+      "frame": {
+        "x": 400,
+        "y": 112,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 7",
+      "frame": {
+        "x": 600,
+        "y": 112,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 8",
+      "frame": {
+        "x": 0,
+        "y": 224,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 9",
+      "frame": {
+        "x": 200,
+        "y": 224,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 10",
+      "frame": {
+        "x": 400,
+        "y": 224,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 11",
+      "frame": {
+        "x": 600,
+        "y": 224,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 12",
+      "frame": {
+        "x": 0,
+        "y": 336,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 13",
+      "frame": {
+        "x": 200,
+        "y": 336,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 14",
+      "frame": {
+        "x": 400,
+        "y": 336,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 15",
+      "frame": {
+        "x": 600,
+        "y": 336,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 16",
+      "frame": {
+        "x": 0,
+        "y": 448,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 17",
+      "frame": {
+        "x": 200,
+        "y": 448,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 18",
+      "frame": {
+        "x": 400,
+        "y": 448,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 19",
+      "frame": {
+        "x": 600,
+        "y": 448,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 20",
+      "frame": {
+        "x": 0,
+        "y": 560,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 21",
+      "frame": {
+        "x": 200,
+        "y": 560,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 22",
+      "frame": {
+        "x": 400,
+        "y": 560,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 23",
+      "frame": {
+        "x": 600,
+        "y": 560,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    },
+    {
+      "filename": "bastion-riposte 24",
+      "frame": {
+        "x": 0,
+        "y": 672,
+        "w": 200,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 112
+      },
+      "duration": 42
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "bastion-riposte.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 800,
+      "h": 784
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "bastion-riposte",
+        "from": 0,
+        "to": 24,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "impacts/parry",
+      "name": "Parry",
+      "fps": 24,
+      "loop": false,
+      "frames": 25,
+      "frameSize": [
+        200,
+        112
+      ],
+      "pivot": [
+        100,
+        96
+      ],
+      "columns": 4
+    }
+  }
+}

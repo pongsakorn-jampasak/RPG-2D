@@ -1,0 +1,1179 @@
+{
+  "frames": [
+    {
+      "filename": "elemental-ward 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 1",
+      "frame": {
+        "x": 88,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 2",
+      "frame": {
+        "x": 176,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 3",
+      "frame": {
+        "x": 264,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 4",
+      "frame": {
+        "x": 352,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 5",
+      "frame": {
+        "x": 440,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 6",
+      "frame": {
+        "x": 528,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 7",
+      "frame": {
+        "x": 0,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 8",
+      "frame": {
+        "x": 88,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 9",
+      "frame": {
+        "x": 176,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 10",
+      "frame": {
+        "x": 264,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 11",
+      "frame": {
+        "x": 352,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 12",
+      "frame": {
+        "x": 440,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 13",
+      "frame": {
+        "x": 528,
+        "y": 84,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 14",
+      "frame": {
+        "x": 0,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 15",
+      "frame": {
+        "x": 88,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 16",
+      "frame": {
+        "x": 176,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 17",
+      "frame": {
+        "x": 264,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 18",
+      "frame": {
+        "x": 352,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 19",
+      "frame": {
+        "x": 440,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 20",
+      "frame": {
+        "x": 528,
+        "y": 168,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 21",
+      "frame": {
+        "x": 0,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 22",
+      "frame": {
+        "x": 88,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 23",
+      "frame": {
+        "x": 176,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 24",
+      "frame": {
+        "x": 264,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 25",
+      "frame": {
+        "x": 352,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 26",
+      "frame": {
+        "x": 440,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 27",
+      "frame": {
+        "x": 528,
+        "y": 252,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 28",
+      "frame": {
+        "x": 0,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 29",
+      "frame": {
+        "x": 88,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 30",
+      "frame": {
+        "x": 176,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 31",
+      "frame": {
+        "x": 264,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 32",
+      "frame": {
+        "x": 352,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 33",
+      "frame": {
+        "x": 440,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 34",
+      "frame": {
+        "x": 528,
+        "y": 336,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 35",
+      "frame": {
+        "x": 0,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 36",
+      "frame": {
+        "x": 88,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 37",
+      "frame": {
+        "x": 176,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 38",
+      "frame": {
+        "x": 264,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 39",
+      "frame": {
+        "x": 352,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 40",
+      "frame": {
+        "x": 440,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 41",
+      "frame": {
+        "x": 528,
+        "y": 420,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 42",
+      "frame": {
+        "x": 0,
+        "y": 504,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 43",
+      "frame": {
+        "x": 88,
+        "y": 504,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 44",
+      "frame": {
+        "x": 176,
+        "y": 504,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 45",
+      "frame": {
+        "x": 264,
+        "y": 504,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 46",
+      "frame": {
+        "x": 352,
+        "y": 504,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    },
+    {
+      "filename": "elemental-ward 47",
+      "frame": {
+        "x": 440,
+        "y": 504,
+        "w": 88,
+        "h": 84
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 88,
+        "h": 84
+      },
+      "sourceSize": {
+        "w": 88,
+        "h": 84
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "elemental-ward.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 616,
+      "h": 588
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "elemental-ward",
+        "from": 0,
+        "to": 47,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "holy/divine-shield",
+      "name": "Divine shield",
+      "fps": 20,
+      "loop": true,
+      "frames": 48,
+      "frameSize": [
+        88,
+        84
+      ],
+      "pivot": [
+        44,
+        68
+      ],
+      "columns": 7,
+      "act": {
+        "windup": 0,
+        "recovery": 0,
+        "onBody": true,
+        "targets": [],
+        "hits": [],
+        "poses": [
+          {
+            "t": 0,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 3,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 0.6,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 4,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 1.2,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 3,
+              "lean": 1,
+              "fx": 5,
+              "fy": -35,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 1.8,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 4,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          },
+          {
+            "t": 2.4,
+            "how": "smooth",
+            "pose": {
+              "turn": 0.7,
+              "crouch": 3,
+              "lean": 1,
+              "fx": 5,
+              "fy": -33,
+              "bx": 10,
+              "by": -20,
+              "ffx": 4,
+              "fbx": -2
+            }
+          }
+        ]
+      }
+    }
+  }
+}

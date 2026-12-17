@@ -1,0 +1,173 @@
+{
+  "classId": "04-cleric",
+  "vfx": [
+    {
+      "name": "purifying-stream",
+      "label": "สายน้ำชำระล้าง (Purifying Stream)",
+      "sourceEffect": "water/water-jet",
+      "file": "purifying-stream.png",
+      "atlas": "purifying-stream.json",
+      "frameWidth": 188,
+      "frameHeight": 80,
+      "frames": 24,
+      "columns": 4,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        14,
+        32
+      ],
+      "sheetSize": {
+        "w": 752,
+        "h": 480
+      }
+    },
+    {
+      "name": "healing-tide",
+      "label": "พรแห่งวารี (Healing Tide)",
+      "sourceEffect": "holy/heal",
+      "file": "healing-tide.png",
+      "atlas": "healing-tide.json",
+      "frameWidth": 80,
+      "frameHeight": 104,
+      "frames": 39,
+      "columns": 8,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        40,
+        92
+      ],
+      "sheetSize": {
+        "w": 640,
+        "h": 520
+      }
+    },
+    {
+      "name": "sanctuary-spring",
+      "label": "น้ำพุฟื้นฟูหมู่ (Sanctuary Spring)",
+      "sourceEffect": "holy/heal-aoe",
+      "file": "sanctuary-spring.png",
+      "atlas": "sanctuary-spring.json",
+      "frameWidth": 256,
+      "frameHeight": 136,
+      "frames": 59,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        128,
+        104
+      ],
+      "sheetSize": {
+        "w": 1536,
+        "h": 1360
+      }
+    },
+    {
+      "name": "blessing-of-haste",
+      "label": "คำอวยพรเร่งจังหวะ (Blessing of Haste)",
+      "sourceEffect": "holy/blessing",
+      "file": "blessing-of-haste.png",
+      "atlas": "blessing-of-haste.json",
+      "frameWidth": 80,
+      "frameHeight": 128,
+      "frames": 60,
+      "columns": 10,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        40,
+        108
+      ],
+      "sheetSize": {
+        "w": 800,
+        "h": 768
+      }
+    },
+    {
+      "name": "elemental-ward",
+      "label": "ม่านต้านธาตุหมู่ (Elemental Ward)",
+      "sourceEffect": "holy/divine-shield",
+      "file": "elemental-ward.png",
+      "atlas": "elemental-ward.json",
+      "frameWidth": 88,
+      "frameHeight": 84,
+      "frames": 48,
+      "columns": 7,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        44,
+        68
+      ],
+      "sheetSize": {
+        "w": 616,
+        "h": 588
+      }
+    },
+    {
+      "name": "judgment-bolt",
+      "label": "อัสนีพิพากษา (Judgment Bolt)",
+      "sourceEffect": "lightning/lightning-strike",
+      "file": "judgment-bolt.png",
+      "atlas": "judgment-bolt.json",
+      "frameWidth": 240,
+      "frameHeight": 264,
+      "frames": 61,
+      "columns": 9,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        120,
+        228
+      ],
+      "sheetSize": {
+        "w": 2160,
+        "h": 1848
+      }
+    },
+    {
+      "name": "divine-miracle",
+      "label": "ปาฏิหาริย์แห่งแสง (Divine Miracle)",
+      "sourceEffect": "holy/resurrection",
+      "file": "divine-miracle.png",
+      "atlas": "divine-miracle.json",
+      "frameWidth": 192,
+      "frameHeight": 160,
+      "frames": 87,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        96,
+        140
+      ],
+      "sheetSize": {
+        "w": 1728,
+        "h": 1600
+      }
+    },
+    {
+      "name": "solar-judgment",
+      "label": "หอกสุริยะลงทัณฑ์ (Solar Judgment)",
+      "sourceEffect": "holy/smite",
+      "file": "solar-judgment.png",
+      "atlas": "solar-judgment.json",
+      "frameWidth": 224,
+      "frameHeight": 176,
+      "frames": 57,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        112,
+        148
+      ],
+      "sheetSize": {
+        "w": 1568,
+        "h": 1584
+      }
+    }
+  ]
+}

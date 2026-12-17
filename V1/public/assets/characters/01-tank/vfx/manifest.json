@@ -1,0 +1,152 @@
+{
+  "classId": "01-tank",
+  "vfx": [
+    {
+      "name": "shield-bash",
+      "label": "กระแทกโล่ (Shield Bash)",
+      "sourceEffect": "impacts/blunt-hit",
+      "file": "shield-bash.png",
+      "atlas": "shield-bash.json",
+      "frameWidth": 128,
+      "frameHeight": 88,
+      "frames": 19,
+      "columns": 4,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        64,
+        72
+      ],
+      "sheetSize": {
+        "w": 512,
+        "h": 440
+      }
+    },
+    {
+      "name": "guard-ally",
+      "label": "โล่คุ้มครอง (Guard Ally)",
+      "sourceEffect": "impacts/shield-block",
+      "file": "guard-ally.png",
+      "atlas": "guard-ally.json",
+      "frameWidth": 148,
+      "frameHeight": 104,
+      "frames": 23,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        40,
+        88
+      ],
+      "sheetSize": {
+        "w": 740,
+        "h": 520
+      }
+    },
+    {
+      "name": "bastion-riposte",
+      "label": "ตั้งโล่สวนกลับ (Riposte)",
+      "sourceEffect": "impacts/parry",
+      "file": "bastion-riposte.png",
+      "atlas": "bastion-riposte.json",
+      "frameWidth": 200,
+      "frameHeight": 112,
+      "frames": 25,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        100,
+        96
+      ],
+      "sheetSize": {
+        "w": 800,
+        "h": 784
+      }
+    },
+    {
+      "name": "tidal-slam",
+      "label": "คลื่นโล่วารี (Tidal Slam)",
+      "sourceEffect": "water/wave-crash",
+      "file": "tidal-slam.png",
+      "atlas": "tidal-slam.json",
+      "frameWidth": 224,
+      "frameHeight": 104,
+      "frames": 65,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        112,
+        86
+      ],
+      "sheetSize": {
+        "w": 1344,
+        "h": 1144
+      }
+    },
+    {
+      "name": "frost-bulwark",
+      "label": "กำแพงโล่น้ำแข็ง (Frost Bulwark)",
+      "sourceEffect": "ice/frost-nova",
+      "file": "frost-bulwark.png",
+      "atlas": "frost-bulwark.json",
+      "frameWidth": 288,
+      "frameHeight": 192,
+      "frames": 69,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        144,
+        150
+      ],
+      "sheetSize": {
+        "w": 2016,
+        "h": 1920
+      }
+    },
+    {
+      "name": "seismic-slam",
+      "label": "แผ่นดินสะเทือน (Seismic Slam)",
+      "sourceEffect": "impacts/ground-slam",
+      "file": "seismic-slam.png",
+      "atlas": "seismic-slam.json",
+      "frameWidth": 288,
+      "frameHeight": 208,
+      "frames": 65,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        144,
+        164
+      ],
+      "sheetSize": {
+        "w": 2016,
+        "h": 2080
+      }
+    },
+    {
+      "name": "hellfire-rampart",
+      "label": "ป้อมปราการนรก (Hellfire Rampart)",
+      "sourceEffect": "fire/fire-ring",
+      "file": "hellfire-rampart.png",
+      "atlas": "hellfire-rampart.json",
+      "frameWidth": 224,
+      "frameHeight": 128,
+      "frames": 79,
+      "columns": 7,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        112,
+        92
+      ],
+      "sheetSize": {
+        "w": 1568,
+        "h": 1536
+      }
+    }
+  ]
+}

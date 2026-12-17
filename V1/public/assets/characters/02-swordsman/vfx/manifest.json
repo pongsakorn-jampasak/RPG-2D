@@ -1,0 +1,152 @@
+{
+  "classId": "02-swordsman",
+  "vfx": [
+    {
+      "name": "heroic-slash",
+      "label": "ฟันพิชิต (Heroic Slash)",
+      "sourceEffect": "melee/sword-slash",
+      "file": "heroic-slash.png",
+      "atlas": "heroic-slash.json",
+      "frameWidth": 136,
+      "frameHeight": 104,
+      "frames": 19,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        44,
+        92
+      ],
+      "sheetSize": {
+        "w": 544,
+        "h": 520
+      }
+    },
+    {
+      "name": "lunge-strike",
+      "label": "พุ่งทะลวง (Lunge Strike)",
+      "sourceEffect": "melee/thrust",
+      "file": "lunge-strike.png",
+      "atlas": "lunge-strike.json",
+      "frameWidth": 196,
+      "frameHeight": 76,
+      "frames": 19,
+      "columns": 3,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        34,
+        62
+      ],
+      "sheetSize": {
+        "w": 588,
+        "h": 532
+      }
+    },
+    {
+      "name": "feint-retreat",
+      "label": "ฟันถอยตั้งหลัก (Feint Retreat)",
+      "sourceEffect": "melee/double-slash",
+      "file": "feint-retreat.png",
+      "atlas": "feint-retreat.json",
+      "frameWidth": 164,
+      "frameHeight": 108,
+      "frames": 20,
+      "columns": 4,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        44,
+        92
+      ],
+      "sheetSize": {
+        "w": 656,
+        "h": 540
+      }
+    },
+    {
+      "name": "flame-charge",
+      "label": "ดาบเพลิงพุ่งชน (Flame Charge)",
+      "sourceEffect": "melee/heavy-cleave",
+      "file": "flame-charge.png",
+      "atlas": "flame-charge.json",
+      "frameWidth": 208,
+      "frameHeight": 116,
+      "frames": 39,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        68,
+        96
+      ],
+      "sheetSize": {
+        "w": 1040,
+        "h": 928
+      }
+    },
+    {
+      "name": "thunder-cleave",
+      "label": "คมดาบอัสนี (Thunder Cleave)",
+      "sourceEffect": "lightning/thunderclap",
+      "file": "thunder-cleave.png",
+      "atlas": "thunder-cleave.json",
+      "frameWidth": 288,
+      "frameHeight": 156,
+      "frames": 39,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        144,
+        124
+      ],
+      "sheetSize": {
+        "w": 1440,
+        "h": 1248
+      }
+    },
+    {
+      "name": "dawnbreaker",
+      "label": "คมดาบแห่งรุ่งอรุณ (Dawnbreaker)",
+      "sourceEffect": "fire/flame-pillar",
+      "file": "dawnbreaker.png",
+      "atlas": "dawnbreaker.json",
+      "frameWidth": 184,
+      "frameHeight": 256,
+      "frames": 91,
+      "columns": 12,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        92,
+        232
+      ],
+      "sheetSize": {
+        "w": 2208,
+        "h": 2048
+      }
+    },
+    {
+      "name": "crimson-sever",
+      "label": "ฟันสะบั้นชีพจร (Crimson Sever)",
+      "sourceEffect": "melee/scythe-reap",
+      "file": "crimson-sever.png",
+      "atlas": "crimson-sever.json",
+      "frameWidth": 184,
+      "frameHeight": 116,
+      "frames": 43,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        84,
+        98
+      ],
+      "sheetSize": {
+        "w": 1104,
+        "h": 928
+      }
+    }
+  ]
+}

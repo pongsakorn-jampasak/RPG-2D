@@ -1,0 +1,152 @@
+{
+  "classId": "06-rogue",
+  "vfx": [
+    {
+      "name": "twin-daggers",
+      "label": "มีดคู่ฉับไว (Twin Daggers)",
+      "sourceEffect": "melee/dagger-flurry",
+      "file": "twin-daggers.png",
+      "atlas": "twin-daggers.json",
+      "frameWidth": 148,
+      "frameHeight": 104,
+      "frames": 24,
+      "columns": 5,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        36,
+        86
+      ],
+      "sheetSize": {
+        "w": 740,
+        "h": 520
+      }
+    },
+    {
+      "name": "smoke-veil",
+      "label": "ระเบิดหมอกพรางตา (Smoke Veil)",
+      "sourceEffect": "explosions/smoke-bomb",
+      "file": "smoke-veil.png",
+      "atlas": "smoke-veil.json",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 91,
+      "columns": 8,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        130,
+        156
+      ],
+      "sheetSize": {
+        "w": 2080,
+        "h": 2112
+      }
+    },
+    {
+      "name": "shadow-ambush",
+      "label": "คมมีดทะลวงหลัง (Shadow Ambush)",
+      "sourceEffect": "shadow/dark-explosion",
+      "file": "shadow-ambush.png",
+      "atlas": "shadow-ambush.json",
+      "frameWidth": 280,
+      "frameHeight": 248,
+      "frames": 69,
+      "columns": 8,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        140,
+        206
+      ],
+      "sheetSize": {
+        "w": 2240,
+        "h": 2232
+      }
+    },
+    {
+      "name": "volt-ambush",
+      "label": "มีดอาบสายฟ้า (Volt Ambush)",
+      "sourceEffect": "lightning/zap-hit",
+      "file": "volt-ambush.png",
+      "atlas": "volt-ambush.json",
+      "frameWidth": 144,
+      "frameHeight": 112,
+      "frames": 23,
+      "columns": 5,
+      "fps": 24,
+      "loop": false,
+      "pivot": [
+        76,
+        56
+      ],
+      "sheetSize": {
+        "w": 720,
+        "h": 560
+      }
+    },
+    {
+      "name": "rime-backstab",
+      "label": "มีดน้ำแข็งลอบสังหาร (Rime Backstab)",
+      "sourceEffect": "ice/ice-spikes",
+      "file": "rime-backstab.png",
+      "atlas": "rime-backstab.json",
+      "frameWidth": 264,
+      "frameHeight": 112,
+      "frames": 61,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        24,
+        96
+      ],
+      "sheetSize": {
+        "w": 1584,
+        "h": 1232
+      }
+    },
+    {
+      "name": "venom-rupture",
+      "label": "ระเบิดสารพิษ (Venom Rupture)",
+      "sourceEffect": "nature/acid-splash",
+      "file": "venom-rupture.png",
+      "atlas": "venom-rupture.json",
+      "frameWidth": 184,
+      "frameHeight": 116,
+      "frames": 57,
+      "columns": 6,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        92,
+        100
+      ],
+      "sheetSize": {
+        "w": 1104,
+        "h": 1160
+      }
+    },
+    {
+      "name": "plague-deluge",
+      "label": "ฝนพิษกลืนวิญญาณ (Plague Deluge)",
+      "sourceEffect": "nature/poison-cloud",
+      "file": "plague-deluge.png",
+      "atlas": "plague-deluge.json",
+      "frameWidth": 256,
+      "frameHeight": 100,
+      "frames": 72,
+      "columns": 6,
+      "fps": 18,
+      "loop": true,
+      "pivot": [
+        128,
+        86
+      ],
+      "sheetSize": {
+        "w": 1536,
+        "h": 1200
+      }
+    }
+  ]
+}

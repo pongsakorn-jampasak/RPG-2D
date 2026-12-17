@@ -1,0 +1,1170 @@
+{
+  "frames": [
+    {
+      "filename": "crimson-sever 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 1",
+      "frame": {
+        "x": 184,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 2",
+      "frame": {
+        "x": 368,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 3",
+      "frame": {
+        "x": 552,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 4",
+      "frame": {
+        "x": 736,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 5",
+      "frame": {
+        "x": 920,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 6",
+      "frame": {
+        "x": 0,
+        "y": 116,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 7",
+      "frame": {
+        "x": 184,
+        "y": 116,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 8",
+      "frame": {
+        "x": 368,
+        "y": 116,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 9",
+      "frame": {
+        "x": 552,
+        "y": 116,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 10",
+      "frame": {
+        "x": 736,
+        "y": 116,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 11",
+      "frame": {
+        "x": 920,
+        "y": 116,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 12",
+      "frame": {
+        "x": 0,
+        "y": 232,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 13",
+      "frame": {
+        "x": 184,
+        "y": 232,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 14",
+      "frame": {
+        "x": 368,
+        "y": 232,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 15",
+      "frame": {
+        "x": 552,
+        "y": 232,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 16",
+      "frame": {
+        "x": 736,
+        "y": 232,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 17",
+      "frame": {
+        "x": 920,
+        "y": 232,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 18",
+      "frame": {
+        "x": 0,
+        "y": 348,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 19",
+      "frame": {
+        "x": 184,
+        "y": 348,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 20",
+      "frame": {
+        "x": 368,
+        "y": 348,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 21",
+      "frame": {
+        "x": 552,
+        "y": 348,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 22",
+      "frame": {
+        "x": 736,
+        "y": 348,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 23",
+      "frame": {
+        "x": 920,
+        "y": 348,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 24",
+      "frame": {
+        "x": 0,
+        "y": 464,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 25",
+      "frame": {
+        "x": 184,
+        "y": 464,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 26",
+      "frame": {
+        "x": 368,
+        "y": 464,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 27",
+      "frame": {
+        "x": 552,
+        "y": 464,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 28",
+      "frame": {
+        "x": 736,
+        "y": 464,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 29",
+      "frame": {
+        "x": 920,
+        "y": 464,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 30",
+      "frame": {
+        "x": 0,
+        "y": 580,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 31",
+      "frame": {
+        "x": 184,
+        "y": 580,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 32",
+      "frame": {
+        "x": 368,
+        "y": 580,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 33",
+      "frame": {
+        "x": 552,
+        "y": 580,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 34",
+      "frame": {
+        "x": 736,
+        "y": 580,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 35",
+      "frame": {
+        "x": 920,
+        "y": 580,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 36",
+      "frame": {
+        "x": 0,
+        "y": 696,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 37",
+      "frame": {
+        "x": 184,
+        "y": 696,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 38",
+      "frame": {
+        "x": 368,
+        "y": 696,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 39",
+      "frame": {
+        "x": 552,
+        "y": 696,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 40",
+      "frame": {
+        "x": 736,
+        "y": 696,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 41",
+      "frame": {
+        "x": 920,
+        "y": 696,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    },
+    {
+      "filename": "crimson-sever 42",
+      "frame": {
+        "x": 0,
+        "y": 812,
+        "w": 184,
+        "h": 116
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 184,
+        "h": 116
+      },
+      "sourceSize": {
+        "w": 184,
+        "h": 116
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "crimson-sever.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1104,
+      "h": 928
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "crimson-sever",
+        "from": 0,
+        "to": 42,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "melee/scythe-reap",
+      "name": "Scythe reap",
+      "fps": 20,
+      "loop": false,
+      "frames": 43,
+      "frameSize": [
+        184,
+        116
+      ],
+      "pivot": [
+        84,
+        98
+      ],
+      "columns": 6,
+      "act": {
+        "windup": 0.56,
+        "recovery": 0,
+        "onBody": false,
+        "targets": [
+          66
+        ],
+        "hits": [
+          {
+            "t": 0.14,
+            "freeze": 0.12,
+            "shake": 0.16,
+            "amp": 2,
+            "push": 2.4,
+            "skin": "shadow"
+          }
+        ],
+        "poses": [
+          {
+            "t": -0.56,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -22,
+              "bx": 7,
+              "by": -16,
+              "ffx": 7,
+              "fbx": -7,
+              "weapon": "scythe",
+              "x": 2,
+              "sa": -1.5
+            }
+          },
+          {
+            "t": -0.26,
+            "how": "smooth",
+            "pose": {
+              "crouch": 4,
+              "fx": 17,
+              "fy": -27,
+              "bx": 7,
+              "by": -16,
+              "ffx": 11,
+              "fbx": -8,
+              "weapon": "scythe",
+              "x": 2,
+              "sa": -0.45,
+              "two": true,
+              "lean": 4
+            }
+          },
+          {
+            "t": 0.08,
+            "how": "smooth",
+            "pose": {
+              "crouch": 5,
+              "fx": 17,
+              "fy": -27,
+              "bx": 7,
+              "by": -16,
+              "ffx": 11,
+              "fbx": -8,
+              "weapon": "scythe",
+              "x": 2,
+              "sa": -0.45,
+              "two": true,
+              "lean": 4
+            }
+          },
+          {
+            "t": 0.2,
+            "how": "smooth",
+            "pose": {
+              "crouch": 5,
+              "fx": 16,
+              "fy": -23,
+              "bx": 7,
+              "by": -16,
+              "ffx": 11,
+              "fbx": -8,
+              "weapon": "scythe",
+              "x": 2,
+              "sa": 0.1,
+              "two": true,
+              "lean": 3,
+              "yaw": 0.8,
+              "ghost": 1
+            }
+          },
+          {
+            "t": 0.3,
+            "how": "smooth",
+            "pose": {
+              "crouch": 6,
+              "fx": 15,
+              "fy": -23,
+              "bx": 7,
+              "by": -16,
+              "ffx": 11,
+              "fbx": -8,
+              "weapon": "scythe",
+              "x": 1,
+              "sa": 0.2,
+              "two": true,
+              "lean": 3,
+              "yaw": 1.9,
+              "ghost": 1
+            }
+          },
+          {
+            "t": 0.42,
+            "how": "smooth",
+            "pose": {
+              "crouch": 6,
+              "fx": 15,
+              "fy": -24,
+              "bx": 7,
+              "by": -16,
+              "ffx": 11,
+              "fbx": -10,
+              "weapon": "scythe",
+              "x": 0,
+              "sa": 0.3,
+              "two": true,
+              "yaw": 3.14,
+              "lean": 4,
+              "toeB": true
+            }
+          },
+          {
+            "t": 0.92,
+            "how": "smooth",
+            "pose": {
+              "crouch": 5,
+              "fx": 15,
+              "fy": -24,
+              "bx": 7,
+              "by": -16,
+              "ffx": 11,
+              "fbx": -10,
+              "weapon": "scythe",
+              "x": 0,
+              "sa": 0.3,
+              "two": true,
+              "yaw": 3.14,
+              "lean": 4,
+              "toeB": true
+            }
+          },
+          {
+            "t": 1.3,
+            "how": "smooth",
+            "pose": {
+              "crouch": 4,
+              "fx": 11,
+              "fy": -22,
+              "bx": 7,
+              "by": -16,
+              "ffx": 7,
+              "fbx": -7,
+              "weapon": "scythe",
+              "x": 1,
+              "sa": -1.5,
+              "yaw": 1.4
+            }
+          },
+          {
+            "t": 1.7,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -22,
+              "bx": 7,
+              "by": -16,
+              "ffx": 7,
+              "fbx": -7,
+              "weapon": "scythe",
+              "x": 2,
+              "sa": -1.5
+            }
+          }
+        ]
+      }
+    }
+  }
+}

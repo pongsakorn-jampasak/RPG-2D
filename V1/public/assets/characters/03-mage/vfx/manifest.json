@@ -1,0 +1,194 @@
+{
+  "classId": "03-mage",
+  "vfx": [
+    {
+      "name": "arcane-bolt",
+      "label": "ศรเวทแกนกลาง (Arcane Bolt)",
+      "sourceEffect": "arcane/arcane-missiles",
+      "file": "arcane-bolt.png",
+      "atlas": "arcane-bolt.json",
+      "frameWidth": 240,
+      "frameHeight": 116,
+      "frames": 36,
+      "columns": 5,
+      "fps": 20,
+      "loop": false,
+      "pivot": [
+        26,
+        88
+      ],
+      "sheetSize": {
+        "w": 1200,
+        "h": 928
+      }
+    },
+    {
+      "name": "fire-bolt",
+      "label": "บอลไฟ / ศรเพลิง (Fire Bolt)",
+      "sourceEffect": "fire/fireball",
+      "file": "fire-bolt.png",
+      "atlas": "fire-bolt.json",
+      "frameWidth": 136,
+      "frameHeight": 56,
+      "frames": 29,
+      "columns": 4,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        112,
+        28
+      ],
+      "sheetSize": {
+        "w": 544,
+        "h": 448
+      }
+    },
+    {
+      "name": "fire-wall",
+      "label": "กำแพงไฟ (Fire Wall)",
+      "sourceEffect": "fire/flame-pillar",
+      "file": "fire-wall.png",
+      "atlas": "fire-wall.json",
+      "frameWidth": 184,
+      "frameHeight": 256,
+      "frames": 91,
+      "columns": 12,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        92,
+        232
+      ],
+      "sheetSize": {
+        "w": 2208,
+        "h": 2048
+      }
+    },
+    {
+      "name": "water-ball",
+      "label": "บอลน้ำ (Water Ball)",
+      "sourceEffect": "water/water-orb",
+      "file": "water-ball.png",
+      "atlas": "water-ball.json",
+      "frameWidth": 100,
+      "frameHeight": 108,
+      "frames": 60,
+      "columns": 9,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        50,
+        100
+      ],
+      "sheetSize": {
+        "w": 900,
+        "h": 756
+      }
+    },
+    {
+      "name": "ice-lance",
+      "label": "หอกน้ำแข็งทะลวง (Ice Lance)",
+      "sourceEffect": "ice/ice-lance",
+      "file": "ice-lance.png",
+      "atlas": "ice-lance.json",
+      "frameWidth": 176,
+      "frameHeight": 64,
+      "frames": 19,
+      "columns": 3,
+      "fps": 24,
+      "loop": true,
+      "pivot": [
+        146,
+        32
+      ],
+      "sheetSize": {
+        "w": 528,
+        "h": 448
+      }
+    },
+    {
+      "name": "chain-lightning",
+      "label": "โซ่สายฟ้า (Chain Lightning)",
+      "sourceEffect": "lightning/chain-lightning",
+      "file": "chain-lightning.png",
+      "atlas": "chain-lightning.json",
+      "frameWidth": 248,
+      "frameHeight": 104,
+      "frames": 41,
+      "columns": 5,
+      "fps": 22,
+      "loop": false,
+      "pivot": [
+        40,
+        82
+      ],
+      "sheetSize": {
+        "w": 1240,
+        "h": 936
+      }
+    },
+    {
+      "name": "elemental-catalyst",
+      "label": "วงเวทแพร่ธาตุ (Elemental Catalyst)",
+      "sourceEffect": "arcane/magic-circle-cast",
+      "file": "elemental-catalyst.png",
+      "atlas": "elemental-catalyst.json",
+      "frameWidth": 200,
+      "frameHeight": 220,
+      "frames": 71,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        100,
+        192
+      ],
+      "sheetSize": {
+        "w": 1800,
+        "h": 1760
+      }
+    },
+    {
+      "name": "pyroclasm",
+      "label": "พายุเพลิงระเหย (Pyroclasm)",
+      "sourceEffect": "fire/meteor",
+      "file": "pyroclasm.png",
+      "atlas": "pyroclasm.json",
+      "frameWidth": 272,
+      "frameHeight": 232,
+      "frames": 91,
+      "columns": 9,
+      "fps": 18,
+      "loop": false,
+      "pivot": [
+        150,
+        208
+      ],
+      "sheetSize": {
+        "w": 2448,
+        "h": 2552
+      }
+    },
+    {
+      "name": "blizzard-cataclysm",
+      "label": "มหาพายุหิมะ (Blizzard Cataclysm)",
+      "sourceEffect": "ice/blizzard-vortex",
+      "file": "blizzard-cataclysm.png",
+      "atlas": "blizzard-cataclysm.json",
+      "frameWidth": 128,
+      "frameHeight": 116,
+      "frames": 40,
+      "columns": 7,
+      "fps": 20,
+      "loop": true,
+      "pivot": [
+        64,
+        102
+      ],
+      "sheetSize": {
+        "w": 896,
+        "h": 696
+      }
+    }
+  ]
+}

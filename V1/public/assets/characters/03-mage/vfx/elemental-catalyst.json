@@ -1,0 +1,1601 @@
+{
+  "frames": [
+    {
+      "filename": "elemental-catalyst 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 1",
+      "frame": {
+        "x": 200,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 2",
+      "frame": {
+        "x": 400,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 3",
+      "frame": {
+        "x": 600,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 4",
+      "frame": {
+        "x": 800,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 5",
+      "frame": {
+        "x": 1000,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 6",
+      "frame": {
+        "x": 1200,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 7",
+      "frame": {
+        "x": 1400,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 8",
+      "frame": {
+        "x": 1600,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 9",
+      "frame": {
+        "x": 0,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 10",
+      "frame": {
+        "x": 200,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 11",
+      "frame": {
+        "x": 400,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 12",
+      "frame": {
+        "x": 600,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 13",
+      "frame": {
+        "x": 800,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 14",
+      "frame": {
+        "x": 1000,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 15",
+      "frame": {
+        "x": 1200,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 16",
+      "frame": {
+        "x": 1400,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 17",
+      "frame": {
+        "x": 1600,
+        "y": 220,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 18",
+      "frame": {
+        "x": 0,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 19",
+      "frame": {
+        "x": 200,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 20",
+      "frame": {
+        "x": 400,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 21",
+      "frame": {
+        "x": 600,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 22",
+      "frame": {
+        "x": 800,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 23",
+      "frame": {
+        "x": 1000,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 24",
+      "frame": {
+        "x": 1200,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 25",
+      "frame": {
+        "x": 1400,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 26",
+      "frame": {
+        "x": 1600,
+        "y": 440,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 27",
+      "frame": {
+        "x": 0,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 28",
+      "frame": {
+        "x": 200,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 29",
+      "frame": {
+        "x": 400,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 30",
+      "frame": {
+        "x": 600,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 31",
+      "frame": {
+        "x": 800,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 32",
+      "frame": {
+        "x": 1000,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 33",
+      "frame": {
+        "x": 1200,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 34",
+      "frame": {
+        "x": 1400,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 35",
+      "frame": {
+        "x": 1600,
+        "y": 660,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 36",
+      "frame": {
+        "x": 0,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 37",
+      "frame": {
+        "x": 200,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 38",
+      "frame": {
+        "x": 400,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 39",
+      "frame": {
+        "x": 600,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 40",
+      "frame": {
+        "x": 800,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 41",
+      "frame": {
+        "x": 1000,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 42",
+      "frame": {
+        "x": 1200,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 43",
+      "frame": {
+        "x": 1400,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 44",
+      "frame": {
+        "x": 1600,
+        "y": 880,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 45",
+      "frame": {
+        "x": 0,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 46",
+      "frame": {
+        "x": 200,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 47",
+      "frame": {
+        "x": 400,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 48",
+      "frame": {
+        "x": 600,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 49",
+      "frame": {
+        "x": 800,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 50",
+      "frame": {
+        "x": 1000,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 51",
+      "frame": {
+        "x": 1200,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 52",
+      "frame": {
+        "x": 1400,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 53",
+      "frame": {
+        "x": 1600,
+        "y": 1100,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 54",
+      "frame": {
+        "x": 0,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 55",
+      "frame": {
+        "x": 200,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 56",
+      "frame": {
+        "x": 400,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 57",
+      "frame": {
+        "x": 600,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 58",
+      "frame": {
+        "x": 800,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 59",
+      "frame": {
+        "x": 1000,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 60",
+      "frame": {
+        "x": 1200,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 61",
+      "frame": {
+        "x": 1400,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 62",
+      "frame": {
+        "x": 1600,
+        "y": 1320,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 63",
+      "frame": {
+        "x": 0,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 64",
+      "frame": {
+        "x": 200,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 65",
+      "frame": {
+        "x": 400,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 66",
+      "frame": {
+        "x": 600,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 67",
+      "frame": {
+        "x": 800,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 68",
+      "frame": {
+        "x": 1000,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 69",
+      "frame": {
+        "x": 1200,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    },
+    {
+      "filename": "elemental-catalyst 70",
+      "frame": {
+        "x": 1400,
+        "y": 1540,
+        "w": 200,
+        "h": 220
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 220
+      },
+      "sourceSize": {
+        "w": 200,
+        "h": 220
+      },
+      "duration": 56
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "elemental-catalyst.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1800,
+      "h": 1760
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "elemental-catalyst",
+        "from": 0,
+        "to": 70,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "arcane/magic-circle-cast",
+      "name": "Magic circle cast",
+      "fps": 18,
+      "loop": false,
+      "frames": 71,
+      "frameSize": [
+        200,
+        220
+      ],
+      "pivot": [
+        100,
+        192
+      ],
+      "columns": 9
+    }
+  }
+}

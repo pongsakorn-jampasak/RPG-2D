@@ -1,0 +1,1924 @@
+{
+  "frames": [
+    {
+      "filename": "hellfire-rampart 0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 1",
+      "frame": {
+        "x": 224,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 2",
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 3",
+      "frame": {
+        "x": 672,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 4",
+      "frame": {
+        "x": 896,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 5",
+      "frame": {
+        "x": 1120,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 6",
+      "frame": {
+        "x": 1344,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 7",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 8",
+      "frame": {
+        "x": 224,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 9",
+      "frame": {
+        "x": 448,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 10",
+      "frame": {
+        "x": 672,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 11",
+      "frame": {
+        "x": 896,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 12",
+      "frame": {
+        "x": 1120,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 13",
+      "frame": {
+        "x": 1344,
+        "y": 128,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 14",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 15",
+      "frame": {
+        "x": 224,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 16",
+      "frame": {
+        "x": 448,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 17",
+      "frame": {
+        "x": 672,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 18",
+      "frame": {
+        "x": 896,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 19",
+      "frame": {
+        "x": 1120,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 20",
+      "frame": {
+        "x": 1344,
+        "y": 256,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 21",
+      "frame": {
+        "x": 0,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 22",
+      "frame": {
+        "x": 224,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 23",
+      "frame": {
+        "x": 448,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 24",
+      "frame": {
+        "x": 672,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 25",
+      "frame": {
+        "x": 896,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 26",
+      "frame": {
+        "x": 1120,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 27",
+      "frame": {
+        "x": 1344,
+        "y": 384,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 28",
+      "frame": {
+        "x": 0,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 29",
+      "frame": {
+        "x": 224,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 30",
+      "frame": {
+        "x": 448,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 31",
+      "frame": {
+        "x": 672,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 32",
+      "frame": {
+        "x": 896,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 33",
+      "frame": {
+        "x": 1120,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 34",
+      "frame": {
+        "x": 1344,
+        "y": 512,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 35",
+      "frame": {
+        "x": 0,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 36",
+      "frame": {
+        "x": 224,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 37",
+      "frame": {
+        "x": 448,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 38",
+      "frame": {
+        "x": 672,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 39",
+      "frame": {
+        "x": 896,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 40",
+      "frame": {
+        "x": 1120,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 41",
+      "frame": {
+        "x": 1344,
+        "y": 640,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 42",
+      "frame": {
+        "x": 0,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 43",
+      "frame": {
+        "x": 224,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 44",
+      "frame": {
+        "x": 448,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 45",
+      "frame": {
+        "x": 672,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 46",
+      "frame": {
+        "x": 896,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 47",
+      "frame": {
+        "x": 1120,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 48",
+      "frame": {
+        "x": 1344,
+        "y": 768,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 49",
+      "frame": {
+        "x": 0,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 50",
+      "frame": {
+        "x": 224,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 51",
+      "frame": {
+        "x": 448,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 52",
+      "frame": {
+        "x": 672,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 53",
+      "frame": {
+        "x": 896,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 54",
+      "frame": {
+        "x": 1120,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 55",
+      "frame": {
+        "x": 1344,
+        "y": 896,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 56",
+      "frame": {
+        "x": 0,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 57",
+      "frame": {
+        "x": 224,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 58",
+      "frame": {
+        "x": 448,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 59",
+      "frame": {
+        "x": 672,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 60",
+      "frame": {
+        "x": 896,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 61",
+      "frame": {
+        "x": 1120,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 62",
+      "frame": {
+        "x": 1344,
+        "y": 1024,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 63",
+      "frame": {
+        "x": 0,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 64",
+      "frame": {
+        "x": 224,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 65",
+      "frame": {
+        "x": 448,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 66",
+      "frame": {
+        "x": 672,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 67",
+      "frame": {
+        "x": 896,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 68",
+      "frame": {
+        "x": 1120,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 69",
+      "frame": {
+        "x": 1344,
+        "y": 1152,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 70",
+      "frame": {
+        "x": 0,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 71",
+      "frame": {
+        "x": 224,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 72",
+      "frame": {
+        "x": 448,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 73",
+      "frame": {
+        "x": 672,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 74",
+      "frame": {
+        "x": 896,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 75",
+      "frame": {
+        "x": 1120,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 76",
+      "frame": {
+        "x": 1344,
+        "y": 1280,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 77",
+      "frame": {
+        "x": 0,
+        "y": 1408,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    },
+    {
+      "filename": "hellfire-rampart 78",
+      "frame": {
+        "x": 224,
+        "y": 1408,
+        "w": 224,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 224,
+        "h": 128
+      },
+      "sourceSize": {
+        "w": 224,
+        "h": 128
+      },
+      "duration": 50
+    }
+  ],
+  "meta": {
+    "app": "https://github.com/patch-gg/pixelfx",
+    "version": "1",
+    "image": "hellfire-rampart.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1568,
+      "h": 1536
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "hellfire-rampart",
+        "from": 0,
+        "to": 78,
+        "direction": "forward"
+      }
+    ],
+    "pixelfx": {
+      "id": "fire/fire-ring",
+      "name": "Fire ring",
+      "fps": 20,
+      "loop": false,
+      "frames": 79,
+      "frameSize": [
+        224,
+        128
+      ],
+      "pivot": [
+        112,
+        92
+      ],
+      "columns": 7,
+      "act": {
+        "windup": 0.32,
+        "recovery": 0,
+        "onBody": false,
+        "targets": [
+          70
+        ],
+        "hits": [
+          {
+            "t": 0.32,
+            "freeze": 0.1,
+            "shake": 0.28,
+            "amp": 3,
+            "push": 0
+          },
+          {
+            "t": 0.6,
+            "freeze": 0,
+            "shake": 0,
+            "amp": 0,
+            "push": 1.2,
+            "skin": "char"
+          },
+          {
+            "t": 3.5,
+            "freeze": 0,
+            "shake": 0,
+            "amp": 0,
+            "push": 0,
+            "skin": null
+          }
+        ],
+        "poses": [
+          {
+            "t": -0.32,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 0.02,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": 0,
+              "fx": -7,
+              "fy": -44,
+              "bx": 8,
+              "by": -44,
+              "ffx": -5,
+              "fbx": 6
+            }
+          },
+          {
+            "t": 0.27,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": 0,
+              "fx": -7,
+              "fy": -44,
+              "bx": 8,
+              "by": -44,
+              "ffx": -5,
+              "fbx": 6,
+              "y": -1
+            }
+          },
+          {
+            "t": 0.32,
+            "how": "snap",
+            "pose": {
+              "turn": 1.15,
+              "crouch": 8,
+              "lean": 3,
+              "fx": -9,
+              "fy": -8,
+              "bx": 11,
+              "by": -8,
+              "ffx": -8,
+              "fbx": 9
+            }
+          },
+          {
+            "t": 0.85,
+            "how": "smooth",
+            "pose": {
+              "turn": 1.15,
+              "crouch": 7,
+              "lean": 3,
+              "fx": -9,
+              "fy": -8,
+              "bx": 11,
+              "by": -8,
+              "ffx": -8,
+              "fbx": 9
+            }
+          },
+          {
+            "t": 1.5,
+            "how": "smooth",
+            "pose": {
+              "turn": 1,
+              "crouch": 2,
+              "fx": -8,
+              "fy": -17,
+              "bx": 9,
+              "by": -17,
+              "ffx": -4,
+              "fbx": 5
+            }
+          },
+          {
+            "t": 2.4,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          },
+          {
+            "t": 3.9,
+            "how": "smooth",
+            "pose": {
+              "crouch": 3,
+              "fx": 11,
+              "fy": -21,
+              "bx": 9,
+              "by": -21,
+              "ffx": 7,
+              "fbx": -7
+            }
+          }
+        ]
+      }
+    }
+  }
+}
