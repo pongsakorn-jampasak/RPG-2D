@@ -3,7 +3,17 @@ import { exportSaveJson } from '../../engine/storage';
 import { useGame } from '../../state/gameStore';
 
 export const TopBar: React.FC = () => {
-  const { state, dispatch, openGuide } = useGame();
+  const {
+    state,
+    dispatch,
+    openGuide,
+    isMuted,
+    toggleMute,
+    isBgmEnabled,
+    toggleBgm,
+    saveWarning,
+    dismissSaveWarning,
+  } = useGame();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleExport = () => {
@@ -32,14 +42,19 @@ export const TopBar: React.FC = () => {
   const inDungeon = Boolean(state.activeRun);
 
   return (
+    <>
     <header className="top-bar">
       <div className="top-bar-brand">
         <span className="brand-crest">✦</span>
         <div>
           <h1 className="brand-title">Radiant Spire</h1>
           <span className="brand-sub">
-            V1.0 (6 อาชีพ · ชั้น 1–50) | สูงสุด: ชั้น {state.highestFloorCleared}/50 · Checkpoint: ชั้น {state.unlockedCheckpoint}
-            {state.v1Cleared ? ' 🏆 พิชิตแมมมอนชั้น 50 แล้ว!' : ''}
+            V2.0 (6 อาชีพ · ชั้น 1–100 · 7 บาป) | สูงสุด: ชั้น {state.highestFloorCleared}/100 · Checkpoint: ชั้น {state.unlockedCheckpoint}
+            {state.v2Cleared
+              ? ' 👑 พิชิตลูซิเฟอร์ชั้น 100 แล้ว!'
+              : state.v1Cleared
+                ? ' 🏆 พิชิตแมมมอนชั้น 50 แล้ว!'
+                : ''}
           </span>
         </div>
       </div>
@@ -68,6 +83,24 @@ export const TopBar: React.FC = () => {
       </div>
 
       <div className="top-bar-actions">
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm"
+          onClick={toggleMute}
+          data-testid="btn-toggle-mute"
+          title={isMuted ? 'เปิดเสียงเอฟเฟกต์ (SFX)' : 'ปิดเสียงเอฟเฟกต์ (SFX)'}
+        >
+          {isMuted ? '🔇 SFX' : '🔊 SFX'}
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${isBgmEnabled && !isMuted ? 'btn-secondary' : 'btn-ghost'}`}
+          onClick={toggleBgm}
+          data-testid="btn-toggle-bgm"
+          title={isBgmEnabled ? 'ปิดเพลงประกอบ (BGM)' : 'เปิดเพลงประกอบ (BGM)'}
+        >
+          {isBgmEnabled && !isMuted ? '🎵 BGM' : '🎵 ปิด BGM'}
+        </button>
         <button
           type="button"
           className="btn btn-gold btn-sm codex-open-btn"
@@ -108,5 +141,24 @@ export const TopBar: React.FC = () => {
         )}
       </div>
     </header>
+    {saveWarning && (
+      <div className="save-warning-bar" role="alert" data-testid="save-warning-banner">
+        <span>⚠️ {saveWarning}</span>
+        <div className="save-warning-actions">
+          <button type="button" className="btn btn-gold btn-xs" onClick={handleExport}>
+            Export เซฟสำรอง
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost btn-xs"
+            onClick={dismissSaveWarning}
+            aria-label="ปิดคำเตือนเซฟ"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    )}
+    </>
   );
 };

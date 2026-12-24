@@ -334,6 +334,7 @@ export function validateGameState(input: unknown): ValidationResult | Validation
       ...rawState,
       version: 2,
       v1Cleared: Boolean(rawState.v1Cleared),
+      v2Cleared: Boolean(rawState.v2Cleared),
       claimedBossArtifacts:
         rawState.claimedBossArtifacts && typeof rawState.claimedBossArtifacts === 'object'
           ? { ...rawState.claimedBossArtifacts }
@@ -362,17 +363,31 @@ export function importSaveJson(rawText: string): ValidationResult | ValidationEr
   }
 }
 
+export interface SaveWriteResult {
+  ok: boolean;
+  error?: string;
+}
+
 export function saveStateToLocalStorage(
   state: GameState,
   storage: Pick<Storage, 'setItem'> | undefined = typeof window !== 'undefined'
     ? window.localStorage
     : undefined
-): void {
-  if (!storage) return;
+): SaveWriteResult {
+  if (!storage) return { ok: true };
   try {
     storage.setItem(SAVE_STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Ignore quota errors gracefully
+    return { ok: true };
+  } catch (err) {
+    const isQuota =
+      err instanceof Error &&
+      (err.name === 'QuotaExceededError' || /quota/i.test(err.message));
+    return {
+      ok: false,
+      error: isQuota
+        ? 'พื้นที่จัดเก็บเซฟของเบราว์เซอร์เต็ม (QuotaExceeded) กรุณากด Export เซฟสำรองไว้!'
+        : 'ไม่สามารถบันทึกเซฟอัตโนมัติลงเบราว์เซอร์ได้ กรุณากด Export เซฟสำรองไว้!',
+    };
   }
 }
 

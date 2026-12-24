@@ -97,7 +97,7 @@ export function generateEquipment(
   } = {}
 ): EquipmentItem {
   const rng = options.rng ?? defaultRng;
-  const clampedFloor = Math.max(1, Math.min(50, floor));
+  const clampedFloor = Math.max(1, Math.min(100, floor));
   const slot = options.forcedSlot ?? pickRandom(MAIN_EQUIPMENT_SLOTS, rng);
   const rarity = options.forcedRarity ?? rollRarityForFloor(clampedFloor, rng);
   const tier = getItemTierForFloor(clampedFloor);

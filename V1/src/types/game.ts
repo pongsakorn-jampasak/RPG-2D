@@ -156,7 +156,7 @@ export interface HeroTraitDef {
 export interface Affix {
   stat: AffixStat;
   value: number;
-  tier: 1 | 2 | 3 | 4 | 5;
+  tier: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 }
 
 export interface EquipmentItem {
@@ -495,6 +495,17 @@ export interface CombatSummon {
   soakFrontlinePct?: number;
 }
 
+export type BiomeId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+
+export type SinBossId =
+  | 'asmodeus'
+  | 'beelzebub'
+  | 'mammon'
+  | 'satan'
+  | 'leviathan'
+  | 'belphegor'
+  | 'lucifer';
+
 export interface CombatUnit {
   id: string;
   sourceId: string;
@@ -510,7 +521,7 @@ export interface CombatUnit {
   equippedUltimateId?: string | null;
   monsterId?: string;
   isBossOrMiniBoss?: boolean;
-  sinBossId?: 'asmodeus' | 'beelzebub' | 'mammon';
+  sinBossId?: SinBossId;
   rank: number;
   size: 1 | 2;
   hp: number;
@@ -615,10 +626,10 @@ export interface MonsterDef {
   id: string;
   name: string;
   nameEn: string;
-  biome: 1 | 2 | 3 | 4 | 5;
+  biome: BiomeId;
   isMiniBoss?: boolean;
   isBoss?: boolean;
-  sinBossId?: 'asmodeus' | 'beelzebub' | 'mammon';
+  sinBossId?: SinBossId;
   sinTitle?: string;
   artifactId?: string;
   minFloor: number;
@@ -676,7 +687,7 @@ export interface CombatEventFX {
 
 export interface CombatState {
   floor: number;
-  biome: 1 | 2 | 3 | 4 | 5;
+  biome: BiomeId;
   round: number;
   heroes: CombatUnit[];
   enemies: CombatUnit[];
@@ -723,7 +734,8 @@ export interface ActiveRunState {
     | 'post_room'
     | 'checkpoint_choice'
     | 'party_wipe'
-    | 'victory_v1';
+    | 'victory_v1'
+    | 'victory_v2';
   partyHeroIds: string[];
   heroSnapshots: Record<
     string,
@@ -754,8 +766,9 @@ export interface GameState {
   potionsOwned: number;
   resistPotionsOwned: number;
   unlockedCheckpoint: number; // 1, 5, 10, 15, 20, 25, 30, 35, 40, 45
-  highestFloorCleared: number; // 0..50
+  highestFloorCleared: number; // 0..100
   v1Cleared: boolean; // True once Floor 50 (Mammon) is defeated
+  v2Cleared?: boolean; // True once Floor 100 (Lucifer) is defeated
   claimedBossArtifacts: Record<string, boolean>; // bossId -> true (one-time drop!)
   relicVault: string[]; // artifactId[] registered once brought back to town
   roster: Hero[];

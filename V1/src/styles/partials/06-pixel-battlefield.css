@@ -1,0 +1,827 @@
+/* ============================================================================
+   V1.0 VISUAL OVERHAUL — OBSIDIAN TORCHLIGHT PIXEL-RPG HUD & DIORAMA STAGE
+   Palette: #120E18 Obsidian | #1E1929 Basalt | #3B324A Iron | #E6B84C Brass
+   ============================================================================ */
+
+body {
+  background: radial-gradient(circle at 50% 0%, #231a30 0%, #120e18 58%, #0b0810 100%);
+  color: #f3ece0;
+}
+
+/* Pixel-beveled Top HUD Bar */
+.top-bar {
+  background: linear-gradient(180deg, #251e33 0%, #171221 100%);
+  border-bottom: 2px solid #b5893d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 168, 0.22),
+    0 4px 0 #09060d;
+}
+
+.brand-crest {
+  border-radius: 0;
+  border: 2px solid #f2cc6c;
+  background: linear-gradient(180deg, #5d4017 0%, #2b1b09 100%);
+  box-shadow: 2px 2px 0 #09060d;
+}
+
+.brand-title {
+  color: #fbe39d;
+  text-shadow: 0 2px 0 #09060d;
+  letter-spacing: 0.03em;
+}
+
+.res-pill {
+  border-radius: 0;
+  background: linear-gradient(180deg, #211b2e 0%, #14101d 100%);
+  border: 2px solid #493e5c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    2px 2px 0 #09060d;
+}
+
+.res-pill strong {
+  color: #ffe8a3;
+  text-shadow: 0 1px 0 #09060d;
+}
+
+.res-pill-rare {
+  border-color: #c28836;
+  background: linear-gradient(180deg, #342117 0%, #1b110d 100%);
+}
+
+.btn {
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    2px 2px 0 #09060d;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #09060d;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #c98f28 0%, #835412 100%) !important;
+  border: 2px solid #fbe094 !important;
+  color: #fff9e6 !important;
+}
+
+.btn-ghost,
+.btn-secondary {
+  background: linear-gradient(180deg, #2b2439 0%, #1b1626 100%) !important;
+  border: 2px solid #594c70 !important;
+  color: #efe7d8 !important;
+}
+
+.btn-ghost:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  border-color: #e6b84c !important;
+  color: #fff5d6 !important;
+}
+
+/* Dungeon Floor Bar & Turn Order Ribbon */
+.dungeon-progress-bar,
+.turn-ribbon {
+  border-radius: 0;
+  background: linear-gradient(180deg, #221c2e 0%, #15111f 100%);
+  border: 2px solid #4d4163;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 172, 0.14),
+    0 3px 0 #09060d;
+}
+
+.biome-badge {
+  border-radius: 0;
+  border-width: 2px;
+  background: rgba(12, 9, 18, 0.85);
+  font-weight: 800;
+  text-shadow: 0 1px 0 #09060d;
+}
+
+.floor-pip {
+  border-radius: 0;
+  border: 2px solid #3f3552;
+  background: #14101c;
+  font-weight: 800;
+}
+
+.floor-pip.is-current {
+  background: linear-gradient(180deg, #f2c75c 0%, #b87e1e 100%);
+  border-color: #fff2be;
+  color: #160e05;
+  box-shadow: 0 0 8px rgba(230, 184, 76, 0.55);
+}
+
+.floor-pip.is-cleared {
+  background: #1d3a2c;
+  border-color: #3da86e;
+  color: #b7f5cf;
+}
+
+.round-pill,
+.turn-chip {
+  border-radius: 0;
+  border: 2px solid #443a57;
+  background: #171222;
+}
+
+.round-pill {
+  border-color: #c2913c;
+  background: linear-gradient(180deg, #3e2b13 0%, #23180b 100%);
+  color: #ffe69e;
+  font-weight: 800;
+}
+
+.turn-chip.is-active {
+  border-color: #ffe185 !important;
+  background: linear-gradient(180deg, #624417 0%, #38250b 100%) !important;
+  color: #fff8de !important;
+  box-shadow: 0 0 0 1px #09060d, 0 0 10px rgba(246, 204, 96, 0.45);
+}
+
+.sin-boss-banner {
+  border-radius: 0;
+  border-width: 2px;
+  box-shadow: 0 3px 0 #09060d;
+}
+
+/* ============ PIXEL-ART DIORAMA BATTLEFIELD STAGE ============ */
+.battle-stage {
+  position: relative;
+  border-radius: 0 !important;
+  border: 3px solid #9d7434 !important;
+  box-shadow:
+    inset 0 0 0 2px #1c1524,
+    0 5px 0 #09060d !important;
+  min-height: 368px;
+  padding: 12px 14px 10px !important;
+  overflow: hidden;
+  background: #100c16;
+}
+
+.stage-scenery-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stage-scenery-pixel {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  display: block;
+  filter: brightness(0.92) contrast(1.06);
+}
+
+.stage-scenery-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 8, 16, 0.52) 0%, rgba(11, 8, 16, 0.06) 36%, rgba(11, 8, 16, 0.14) 72%, rgba(11, 8, 16, 0.56) 100%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(8, 6, 12, 0.55) 100%);
+}
+
+/* Open Diorama Pedestals — NO heavy web card boxes covering the pixel art! */
+.battle-side {
+  position: relative;
+  z-index: 2;
+  align-items: flex-end !important;
+}
+
+.pedestal {
+  background: transparent !important;
+  border: 2px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 4px 6px !important;
+  min-height: 296px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pedestal.is-empty {
+  opacity: 0.42;
+}
+
+.empty-pedestal-mark {
+  font-size: 11px;
+  color: rgba(235, 224, 200, 0.55);
+  border: 1px dashed rgba(230, 184, 76, 0.28);
+  padding: 6px 10px;
+  margin-bottom: 34px;
+  background: rgba(14, 10, 20, 0.35);
+}
+
+/* Active Turn Ground Torchlight & Plate Highlight */
+.pedestal.is-acting .unit-floor-shadow {
+  background: radial-gradient(ellipse at center, rgba(250, 212, 98, 0.72) 0%, rgba(230, 168, 42, 0.25) 56%, transparent 74%);
+  transform: scale(1.22);
+}
+
+.pedestal.is-acting .unit-plate {
+  border-color: #f6d16d !important;
+  box-shadow:
+    0 0 0 1px #09060d,
+    0 0 14px rgba(245, 204, 88, 0.42) !important;
+}
+
+.pedestal.is-acting .floor-stone-rank {
+  background: linear-gradient(180deg, #b88424 0%, #6f4b10 100%);
+  border-color: #ffe89e;
+  color: #fff9e6;
+}
+
+/* Valid Target Reticle — crisp golden corner highlight on hover/aim */
+.pedestal.is-valid-target {
+  cursor: pointer;
+  background: radial-gradient(ellipse at 50% 62%, rgba(250, 204, 21, 0.22) 0%, rgba(250, 204, 21, 0.04) 55%, transparent 75%) !important;
+  border-color: rgba(250, 204, 21, 0.72) !important;
+  box-shadow: inset 0 0 0 1px rgba(10, 7, 14, 0.85) !important;
+}
+
+.pedestal.is-valid-target:hover {
+  transform: translateY(-3px);
+  border-color: #fff0a8 !important;
+  background: radial-gradient(ellipse at 50% 62%, rgba(250, 204, 21, 0.34) 0%, rgba(250, 204, 21, 0.08) 60%, transparent 78%) !important;
+}
+
+/* Dedicated non-overlapping Top Status Zone */
+.unit-badges-top {
+  min-height: 24px;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  z-index: 6;
+  margin-bottom: auto;
+  padding-top: 2px;
+}
+
+.unit-badges-top .aura-pill,
+.unit-badges-top .buff-pill,
+.unit-badges-top .burn-pill,
+.unit-badges-top .dd-badge {
+  border-radius: 0;
+  border-width: 1px;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  box-shadow: 1px 1px 0 #09060d;
+  line-height: 1.25;
+}
+
+/* Sprite Stage Wrapper — anchors ground shadow, PixelFX, and One-Shot Callout cleanly */
+.unit-sprite-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 120px;
+  width: 100%;
+  z-index: 4;
+}
+
+.unit-floor-shadow {
+  width: 78px;
+  height: 14px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(6, 4, 12, 0.72) 0%, rgba(6, 4, 12, 0.28) 55%, transparent 76%);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.hd2d-sprite-box,
+.pixel-monster-sprite {
+  position: relative;
+  z-index: 3;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 2px rgba(8, 5, 14, 0.72));
+}
+
+.pixel-monster-sprite.is-sin-boss-sprite {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 12px rgba(246, 198, 72, 0.35));
+}
+
+@keyframes pixelBreath {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes monsterAttackOnce {
+  0% { transform: translateX(0); }
+  35% { transform: translateX(-14px) scale(1.06); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes monsterHitOnce {
+  0% { transform: translateX(0); filter: brightness(1); }
+  25% { transform: translateX(8px); filter: brightness(2.2) saturate(0.2); }
+  65% { transform: translateX(-4px); filter: brightness(1.4); }
+  100% { transform: translateX(0); filter: brightness(1); }
+}
+
+.monster-anim-idle {
+  animation: pixelBreath 1.8s steps(2, end) infinite;
+}
+
+.monster-anim-attack {
+  animation: monsterAttackOnce 0.42s ease-out 1 forwards;
+}
+
+.monster-anim-hit {
+  animation: monsterHitOnce 0.42s ease-out 1 forwards;
+}
+
+/* One-shot Floating Damage / Combo Callout — NEVER overlaps badges or stays stuck! */
+@keyframes floatCalloutOnce {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.78);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.12);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -38px) scale(0.95);
+  }
+}
+
+.unit-sprite-stage .float-callout {
+  position: absolute !important;
+  top: 6px !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  z-index: 28 !important;
+  pointer-events: none;
+  border-radius: 0 !important;
+  border: 2px solid #09060d;
+  padding: 2px 8px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 #09060d;
+  text-shadow: 0 2px 0 #09060d;
+  animation: floatCalloutOnce 0.85s ease-out 1 forwards !important;
+}
+
+/* Compact RPG Unit Plate right below feet */
+.unit-plate {
+  width: 100%;
+  max-width: 146px;
+  background: linear-gradient(180deg, rgba(28, 22, 40, 0.94) 0%, rgba(16, 12, 24, 0.96) 100%) !important;
+  border: 2px solid #4c4063 !important;
+  border-radius: 0 !important;
+  padding: 5px 6px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.14),
+    2px 2px 0 #09060d !important;
+  z-index: 5;
+}
+
+.unit-plate-enemy {
+  border-color: #6b3847 !important;
+}
+
+.unit-plate-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+}
+
+.unit-plate-name strong {
+  color: #fff6e0;
+  text-shadow: 0 1px 0 #09060d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unit-plate-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #b9afc9;
+}
+
+.plate-inspect-btn {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid #8c7450;
+  background: #241d31;
+  color: #fbe098;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plate-inspect-btn:hover {
+  background: #4e391a;
+  border-color: #ffe399;
+}
+
+/* Crisp Pixel-Segmented RPG HP & ULT Bars */
+.bar-track {
+  border-radius: 0 !important;
+  border: 2px solid #0b0812 !important;
+  background: #120d1b !important;
+  height: 17px !important;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.65);
+}
+
+.bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 11px,
+    rgba(9, 6, 13, 0.34) 11px,
+    rgba(9, 6, 13, 0.34) 12px
+  );
+}
+
+.bar-hp .bar-fill {
+  background: linear-gradient(180deg, #42c985 0%, #248a57 65%, #19633e 100%) !important;
+}
+
+.bar-hp-enemy .bar-fill {
+  background: linear-gradient(180deg, #eb535a 0%, #b82934 65%, #841b25 100%) !important;
+}
+
+.bar-ult {
+  height: 16px !important;
+  margin-top: 3px;
+}
+
+.bar-ult .bar-label {
+  font-size: 9.5px !important;
+  line-height: 1 !important;
+}
+
+.bar-ult .bar-fill {
+  background: linear-gradient(180deg, #f9d86c 0%, #cc8d1f 100%) !important;
+}
+
+.bar-label {
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 0 #09060d, 1px 0 0 #09060d, -1px 0 0 #09060d !important;
+  z-index: 2;
+}
+
+.unit-res-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #bfb5cf;
+  font-weight: 700;
+}
+
+.unit-res-strip .res-weak {
+  color: #fca5a5;
+}
+
+.unit-res-strip .res-strong {
+  color: #93c5fd;
+}
+
+/* Ground Rank Rune Tag */
+.floor-stone-rank {
+  border-radius: 0;
+  border: 2px solid #594a6e;
+  background: rgba(16, 12, 24, 0.9);
+  color: #d8c28e;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 1px 10px;
+  letter-spacing: 0.06em;
+  box-shadow: 1px 1px 0 #09060d;
+  z-index: 5;
+}
+
+/* Ornate Pixel VS Crest */
+.stage-divider {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.vs-pixel-crest {
+  width: 58px;
+  height: 58px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.85));
+}
+
+/* ============ BOTTOM PIXEL-RPG COMMAND DOCK ============ */
+.command-tray {
+  gap: 10px;
+}
+
+.tray-actor-card,
+.tray-center-column,
+.tray-log {
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #211a2e 0%, #14101e 100%) !important;
+  border: 2px solid #5a4a70 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 174, 0.14),
+    0 4px 0 #09060d !important;
+}
+
+.tactical-forecast-bar {
+  border-radius: 0 !important;
+  border: 2px solid #6b5230 !important;
+  background: linear-gradient(90deg, rgba(46, 33, 18, 0.92), rgba(24, 19, 34, 0.92)) !important;
+}
+
+.skill-btn {
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  background: linear-gradient(180deg, #272038 0%, #171224 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    2px 2px 0 #09060d !important;
+}
+
+.skill-btn.is-selected {
+  border-color: #f9d976 !important;
+  background: linear-gradient(180deg, #433219 0%, #241a0d 100%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 235, 168, 0.35),
+    0 0 12px rgba(240, 194, 76, 0.35),
+    2px 2px 0 #09060d !important;
+}
+
+.skill-btn .cmd-pill {
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.tray-log h4 {
+  color: #f3d589;
+  border-bottom: 1px solid rgba(230, 184, 76, 0.28);
+  padding-bottom: 4px;
+  text-shadow: 0 1px 0 #09060d;
+}
+
+/* ==========================================================================
+   P1 Quality-of-Life: Combat Hotkey Badges & Save Warning Banner
+   ========================================================================== */
+.hotkey-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #f4e2b8;
+  background: rgba(18, 14, 24, 0.85);
+  border: 1px solid rgba(232, 189, 102, 0.55);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
+}
+
+.save-warning-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  background: linear-gradient(90deg, rgba(122, 34, 24, 0.94), rgba(88, 22, 18, 0.94));
+  border-bottom: 1px solid rgba(246, 133, 107, 0.55);
+  color: #ffe6df;
+  font-size: 0.85rem;
+}
+
+.save-warning-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Phase 1B & Phase 2: HD-2D Atmosphere, Ghost HP Bar, Hit-Flash, Intent & Cut-In
+   ========================================================================== */
+.biome-atmosphere-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  image-rendering: pixelated;
+  opacity: 0.9;
+}
+
+.bar-track {
+  position: relative;
+}
+
+.bar-ghost {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgba(254, 240, 138, 0.85), rgba(251, 146, 60, 0.9));
+  transition: width 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+  z-index: 0;
+}
+
+.bar-track .bar-fill {
+  position: relative;
+  z-index: 1;
+  transition: width 0.18s ease-out;
+}
+
+.bar-track .bar-label {
+  z-index: 2;
+}
+
+/* Crisp Hit-Flash on impact */
+@keyframes hd2dHitFlash {
+  0% {
+    filter: brightness(2.7) contrast(1.2) drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+  }
+  30% {
+    filter: brightness(1.5) contrast(1.1);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+.pedestal.anim-fx-hit .unit-sprite-stage,
+.pedestal.anim-fx-crit .unit-sprite-stage,
+.pedestal.anim-fx-vaporize .unit-sprite-stage,
+.pedestal.anim-fx-melt .unit-sprite-stage,
+.pedestal.anim-fx-overload .unit-sprite-stage,
+.pedestal.anim-fx-electro_charged .unit-sprite-stage,
+.pedestal.anim-fx-superconduct .unit-sprite-stage {
+  animation: hd2dHitFlash 0.28s ease-out;
+}
+
+/* Elemental Ground Glow beneath unit shadow */
+.unit-floor-shadow.shadow-aura-fire {
+  box-shadow: 0 0 16px 5px rgba(251, 113, 133, 0.55);
+}
+.unit-floor-shadow.shadow-aura-water {
+  box-shadow: 0 0 16px 5px rgba(56, 189, 248, 0.55);
+}
+.unit-floor-shadow.shadow-aura-ice {
+  box-shadow: 0 0 16px 5px rgba(125, 211, 252, 0.6);
+}
+.unit-floor-shadow.shadow-aura-lightning {
+  box-shadow: 0 0 16px 5px rgba(192, 132, 252, 0.6);
+}
+
+/* Enemy Intent Telegraph Badge */
+.enemy-intent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 12, 22, 0.88);
+  color: #f3e8d2;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.enemy-intent-badge.intent-danger {
+  background: rgba(127, 29, 29, 0.92);
+  border-color: rgba(252, 165, 165, 0.75);
+  color: #fee2e2;
+}
+
+.enemy-intent-badge.intent-element {
+  background: rgba(30, 41, 74, 0.92);
+  border-color: rgba(147, 197, 253, 0.65);
+  color: #dbeafe;
+}
+
+.enemy-intent-badge.intent-buff {
+  background: rgba(20, 63, 52, 0.9);
+  border-color: rgba(110, 231, 183, 0.6);
+  color: #d1fae5;
+}
+
+/* Keyboard focused target highlight */
+.pedestal.is-valid-target.is-kbd-focused {
+  outline: 2px solid rgba(250, 204, 21, 0.85);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Dramatic Ultimate / Sin Boss / Reaction Cut-In Banner */
+@keyframes cutInSlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scaleX(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scaleX(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scaleX(1.04);
+  }
+}
+
+.combat-cutin-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(250, 204, 21, 0.75);
+  background: linear-gradient(90deg, rgba(24, 16, 36, 0.92), rgba(74, 24, 48, 0.94), rgba(24, 16, 36, 0.92));
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75), 0 0 18px rgba(250, 204, 21, 0.3);
+  animation: cutInSlash 0.62s ease-out forwards;
+}
+
+.combat-cutin-banner.cutin-sin {
+  border-color: rgba(244, 63, 94, 0.85);
+  background: linear-gradient(90deg, rgba(28, 8, 16, 0.95), rgba(110, 16, 40, 0.96), rgba(28, 8, 16, 0.95));
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.8), 0 0 22px rgba(244, 63, 94, 0.4);
+}
+
+.cutin-actor {
+  font-size: 0.78rem;
+  color: #fde68a;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cutin-title {
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Enhance pixel monster lighting depth on HD-2D stages */
+.pixel-monster-sprite {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.65));
+}

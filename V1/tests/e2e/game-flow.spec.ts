@@ -126,8 +126,9 @@ test.describe('Radiant Spire V1.0 (6 Classes, 12 Ascendancies, Floors 1–50 & 3
     // Check Relic Vault tab (10 Boss Artifacts F5..F50)
     await page.getByTestId('forge-tab-relics').click();
     await expect(page.getByTestId('forge-relic-vault')).toBeVisible();
-    await expect(page.locator('[data-testid^="vault-relic-"]')).toHaveCount(10);
+    await expect(page.locator('[data-testid^="vault-relic-"]')).toHaveCount(14);
     await expect(page.getByTestId('vault-relic-artifact_f50_mammon_scale')).toBeVisible();
+    await expect(page.getByTestId('vault-relic-artifact_f100_lucifer_crown')).toBeVisible();
 
     // Switch to Supplies tab -> Buy Shard, Heal Potion, Resist Potion
     await page.getByTestId('forge-tab-supplies').click();
@@ -810,6 +811,50 @@ test.describe('Radiant Spire V1.0 (6 Classes, 12 Ascendancies, Floors 1–50 & 3
 
     // Assert floating damage callout has cleared cleanly (NOT frozen over status badges!)
     await expect(page.locator('.float-callout')).toHaveCount(0);
+
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('HD-2D Atmosphere, Enemy Intent Telegraph, SFX/BGM Toggles & Combat Keyboard Shortcuts', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+    page.on('pageerror', (err) => consoleErrors.push(err.message));
+
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+
+    // Toggle SFX Mute & BGM buttons in TopBar
+    const muteBtn = page.getByTestId('btn-toggle-mute');
+    const bgmBtn = page.getByTestId('btn-toggle-bgm');
+    await expect(muteBtn).toContainText('SFX');
+    await muteBtn.click();
+    await expect(muteBtn).toContainText('🔇');
+    await muteBtn.click();
+    await expect(muteBtn).toContainText('🔊');
+    await bgmBtn.click();
+    await expect(bgmBtn).toContainText('🎵 BGM');
+    await bgmBtn.click();
+    await expect(bgmBtn).toContainText('ปิด BGM');
+
+    // Enter Floor 1 combat
+    await page.getByTestId('hub-landmark-guild').click();
+    await page.getByTestId('tab-dungeon_gate').click();
+    await page.getByTestId('btn-start-floor-1').click();
+    await expect(page.getByTestId('combat-arena')).toBeVisible();
+
+    // Verify Biome Atmosphere Canvas & Enemy Intent badge render
+    await expect(page.getByTestId('biome-particles-1')).toBeVisible();
+    await expect(page.getByTestId('enemy-intent-rank-1')).toBeVisible();
+
+    // Wait for a hero turn, then use keyboard shortcut 'p' (Pass Turn) and confirm log updates
+    await expect(page.getByTestId('btn-combat-pass')).toBeEnabled({ timeout: 10000 });
+    await page.keyboard.press('p');
+    await expect(page.getByTestId('combat-log')).toContainText('ข้ามเทิร์น');
 
     expect(consoleErrors).toEqual([]);
   });

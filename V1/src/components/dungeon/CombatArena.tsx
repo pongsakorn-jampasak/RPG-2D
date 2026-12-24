@@ -10,12 +10,15 @@ import {
   getUnitEffectiveStats,
   getValidTargetIds,
   hasUnlockedUltimate,
+  predictEnemyIntent,
   previewSkillOnTarget,
 } from '../../engine/combat';
+import { playCombatEventSfx, playSfx } from '../../engine/sfx';
 import { useGame } from '../../state/gameStore';
-import type { CombatEventFX, CombatUnit, ElementAura } from '../../types/game';
+import type { BiomeId, CombatEventFX, CombatUnit, ElementAura } from '../../types/game';
 import { HeroDetailModal } from '../common/HeroDetailModal';
 import { RankDots } from '../common/RankDots';
+import { BiomeAtmosphereCanvas } from '../visuals/BiomeAtmosphereCanvas';
 import { ElementIcon, SkullIcon } from '../visuals/Icons';
 import { SkillVfxOverlay, type SpriteAnimRow } from '../visuals/SpriteAnimator';
 import { UnitSprite } from '../visuals/UnitSprite';
@@ -27,7 +30,7 @@ const AURA_LABELS: Record<ElementAura, string> = {
   lightning: 'ประจุไฟฟ้า',
 };
 
-const BattlefieldBackdrop: React.FC<{ biomeId: 1 | 2 | 3 | 4 | 5 }> = ({ biomeId }) => {
+const BattlefieldBackdrop: React.FC<{ biomeId: BiomeId }> = ({ biomeId }) => {
   return (
     <div className={`stage-scenery-wrap biome-scenery-${biomeId}`} aria-hidden="true">
       <img
@@ -61,7 +64,7 @@ function getLogLineClass(line: string): string {
 }
 
 export const CombatArena: React.FC = () => {
-  const { state, dispatch, combatSpeed, toggleCombatSpeed, openGuide } = useGame();
+  const { state, dispatch, combatSpeed, toggleCombatSpeed, openGuide, guideCategory } = useGame();
   const run = state.activeRun;
   const combat = run?.combat;
 
@@ -71,7 +74,9 @@ export const CombatArena: React.FC = () => {
   const [inspectHeroId, setInspectHeroId] = useState<string | null>(null);
   const [activeAnimFx, setActiveAnimFx] = useState<CombatEventFX | null>(null);
   const [activeCalloutFx, setActiveCalloutFx] = useState<CombatEventFX | null>(null);
+  const [cutInBanner, setCutInBanner] = useState<{ id: string; actor: string; title: string; tone: string } | null>(null);
   const lastSeenFxIdRef = useRef<string | null>(combat?.lastFx?.id ?? null);
+  const lastSkillByHeroRef = useRef<Record<string, string>>({});
 
   // Reset one-shot FX state when entering a new floor/encounter
   useEffect(() => {
@@ -89,6 +94,31 @@ export const CombatArena: React.FC = () => {
 
     setActiveAnimFx(incoming);
     setActiveCalloutFx(incoming);
+    playCombatEventSfx(incoming);
+
+    // Dramatic Cut-In Banner for Sin Boss skills or major Elemental Reactions
+    const actorUnit =
+      combat?.heroes.find((h) => h.id === incoming.actorId) ??
+      combat?.enemies.find((e) => e.id === incoming.actorId);
+    const cutInMap: Partial<Record<CombatEventFX['kind'], { title: string; tone: string }>> = {
+      sin_skill: { title: '👑 ท่าไม้ตายบาปมหันต์!', tone: 'sin' },
+      vaporize: { title: '💧🔥 VAPORIZE · ระเหย 1.75×!', tone: 'reaction' },
+      melt: { title: '🔥❄️ MELT · ละลาย 2.00×!', tone: 'reaction' },
+      overload: { title: '🔥⚡ OVERLOAD · โอเวอร์โหลด!', tone: 'reaction' },
+    };
+    const cutInSpec = cutInMap[incoming.kind];
+    let cutInTimer: number | null = null;
+    if (cutInSpec && actorUnit) {
+      setCutInBanner({
+        id: incoming.id,
+        actor: actorUnit.name,
+        title: cutInSpec.title,
+        tone: cutInSpec.tone,
+      });
+      cutInTimer = window.setTimeout(() => {
+        setCutInBanner((cur) => (cur?.id === incoming.id ? null : cur));
+      }, 620);
+    }
 
     // 4-frame action cycle (~460ms) -> auto-return all units cleanly to 'idle'
     const animTimer = window.setTimeout(() => {
@@ -103,6 +133,7 @@ export const CombatArena: React.FC = () => {
     return () => {
       window.clearTimeout(animTimer);
       window.clearTimeout(calloutTimer);
+      if (cutInTimer !== null) window.clearTimeout(cutInTimer);
     };
   }, [combat?.lastFx]);
 
@@ -130,6 +161,11 @@ export const CombatArena: React.FC = () => {
     if (!combat || !activeUnit || !isHeroTurn) return null;
     if (selectedSkillId && canUseSkill(combat, activeUnit, selectedSkillId).ok) {
       return selectedSkillId;
+    }
+    // Cursor memory: restore this hero's last chosen skill if still usable
+    const remembered = lastSkillByHeroRef.current[activeUnit.id];
+    if (remembered && canUseSkill(combat, activeUnit, remembered).ok) {
+      return remembered;
     }
     const firstUsable = equippedActorSkills.find((s) => canUseSkill(combat, activeUnit, s.id).ok);
     return firstUsable?.id ?? null;
@@ -171,6 +207,141 @@ export const CombatArena: React.FC = () => {
     );
   }, [activeUnit, selectedSkill, previewTarget, run]);
 
+  // Play victory / defeat SFX once when encounter concludes
+  const lastStatusRef = useRef<string | undefined>(combat?.status);
+  useEffect(() => {
+    const status = combat?.status;
+    if (status && status !== lastStatusRef.current) {
+      if (status === 'victory') playSfx('victory');
+      else if (status === 'defeat') playSfx('defeat');
+    }
+    lastStatusRef.current = status;
+  }, [combat?.status]);
+
+  // Combat keyboard shortcuts (quick-commands):
+  // 1-4 = active skills, U/5 = ultimate, Enter/Space = cast on preview target,
+  // P = pass turn, H = toggle heal potion, Esc = cancel potion/selection
+  useEffect(() => {
+    if (!run || !combat || !isHeroTurn || !activeUnit || inspectHeroId || guideCategory) {
+      return;
+    }
+
+    const activeSkillsOnly = equippedActorSkills.filter((s) => s.kind !== 'ultimate');
+    const ultimateSkill = equippedActorSkills.find((s) => s.kind === 'ultimate') ?? null;
+
+    const triggerSkillById = (skillId: string) => {
+      const sk = SKILLS[skillId];
+      if (!sk || !canUseSkill(combat, activeUnit, skillId).ok) return;
+      setPotionMode(false);
+      if (
+        sk.targetScope === 'self' ||
+        sk.targetScope === 'ally_all' ||
+        sk.targetScope === 'enemy_all' ||
+        sk.targetScope === 'enemy_back3'
+      ) {
+        dispatch({ type: 'COMBAT_USE_SKILL', actorId: activeUnit.id, skillId: sk.id });
+        setSelectedSkillId(null);
+      } else {
+        setSelectedSkillId(skillId);
+        playSfx('ui_click');
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const targetEl = e.target as HTMLElement | null;
+      if (
+        targetEl &&
+        (targetEl.tagName === 'INPUT' ||
+          targetEl.tagName === 'TEXTAREA' ||
+          targetEl.tagName === 'SELECT' ||
+          targetEl.isContentEditable)
+      ) {
+        return;
+      }
+
+      const key = e.key.toLowerCase();
+      if (key >= '1' && key <= '4') {
+        const idx = Number(key) - 1;
+        const skill = activeSkillsOnly[idx];
+        if (skill) {
+          e.preventDefault();
+          triggerSkillById(skill.id);
+        }
+        return;
+      }
+      if ((key === 'u' || key === '5') && ultimateSkill) {
+        e.preventDefault();
+        triggerSkillById(ultimateSkill.id);
+        return;
+      }
+      if (key === 'p') {
+        e.preventDefault();
+        dispatch({ type: 'COMBAT_PASS', actorId: activeUnit.id });
+        return;
+      }
+      if (key === 'h' && run.potionsLeft > 0) {
+        e.preventDefault();
+        setPotionMode((v) => !v);
+        playSfx('ui_click');
+        return;
+      }
+      if (key === 'escape') {
+        if (potionMode || selectedSkillId) {
+          e.preventDefault();
+          setPotionMode(false);
+          setSelectedSkillId(null);
+          setHoveredTargetId(null);
+        }
+        return;
+      }
+      if ((key === 'arrowleft' || key === 'arrowright' || key === 'tab') && !potionMode) {
+        const targetList = Array.from(validTargets);
+        if (targetList.length > 1) {
+          e.preventDefault();
+          const currentId = previewTarget?.id ?? targetList[0];
+          const curIdx = Math.max(0, targetList.indexOf(currentId));
+          const delta = key === 'arrowleft' || (key === 'tab' && e.shiftKey) ? -1 : 1;
+          const nextIdx = (curIdx + delta + targetList.length) % targetList.length;
+          setHoveredTargetId(targetList[nextIdx]);
+          playSfx('ui_click');
+        }
+        return;
+      }
+      if ((key === 'enter' || key === ' ') && !potionMode && selectedSkill && previewTarget) {
+        if (validTargets.has(previewTarget.id)) {
+          e.preventDefault();
+          lastSkillByHeroRef.current[activeUnit.id] = selectedSkill.id;
+          dispatch({
+            type: 'COMBAT_USE_SKILL',
+            actorId: activeUnit.id,
+            skillId: selectedSkill.id,
+            targetId: previewTarget.id,
+          });
+          setSelectedSkillId(null);
+          setHoveredTargetId(null);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    run,
+    combat,
+    isHeroTurn,
+    activeUnit,
+    inspectHeroId,
+    guideCategory,
+    equippedActorSkills,
+    potionMode,
+    selectedSkillId,
+    selectedSkill,
+    previewTarget,
+    validTargets,
+    dispatch,
+  ]);
+
   if (!run || !combat) return null;
 
   const livingHeroes = combat.heroes.filter((h) => !h.isDead).sort((a, b) => a.rank - b.rank);
@@ -208,6 +379,7 @@ export const CombatArena: React.FC = () => {
 
     if (!selectedSkill || !validTargets.has(unit.id)) return;
 
+    lastSkillByHeroRef.current[activeUnit.id] = selectedSkill.id;
     dispatch({
       type: 'COMBAT_USE_SKILL',
       actorId: activeUnit.id,
@@ -316,6 +488,18 @@ export const CombatArena: React.FC = () => {
                   : `ทองในกระเป๋า Run: ${run.bag.gold}G (กดจ่ายภาษีลดแรงท่าใหญ่ได้)`}
               </span>
             )}
+            {sinBoss.sinBossId === 'satan' && (
+              <span>บาปที่ 4 (โทสะ): แพ้ธาตุน้ำ/น้ำแข็ง · ระวังคอมโบไฟ-สายฟ้า (Overload) และการฟันคริหนัก!</span>
+            )}
+            {sinBoss.sinBossId === 'leviathan' && (
+              <span>บาปที่ 5 (ริษยา): แพ้สายฟ้า/ไฟ · ระวังน้ำท่วมทั้งทีม + โล่น้ำแข็ง และสกิลลด ATK/PROT!</span>
+            )}
+            {sinBoss.sinBossId === 'belphegor' && (
+              <span>บาปที่ 6 (เกียจคร้าน): แพ้ไฟ/สายฟ้า · เกราะหนาและลดฮีล แนะนำใช้ Overload ทลายเกราะ!</span>
+            )}
+            {sinBoss.sinBossId === 'lucifer' && (
+              <span>บาปที่ 7 (อัตตา · Final Boss): ราชันย์ยอดหอคอยชั้น 100 · แพ้น้ำ/น้ำแข็ง ระวัง Morningstar ทั้งสนาม!</span>
+            )}
           </div>
         );
       })()}
@@ -361,6 +545,18 @@ export const CombatArena: React.FC = () => {
         }`}
       >
         <BattlefieldBackdrop biomeId={combat.biome ?? getBiomeForFloor(combat.floor)} />
+        <BiomeAtmosphereCanvas biomeId={combat.biome ?? getBiomeForFloor(combat.floor)} />
+
+        {cutInBanner && (
+          <div
+            key={cutInBanner.id}
+            className={`combat-cutin-banner cutin-${cutInBanner.tone}`}
+            data-testid="combat-cutin-banner"
+          >
+            <span className="cutin-actor">{cutInBanner.actor}</span>
+            <strong className="cutin-title">{cutInBanner.title}</strong>
+          </div>
+        )}
 
         {/* Hero Side (Rank 4 -> Rank 1) */}
         <div className="battle-side battle-side-heroes">
@@ -481,7 +677,10 @@ export const CombatArena: React.FC = () => {
                         animTriggerId={fx?.id}
                         size={104}
                       />
-                      <div className="unit-floor-shadow" aria-hidden="true" />
+                      <div
+                        className={`unit-floor-shadow ${unit.aura ? `shadow-aura-${unit.aura.element}` : ''}`}
+                        aria-hidden="true"
+                      />
                     </div>
 
                     <div className="unit-plate">
@@ -504,6 +703,10 @@ export const CombatArena: React.FC = () => {
                         </div>
                       </div>
                       <div className="bar-track bar-hp">
+                        <div
+                          className="bar-ghost"
+                          style={{ width: `${Math.round((unit.hp / unit.maxHp) * 100)}%` }}
+                        />
                         <div
                           className="bar-fill"
                           style={{ width: `${Math.round((unit.hp / unit.maxHp) * 100)}%` }}
@@ -556,6 +759,8 @@ export const CombatArena: React.FC = () => {
                 : 'idle';
 
             const enemyTooltip = `${unit.name} · ATK ${eff.atk} · PROT ${eff.prot}% · DODGE ${eff.dodge}% · 🔥${eff.fireRes}% 💧${eff.waterRes}% ❄${eff.iceRes}% ⚡${eff.lightningRes}%`;
+            const intent = predictEnemyIntent(combat, unit);
+            const isKbdFocused = Boolean(isTargeted && previewTarget?.id === unit.id);
 
             return (
               <div
@@ -563,6 +768,8 @@ export const CombatArena: React.FC = () => {
                 className={`pedestal has-unit ${unit.size === 2 ? 'pedestal-boss' : ''} ${
                   isActing ? 'is-acting' : ''
                 } ${isTargeted ? 'is-valid-target' : ''} ${
+                  isKbdFocused ? 'is-kbd-focused' : ''
+                } ${
                   isFxActor ? 'anim-lunge-left' : ''
                 } ${isFxTarget ? `anim-fx-${fx?.kind}` : ''}`}
                 onClick={() => handleUnitClick(unit)}
@@ -572,6 +779,13 @@ export const CombatArena: React.FC = () => {
                 data-testid={`enemy-unit-rank-${unit.rank}`}
               >
                 <div className="unit-badges-top">
+                  <span
+                    className={`enemy-intent-badge intent-${intent.kind}`}
+                    title={intent.detail}
+                    data-testid={`enemy-intent-rank-${unit.rank}`}
+                  >
+                    {intent.icon} {intent.label}
+                  </span>
                   {unit.aura && (
                     <span
                       className={`aura-pill aura-${unit.aura.element}`}
@@ -646,7 +860,10 @@ export const CombatArena: React.FC = () => {
                     animTriggerId={fx?.id}
                     size={96}
                   />
-                  <div className="unit-floor-shadow" aria-hidden="true" />
+                  <div
+                    className={`unit-floor-shadow ${unit.aura ? `shadow-aura-${unit.aura.element}` : ''}`}
+                    aria-hidden="true"
+                  />
                 </div>
 
                 <div className="unit-plate unit-plate-enemy">
@@ -654,6 +871,10 @@ export const CombatArena: React.FC = () => {
                     <strong>{unit.name}</strong>
                   </div>
                   <div className="bar-track bar-hp bar-hp-enemy">
+                    <div
+                      className="bar-ghost"
+                      style={{ width: `${Math.round((unit.hp / unit.maxHp) * 100)}%` }}
+                    />
                     <div
                       className="bar-fill"
                       style={{ width: `${Math.round((unit.hp / unit.maxHp) * 100)}%` }}
@@ -795,9 +1016,10 @@ export const CombatArena: React.FC = () => {
                   onClick={() =>
                     activeUnit && dispatch({ type: 'COMBAT_PASS', actorId: activeUnit.id })
                   }
+                  title="ข้ามเทิร์น (คีย์ลัด: P)"
                   data-testid="btn-combat-pass"
                 >
-                  ⏭ ข้ามเทิร์น
+                  ⏭ ข้ามเทิร์น <span className="hotkey-badge">P</span>
                 </button>
                 <button
                   type="button"
@@ -866,6 +1088,18 @@ export const CombatArena: React.FC = () => {
                 const scaled = getScaledSkill(skill, lv);
                 const cd = activeUnit.cooldowns[skill.id] ?? 0;
                 const isSelected = !potionMode && effectiveSelectedSkillId === skill.id;
+                const activeSlotIdx =
+                  skill.kind === 'ultimate'
+                    ? -1
+                    : equippedActorSkills
+                        .filter((s) => s.kind !== 'ultimate')
+                        .findIndex((s) => s.id === skill.id);
+                const hotkeyLabel =
+                  skill.kind === 'ultimate'
+                    ? 'U'
+                    : activeSlotIdx >= 0 && activeSlotIdx < 4
+                      ? String(activeSlotIdx + 1)
+                      : null;
                 return (
                   <button
                     key={skill.id}
@@ -874,11 +1108,16 @@ export const CombatArena: React.FC = () => {
                       skill.kind === 'ultimate' ? 'skill-btn-ult' : ''
                     } ${isSelected ? 'is-selected' : ''}`}
                     disabled={!check.ok}
-                    title={check.ok ? scaled.dynamicDescription : check.reason}
+                    title={
+                      check.ok
+                        ? `${scaled.dynamicDescription}${hotkeyLabel ? ` [คีย์ลัด: ${hotkeyLabel}]` : ''}`
+                        : check.reason
+                    }
                     onClick={() => handleSkillClick(skill.id)}
                     data-testid={`skill-btn-${skill.id}`}
                   >
                     <div className="skill-btn-top">
+                      {hotkeyLabel && <span className="hotkey-badge">{hotkeyLabel}</span>}
                       <ElementIcon element={skill.element} size={15} />
                       <strong>{skill.name}</strong>
                       <span className="skill-btn-lv">

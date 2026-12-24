@@ -22,6 +22,14 @@ import {
   useResistPotionDuringCombat,
 } from '../engine/dungeon';
 import {
+  getBgmEnabled,
+  getSfxMuted,
+  playSfx,
+  setBgmEnabled,
+  setBgmMood,
+  setSfxMuted,
+} from '../engine/sfx';
+import {
   importSaveJson,
   loadStateFromLocalStorage,
   saveStateToLocalStorage,
@@ -263,6 +271,12 @@ interface GameContextValue {
   dispatch: React.Dispatch<GameAction>;
   combatSpeed: 1 | 2;
   toggleCombatSpeed: () => void;
+  isMuted: boolean;
+  toggleMute: () => void;
+  isBgmEnabled: boolean;
+  toggleBgm: () => void;
+  saveWarning: string | null;
+  dismissSaveWarning: () => void;
   townResetEpoch: number;
   guideCategory: GuideCategoryId | null;
   openGuide: (category?: GuideCategoryId) => void;
@@ -278,6 +292,9 @@ function initGameState(): GameState {
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, rawDispatch] = useReducer(gameReducer, undefined, initGameState);
   const [combatSpeed, setCombatSpeed] = React.useState<1 | 2>(1);
+  const [isMuted, setIsMuted] = React.useState<boolean>(() => getSfxMuted());
+  const [isBgmEnabled, setIsBgmEnabled] = React.useState<boolean>(() => getBgmEnabled());
+  const [saveWarning, setSaveWarning] = React.useState<string | null>(null);
   const [townResetEpoch, setTownResetEpoch] = React.useState<number>(0);
   const [guideCategory, setGuideCategory] = React.useState<GuideCategoryId | null>(null);
 
@@ -292,6 +309,36 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCombatSpeed((s) => (s === 1 ? 2 : 1));
   }, []);
 
+  const toggleMute = React.useCallback(() => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      setSfxMuted(next);
+      if (next) {
+        setBgmEnabled(false);
+        setIsBgmEnabled(false);
+      } else {
+        playSfx('ui_click');
+      }
+      return next;
+    });
+  }, []);
+
+  const toggleBgm = React.useCallback(() => {
+    setIsBgmEnabled((prev) => {
+      const next = !prev;
+      if (next && getSfxMuted()) {
+        setSfxMuted(false);
+        setIsMuted(false);
+      }
+      setBgmEnabled(next);
+      return next;
+    });
+  }, []);
+
+  const dismissSaveWarning = React.useCallback(() => {
+    setSaveWarning(null);
+  }, []);
+
   const openGuide = React.useCallback((category: GuideCategoryId = 'combos') => {
     setGuideCategory(category);
   }, []);
@@ -301,8 +348,25 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    saveStateToLocalStorage(state);
+    const res = saveStateToLocalStorage(state);
+    if (!res.ok && res.error) {
+      setSaveWarning(res.error);
+    } else {
+      setSaveWarning((prev) => (prev ? null : prev));
+    }
   }, [state]);
+
+  // Sync procedural BGM mood with current scene (Town / Dungeon / Boss)
+  useEffect(() => {
+    const combat = state.activeRun?.combat;
+    if (!state.activeRun) {
+      setBgmMood('town');
+    } else if (combat?.enemies.some((e) => !e.isDead && (e.sinBossId || e.isBossOrMiniBoss))) {
+      setBgmMood('boss');
+    } else {
+      setBgmMood('dungeon');
+    }
+  }, [state.activeRun]);
 
   useEffect(() => {
     const combat = state.activeRun?.combat;
@@ -324,6 +388,12 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
         dispatch,
         combatSpeed,
         toggleCombatSpeed,
+        isMuted,
+        toggleMute,
+        isBgmEnabled,
+        toggleBgm,
+        saveWarning,
+        dismissSaveWarning,
         townResetEpoch,
         guideCategory,
         openGuide,

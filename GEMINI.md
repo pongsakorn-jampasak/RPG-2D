@@ -89,3 +89,22 @@ npm test
 npm run test:e2e
 ```
 *(หากต้องการดูภาพการทดสอบ Playwright แบบเปิดหน้าต่าง UI ใช้ `npm run test:e2e:ui`)*
+
+---
+
+## 4. อัปเดต V2.0 — Visual Overhaul, Combat UX/Audio, Refactor & Floors 51–100
+
+- **P0 / P1 Fixes:** ปิดบั๊กสลับเกราะ `+HP` ฮีลเต็มฟรีใน `dungeon.ts` (`equipRunBagItem`), แจ้งเตือน UI เมื่อ `localStorage` เต็ม (`QuotaExceededError`), ปรับ `PROT` ช่วง `>50%..82%` เป็น smooth diminishing return (`50 / (50 + prot)`), และเปลี่ยน ID artifact มาใช้ `engine/rng.ts`
+- **HD-2D Visual Overhaul & Combat Juice:** สร้างฉากสนามรบ HD-2D ใหม่ครบ 9 ไบโอม (`battle-biome-1.png`–`9.png`), ตรา `ui-vs-crest.png`, สไปรต์บอส 7 บาป และมอนสเตอร์ HD-2D, เพิ่ม `BiomeAtmosphereCanvas` (ละอองบรรยากาศประจำไบโอม), Trailing Ghost HP Bar, Hit-Flash, Elemental Floor Glow, และ Cut-In Banner
+- **Combat UX & Web Audio:** เพิ่ม Enemy Intent / Telegraph (`engine/combat/intent.ts`), คีย์ลัดครบชุด (`1–4`, `U/5`, `←/→/Tab`, `Enter/Space`, `P`, `H`, `Esc`) + Cursor Memory, และระบบ Web Audio SFX + Ambient BGM (`engine/sfx.ts`) พร้อมปุ่มแยกเปิด-ปิดใน `TopBar`
+- **Performance & Refactor:** ใส่ SVG Favicon ใน `V1/index.html`, Code Splitting ใน `V1/vite.config.ts` (0 chunk warnings), แยก `combat/math.ts` + `combat/intent.ts` และแยก `main.css` เป็น 6 partials (`V1/src/styles/partials/`)
+- **Floors 51–100 & บอส 7 บาป #4–#7:** ขยายเป็น 100 ชั้น · 9 ไบโอม · 20 Checkpoints (`1..95`) · 9 Item Tiers · 14 Boss Artifacts พร้อมบอส #4 ซาตาน (F60), #5 เลวีอาธาน (F75), #6 เบลเฟกอร์ (F85), #7 ลูซิเฟอร์ (F100 · `victory_v2`)
+- **ผลทดสอบล่าสุด (V2.0):** Vitest **14/14 files (60/60 tests)**, `npm run build` **0 errors**, Electron syntax **PASSED**, Playwright E2E **6/6 tests (0 console errors)**
+
+---
+
+## 5. Antigravity Game Dev Skills (Installed Combo)
+
+For any game-development task, load the `router` skill first (`.agents/skills/router/SKILL.md`) and follow the skill it points to.
+- Core skills: `.agents/skills/` (83 folders: `router` + 82 game-dev skills, e.g., `rpg`, `web-game-playtest`, `game-ui-ux`, `game-feel`, `performance-optimization`, `save-systems`)
+- Genre & design references: `references/genres/chipsets/` (especially `turn-based-jrpg.md` and `tactical-rpg.md`), `references/genres/art-direction.md`, `references/templates/`

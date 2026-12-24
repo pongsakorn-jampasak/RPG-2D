@@ -37,8 +37,12 @@ export const RARITY_STAT_SCALE: Record<ItemRarity, number> = {
   artifact: 1.5,
 };
 
-/** 5 Tiers across Floors 1-50: F1-10 (T1), F11-20 (T2), F21-30 (T3), F31-40 (T4), F41-50 (T5) */
-export function getItemTierForFloor(floor: number): 1 | 2 | 3 | 4 | 5 {
+/** 9 Tiers across Floors 1-100: F1-10 (T1) .. F41-50 (T5), F51-60 (T6), F61-75 (T7), F76-85 (T8), F86-100 (T9) */
+export function getItemTierForFloor(floor: number): 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 {
+  if (floor >= 86) return 9;
+  if (floor >= 76) return 8;
+  if (floor >= 61) return 7;
+  if (floor >= 51) return 6;
   if (floor >= 41) return 5;
   if (floor >= 31) return 4;
   if (floor >= 21) return 3;
@@ -47,12 +51,16 @@ export function getItemTierForFloor(floor: number): 1 | 2 | 3 | 4 | 5 {
 }
 
 /** Multiplier applied to base tier-1 roll ranges per depth tier */
-export const ITEM_TIER_SCALE: Record<1 | 2 | 3 | 4 | 5, number> = {
+export const ITEM_TIER_SCALE: Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9, number> = {
   1: 1.0,
   2: 1.45,
   3: 1.95,
   4: 2.55,
   5: 3.2,
+  6: 3.85,
+  7: 4.55,
+  8: 5.3,
+  9: 6.1,
 };
 
 export const AFFIX_LABELS: Record<AffixStat, { label: string; suffix: string }> = {
@@ -109,7 +117,7 @@ export const MAIN_STAT_RANGES: Record<AffixStat, StatRollRange> = {
 
 export function getTierAdjustedRange(
   cfg: StatRollRange,
-  tier: 1 | 2 | 3 | 4 | 5
+  tier: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 ): [number, number] {
   const [lo, hi] = cfg.baseRange;
   if (cfg.tierScaleMode === 'full') {

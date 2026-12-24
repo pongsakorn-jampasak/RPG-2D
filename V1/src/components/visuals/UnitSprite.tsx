@@ -34,9 +34,33 @@ const PIXEL_MONSTER_IDS = new Set([
   'avarice_mage',
   'vault_archon',
   'sin_mammon',
+  'cinder_berserker',
+  'magma_hound',
+  'wrath_warden',
+  'sin_satan',
+  'mirror_stalker',
+  'envious_wisp',
+  'abyssal_reflector',
+  'sin_leviathan',
+  'sloth_automaton',
+  'dream_weaver',
+  'somnus_knight',
+  'sin_belphegor',
+  'seraph_sentinel',
+  'gilded_zealot',
+  'fallen_seraph',
+  'sin_lucifer',
 ]);
 
-const SIN_BOSS_IDS = new Set(['sin_asmodeus', 'sin_beelzebub', 'sin_mammon']);
+const SIN_BOSS_IDS = new Set([
+  'sin_asmodeus',
+  'sin_beelzebub',
+  'sin_mammon',
+  'sin_satan',
+  'sin_leviathan',
+  'sin_belphegor',
+  'sin_lucifer',
+]);
 const LARGE_BOSS_IDS = new Set([
   'ancient_vine_lord',
   'abyssal_lich',
@@ -46,6 +70,10 @@ const LARGE_BOSS_IDS = new Set([
   'rot_butcher',
   'bullion_golem',
   'vault_archon',
+  'wrath_warden',
+  'abyssal_reflector',
+  'somnus_knight',
+  'fallen_seraph',
 ]);
 
 interface UnitSpriteProps {

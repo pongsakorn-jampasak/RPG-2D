@@ -41,6 +41,24 @@ export function getBossIdForFloor(floor: number): string | null {
       return 'vault_archon';
     case 50:
       return 'sin_mammon';
+    case 55:
+      return 'wrath_warden';
+    case 60:
+      return 'sin_satan';
+    case 65:
+    case 70:
+      return 'abyssal_reflector';
+    case 75:
+      return 'sin_leviathan';
+    case 80:
+      return 'somnus_knight';
+    case 85:
+      return 'sin_belphegor';
+    case 90:
+    case 95:
+      return 'fallen_seraph';
+    case 100:
+      return 'sin_lucifer';
     default:
       return null;
   }
@@ -68,6 +86,24 @@ export function pickEncounterMonsters(floor: number, rng: RngFn = defaultRng): s
       return ['vault_archon', 'gilded_automaton', 'tax_collector_imp', 'avarice_mage'];
     case 50:
       return ['sin_mammon', 'tax_collector_imp', 'avarice_mage'];
+    case 55:
+      return ['wrath_warden', 'cinder_berserker', 'magma_hound'];
+    case 60:
+      return ['sin_satan', 'cinder_berserker', 'magma_hound'];
+    case 65:
+    case 70:
+      return ['abyssal_reflector', 'mirror_stalker', 'envious_wisp'];
+    case 75:
+      return ['sin_leviathan', 'mirror_stalker', 'envious_wisp'];
+    case 80:
+      return ['somnus_knight', 'sloth_automaton', 'dream_weaver'];
+    case 85:
+      return ['sin_belphegor', 'sloth_automaton', 'dream_weaver'];
+    case 90:
+    case 95:
+      return ['fallen_seraph', 'seraph_sentinel', 'gilded_zealot'];
+    case 100:
+      return ['sin_lucifer', 'seraph_sentinel', 'gilded_zealot'];
   }
 
   const biome = getBiomeForFloor(floor);
@@ -397,14 +433,37 @@ export function resolveCombatAftermath(state: GameState, rng: RngFn = defaultRng
   const nextElementBuff = Math.max(0, run.elementBuffFloorsLeft - 1);
   const nextHighest = Math.max(state.highestFloorCleared, run.currentFloor);
 
-  // ★ Floor 50 cleared (Mammon, 3rd Sin Boss) -> V1.0 Victory Milestone!
+  // ★ Floor 100 cleared (Lucifer, 7th Sin Boss) -> V2.0 Grand Finale Victory!
   if (run.currentFloor >= MAX_DUNGEON_FLOOR) {
     return {
       ...state,
       roster: updatedRoster,
       claimedBossArtifacts: nextClaimedArtifacts,
-      unlockedCheckpoint: Math.max(state.unlockedCheckpoint, 45),
+      unlockedCheckpoint: Math.max(state.unlockedCheckpoint, 95),
       highestFloorCleared: MAX_DUNGEON_FLOOR,
+      v1Cleared: true,
+      v2Cleared: true,
+      activeRun: {
+        ...run,
+        heroSnapshots: nextSnapshots,
+        bag: nextBag,
+        elementBuffFloorsLeft: nextElementBuff,
+        phase: 'victory_v2',
+        combat: null,
+        recentDrops: droppedItems,
+        lastRoomSummary: rewardSummary,
+      },
+    };
+  }
+
+  // ★ Floor 50 cleared (Mammon, 3rd Sin Boss) -> V1.0 Milestone + Unlocks Checkpoint 50 & Floors 51-100!
+  if (run.currentFloor === 50) {
+    return {
+      ...state,
+      roster: updatedRoster,
+      claimedBossArtifacts: nextClaimedArtifacts,
+      unlockedCheckpoint: Math.max(state.unlockedCheckpoint, 50),
+      highestFloorCleared: nextHighest,
       v1Cleared: true,
       activeRun: {
         ...run,
@@ -552,7 +611,6 @@ export function equipRunBagItem(
     return state;
   }
 
-  const oldStats = computeHeroStats(hero);
   const previousItem = hero.equipment[item.slot];
   const updatedHero: Hero = {
     ...hero,
@@ -563,11 +621,10 @@ export function equipRunBagItem(
   };
   const newStats = computeHeroStats(updatedHero);
 
-  const hpDelta = newStats.maxHp - oldStats.maxHp;
+  // Preserve absolute HP clamped to new maxHp (and preserve 0 HP at Death's Door)
+  // so swapping +HP gear back and forth cannot be exploited as free healing.
   const adjustedHp =
-    hpDelta > 0
-      ? clamp(snap.hp + hpDelta, 1, newStats.maxHp)
-      : clamp(snap.hp, 1, newStats.maxHp);
+    snap.hp <= 0 || snap.isDeathsDoor ? 0 : clamp(snap.hp, 1, newStats.maxHp);
 
   const nextBagItems = run.bag.items.filter((i) => i.id !== itemId);
   if (previousItem) {

@@ -1,10 +1,12 @@
-import type { MonsterDef } from '../types/game';
+import type { BiomeId, MonsterDef } from '../types/game';
 
-export const MAX_DUNGEON_FLOOR = 50;
-export const CHECKPOINT_FLOORS = [1, 5, 10, 15, 20, 25, 30, 35, 40, 45] as const;
+export const MAX_DUNGEON_FLOOR = 100;
+export const CHECKPOINT_FLOORS = [
+  1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95,
+] as const;
 
 export interface BiomeMeta {
-  id: 1 | 2 | 3 | 4 | 5;
+  id: BiomeId;
   name: string;
   nameEn: string;
   floorRange: [number, number];
@@ -16,7 +18,7 @@ export interface BiomeMeta {
   sinName?: string;
 }
 
-export const BIOMES: Record<1 | 2 | 3 | 4 | 5, BiomeMeta> = {
+export const BIOMES: Record<BiomeId, BiomeMeta> = {
   1: {
     id: 1,
     name: 'ป่าแสงอรุณใต้หอคอย',
@@ -75,9 +77,61 @@ export const BIOMES: Record<1 | 2 | 3 | 4 | 5, BiomeMeta> = {
     bossTitle: 'ชั้น 50: จอมปีศาจแมมมอน (โลภะ)',
     sinName: 'บาปที่ 3 · โลภะ (Greed)',
   },
+  6: {
+    id: 6,
+    name: 'หุบเหวเพลิงโทสะ',
+    nameEn: 'Chasm of Wrath',
+    floorRange: [51, 60],
+    accentColor: '#fb923c',
+    bgTop: '#2a0d0a',
+    bgMid: '#461510',
+    bgBottom: '#170a09',
+    bossTitle: 'ชั้น 60: จอมปีศาจซาตาน (โทสะ)',
+    sinName: 'บาปที่ 4 · โทสะ (Wrath)',
+  },
+  7: {
+    id: 7,
+    name: 'กระจกเงาริษยา',
+    nameEn: 'Mirror Hall of Envy',
+    floorRange: [61, 75],
+    accentColor: '#2dd4bf',
+    bgTop: '#082026',
+    bgMid: '#0f3840',
+    bgBottom: '#08151a',
+    bossTitle: 'ชั้น 75: จอมปีศาจเลวีอาธาน (ริษยา)',
+    sinName: 'บาปที่ 5 · ริษยา (Envy)',
+  },
+  8: {
+    id: 8,
+    name: 'วิหารนิทราเกียจคร้าน',
+    nameEn: 'Slumbering Sanctum of Sloth',
+    floorRange: [76, 85],
+    accentColor: '#c084fc',
+    bgTop: '#1a102b',
+    bgMid: '#2b1847',
+    bgBottom: '#110c1c',
+    bossTitle: 'ชั้น 85: จอมปีศาจเบลเฟกอร์ (เกียจคร้าน)',
+    sinName: 'บาปที่ 6 · เกียจคร้าน (Sloth)',
+  },
+  9: {
+    id: 9,
+    name: 'ยอดหอคอยอัตตา',
+    nameEn: 'Crown of Pride',
+    floorRange: [86, 100],
+    accentColor: '#fef08a',
+    bgTop: '#241e12',
+    bgMid: '#3d331d',
+    bgBottom: '#14110b',
+    bossTitle: 'ชั้น 100: จอมปีศาจลูซิเฟอร์ (อัตตา · Final Boss)',
+    sinName: 'บาปที่ 7 · อัตตา (Pride)',
+  },
 };
 
-export function getBiomeForFloor(floor: number): 1 | 2 | 3 | 4 | 5 {
+export function getBiomeForFloor(floor: number): BiomeId {
+  if (floor >= 86) return 9;
+  if (floor >= 76) return 8;
+  if (floor >= 61) return 7;
+  if (floor >= 51) return 6;
   if (floor >= 41) return 5;
   if (floor >= 31) return 4;
   if (floor >= 21) return 3;
@@ -744,6 +798,307 @@ export const MONSTERS: Record<string, MonsterDef> = {
         applyAvaricePactTurns: 2,
         applyAura: 'fire',
       },
+    ],
+  },
+
+  // ==================== BIOME 6: FLOORS 51-60 (CHASM OF WRATH) ====================
+  cinder_berserker: {
+    id: 'cinder_berserker',
+    name: 'นักรบคลั่งเถ้าถ่าน',
+    nameEn: 'Cinder Berserker',
+    biome: 6,
+    minFloor: 51,
+    maxFloor: 60,
+    size: 1,
+    preferredRanks: [1, 2],
+    stats: { maxHp: 940, atk: 96, prot: 20, speed: 14, acc: 10, critRate: 12, critDmg: 165, fireRes: 35, waterRes: -20, iceRes: -15, lightningRes: 0 },
+    expReward: 290,
+    goldReward: 260,
+    skills: [
+      { id: 'cinder_cleave', name: 'ฟันเถ้าเพลิง', element: 'fire', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2], multiplier: 1.08, accuracy: 92, applyAura: 'fire' },
+      { id: 'cinder_rage', name: 'โทสะปะทุ', element: 'physical', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2], multiplier: 1.24, accuracy: 92, critMod: 10 },
+    ],
+  },
+  magma_hound: {
+    id: 'magma_hound',
+    name: 'สุนัขล่าเนื้อแมกมา',
+    nameEn: 'Magma Hound',
+    biome: 6,
+    minFloor: 51,
+    maxFloor: 60,
+    size: 1,
+    preferredRanks: [2, 3, 4],
+    stats: { maxHp: 820, atk: 102, prot: 14, speed: 17, acc: 12, critRate: 14, critDmg: 165, fireRes: 30, waterRes: -20, iceRes: -10, lightningRes: 5 },
+    expReward: 280,
+    goldReward: 250,
+    skills: [
+      { id: 'magma_pounce', name: 'ขย้ำลาวา', element: 'fire', launchRanks: [1, 2, 3, 4], targetScope: 'enemy_single', targetRanks: [1, 2, 3, 4], multiplier: 1.12, accuracy: 93, applyAura: 'fire' },
+    ],
+  },
+  wrath_warden: {
+    id: 'wrath_warden',
+    name: 'ผู้คุมเพลิงโทสะ',
+    nameEn: 'Wrath Warden',
+    biome: 6,
+    isMiniBoss: true,
+    minFloor: 55,
+    maxFloor: 55,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 3900, atk: 112, prot: 26, speed: 15, acc: 12, critRate: 12, critDmg: 170, fireRes: 35, waterRes: -20, iceRes: -15, lightningRes: 10 },
+    expReward: 1200,
+    goldReward: 1400,
+    skills: [
+      { id: 'wrath_slam', name: 'ค้อนเพลิงพินาศ', element: 'fire', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2], multiplier: 1.22, accuracy: 94, applyAura: 'fire', push: 1, pushChance: 0.7 },
+      { id: 'wrath_bulwark', name: 'เกราะลาวาเดือด', element: 'fire', launchRanks: [1, 2], targetScope: 'self', selfShieldRatio: 0.16, protFlat: 12, multiplier: 0, accuracy: 100 },
+    ],
+  },
+  // ★★★ DEADLY SIN BOSS #4 — FLOOR 60: SATAN (WRATH) ★★★
+  sin_satan: {
+    id: 'sin_satan',
+    name: 'ซาตาน · จอมปีศาจแห่งโทสะ',
+    nameEn: 'Satan, Demon Lord of Wrath',
+    biome: 6,
+    isBoss: true,
+    sinBossId: 'satan',
+    sinTitle: 'จอมปีศาจบาปที่ 4 · โทสะ (Wrath)',
+    artifactId: 'artifact_f60_satan_brand',
+    minFloor: 60,
+    maxFloor: 60,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 5800, atk: 120, prot: 28, speed: 17, acc: 14, critRate: 16, critDmg: 175, fireRes: 35, waterRes: -15, iceRes: -10, lightningRes: 10 },
+    expReward: 3200,
+    goldReward: 3600,
+    skills: [
+      { id: 'satan_cataclysm', name: 'เพลิงพิโรธผลาญฟ้า (Wrath Cataclysm)', element: 'fire', launchRanks: [1, 2], targetScope: 'enemy_all', targetRanks: [1, 2, 3, 4], multiplier: 1.06, accuracy: 95, applyAura: 'fire' },
+      { id: 'satan_execution', name: 'ดาบสะบั้นโทสะ (Wrath Cleave)', element: 'physical', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2, 3], multiplier: 1.38, accuracy: 96, critMod: 12 },
+      { id: 'satan_thunder_roar', name: 'คำรามสายฟ้าพิโรธ', element: 'lightning', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.18, accuracy: 95, applyAura: 'lightning' },
+    ],
+  },
+
+  // ==================== BIOME 7: FLOORS 61-75 (MIRROR HALL OF ENVY) ====================
+  mirror_stalker: {
+    id: 'mirror_stalker',
+    name: 'นักล่าเงากระจก',
+    nameEn: 'Mirror Stalker',
+    biome: 7,
+    minFloor: 61,
+    maxFloor: 75,
+    size: 1,
+    preferredRanks: [1, 2],
+    stats: { maxHp: 1120, atk: 112, prot: 22, speed: 18, acc: 14, critRate: 15, critDmg: 170, fireRes: -10, waterRes: 25, iceRes: 25, lightningRes: -15 },
+    expReward: 340,
+    goldReward: 310,
+    skills: [
+      { id: 'mirror_slice', name: 'เฉือนเงาสะท้อน', element: 'ice', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2, 3], multiplier: 1.18, accuracy: 94, applyAura: 'ice' },
+    ],
+  },
+  envious_wisp: {
+    id: 'envious_wisp',
+    name: 'ภูตกระจกริษยา',
+    nameEn: 'Envious Wisp',
+    biome: 7,
+    minFloor: 61,
+    maxFloor: 75,
+    size: 1,
+    preferredRanks: [3, 4],
+    stats: { maxHp: 980, atk: 116, prot: 16, speed: 17, acc: 14, critRate: 12, critDmg: 165, fireRes: -15, waterRes: 30, iceRes: 20, lightningRes: -15 },
+    expReward: 340,
+    goldReward: 310,
+    skills: [
+      { id: 'envy_tide', name: 'คลื่นกระจกเยือกแข็ง', element: 'water', launchRanks: [2, 3, 4], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.05, accuracy: 94, applyAura: 'water' },
+    ],
+  },
+  abyssal_reflector: {
+    id: 'abyssal_reflector',
+    name: 'เงาสะท้อนห้วงลึก',
+    nameEn: 'Abyssal Reflector',
+    biome: 7,
+    isMiniBoss: true,
+    minFloor: 65,
+    maxFloor: 70,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 4900, atk: 128, prot: 28, speed: 17, acc: 14, critRate: 14, critDmg: 170, fireRes: -10, waterRes: 30, iceRes: 25, lightningRes: -15 },
+    expReward: 1500,
+    goldReward: 1750,
+    skills: [
+      { id: 'reflector_prism', name: 'ลำแสงหักเหวารี', element: 'water', launchRanks: [1, 2], targetScope: 'enemy_all', targetRanks: [1, 2, 3, 4], multiplier: 1.0, accuracy: 94, applyAura: 'water' },
+      { id: 'reflector_barrier', name: 'ม่านกระจกสะท้อน', element: 'ice', launchRanks: [1, 2], targetScope: 'self', selfShieldRatio: 0.18, protFlat: 10, multiplier: 0, accuracy: 100 },
+    ],
+  },
+  // ★★★ DEADLY SIN BOSS #5 — FLOOR 75: LEVIATHAN (ENVY) ★★★
+  sin_leviathan: {
+    id: 'sin_leviathan',
+    name: 'เลวีอาธาน · จอมปีศาจแห่งริษยา',
+    nameEn: 'Leviathan, Sovereign of Envy',
+    biome: 7,
+    isBoss: true,
+    sinBossId: 'leviathan',
+    sinTitle: 'จอมปีศาจบาปที่ 5 · ริษยา (Envy)',
+    artifactId: 'artifact_f75_leviathan_mirror',
+    minFloor: 75,
+    maxFloor: 75,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 7400, atk: 138, prot: 30, speed: 18, acc: 15, critRate: 15, critDmg: 175, fireRes: -10, waterRes: 35, iceRes: 25, lightningRes: -15 },
+    expReward: 4000,
+    goldReward: 4400,
+    skills: [
+      { id: 'leviathan_deluge', name: 'มหาสมุทรริษยา (Envious Deluge)', element: 'water', launchRanks: [1, 2], targetScope: 'enemy_all', targetRanks: [1, 2, 3, 4], multiplier: 1.05, accuracy: 95, applyAura: 'water', selfShieldRatio: 0.14 },
+      { id: 'leviathan_fang', name: 'เขี้ยวน้ำแข็งกลืนเงา', element: 'ice', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.24, accuracy: 95, applyAura: 'ice' },
+      { id: 'leviathan_siphon', name: 'ช่วงชิงพลัง (Envy Siphon)', element: 'physical', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2, 3, 4], multiplier: 1.32, accuracy: 96, applyShackleTurns: 2 },
+    ],
+  },
+
+  // ==================== BIOME 8: FLOORS 76-85 (SANCTUM OF SLOTH) ====================
+  sloth_automaton: {
+    id: 'sloth_automaton',
+    name: 'หุ่นยักษ์นิทรา',
+    nameEn: 'Sloth Automaton',
+    biome: 8,
+    minFloor: 76,
+    maxFloor: 85,
+    size: 1,
+    preferredRanks: [1, 2],
+    stats: { maxHp: 1450, atk: 122, prot: 32, speed: 11, acc: 14, critRate: 10, critDmg: 165, fireRes: -15, waterRes: 15, iceRes: 15, lightningRes: -10 },
+    expReward: 410,
+    goldReward: 380,
+    skills: [
+      { id: 'sloth_crush', name: 'ทุบถ่วงเวลา', element: 'physical', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2], multiplier: 1.25, accuracy: 92, push: 1, pushChance: 0.6 },
+    ],
+  },
+  dream_weaver: {
+    id: 'dream_weaver',
+    name: 'ผู้ทอฝันเกียจคร้าน',
+    nameEn: 'Dream Weaver',
+    biome: 8,
+    minFloor: 76,
+    maxFloor: 85,
+    size: 1,
+    preferredRanks: [3, 4],
+    stats: { maxHp: 1180, atk: 128, prot: 18, speed: 15, acc: 15, critRate: 12, critDmg: 170, fireRes: -15, waterRes: 10, iceRes: 20, lightningRes: 0 },
+    expReward: 410,
+    goldReward: 380,
+    skills: [
+      { id: 'dream_mist', name: 'หมอกชวนหลับใหล', element: 'ice', launchRanks: [2, 3, 4], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.05, accuracy: 94, applyAura: 'ice', applyHealCutTurns: 2 },
+    ],
+  },
+  somnus_knight: {
+    id: 'somnus_knight',
+    name: 'อัศวินนิทรา',
+    nameEn: 'Somnus Knight',
+    biome: 8,
+    isMiniBoss: true,
+    minFloor: 80,
+    maxFloor: 80,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 6200, atk: 140, prot: 34, speed: 13, acc: 15, critRate: 12, critDmg: 170, fireRes: -15, waterRes: 15, iceRes: 25, lightningRes: -10 },
+    expReward: 1900,
+    goldReward: 2100,
+    skills: [
+      { id: 'somnus_sweep', name: 'ดาบนิทราถ่วงเวลา', element: 'ice', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2, 3], multiplier: 1.2, accuracy: 94, applyAura: 'ice' },
+      { id: 'somnus_slumber', name: 'เกราะนิทรานิรันดร์', element: 'ice', launchRanks: [1, 2], targetScope: 'self', selfShieldRatio: 0.2, protFlat: 12, multiplier: 0, accuracy: 100 },
+    ],
+  },
+  // ★★★ DEADLY SIN BOSS #6 — FLOOR 85: BELPHEGOR (SLOTH) ★★★
+  sin_belphegor: {
+    id: 'sin_belphegor',
+    name: 'เบลเฟกอร์ · จอมปีศาจแห่งเกียจคร้าน',
+    nameEn: 'Belphegor, Monarch of Sloth',
+    biome: 8,
+    isBoss: true,
+    sinBossId: 'belphegor',
+    sinTitle: 'จอมปีศาจบาปที่ 6 · เกียจคร้าน (Sloth)',
+    artifactId: 'artifact_f85_belphegor_hourglass',
+    minFloor: 85,
+    maxFloor: 85,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 9000, atk: 152, prot: 36, speed: 14, acc: 16, critRate: 14, critDmg: 175, fireRes: -15, waterRes: 15, iceRes: 25, lightningRes: -10 },
+    expReward: 4800,
+    goldReward: 5200,
+    skills: [
+      { id: 'belphegor_stasis', name: 'นาฬิกาหยุดเวลา (Temporal Stasis)', element: 'ice', launchRanks: [1, 2], targetScope: 'enemy_all', targetRanks: [1, 2, 3, 4], multiplier: 1.04, accuracy: 95, applyAura: 'ice', selfShieldRatio: 0.18 },
+      { id: 'belphegor_lethargy', name: 'คำสาปอ่อนล้า', element: 'lightning', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.2, accuracy: 95, applyShackleTurns: 2, applyAura: 'lightning' },
+      { id: 'belphegor_drowse', name: 'แรงโน้มถ่วงนิทรา', element: 'physical', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2, 3, 4], multiplier: 1.34, accuracy: 96, applyHealCutTurns: 2 },
+    ],
+  },
+
+  // ==================== BIOME 9: FLOORS 86-100 (CROWN OF PRIDE) ====================
+  seraph_sentinel: {
+    id: 'seraph_sentinel',
+    name: 'องครักษ์เซราฟิม',
+    nameEn: 'Seraph Sentinel',
+    biome: 9,
+    minFloor: 86,
+    maxFloor: 100,
+    size: 1,
+    preferredRanks: [1, 2],
+    stats: { maxHp: 1680, atk: 144, prot: 30, speed: 18, acc: 16, critRate: 15, critDmg: 175, fireRes: 10, waterRes: -10, iceRes: -10, lightningRes: 15 },
+    expReward: 490,
+    goldReward: 460,
+    skills: [
+      { id: 'seraph_lance', name: 'หอกแสงอัตตา', element: 'lightning', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2, 3], multiplier: 1.22, accuracy: 95, applyAura: 'lightning' },
+    ],
+  },
+  gilded_zealot: {
+    id: 'gilded_zealot',
+    name: 'นักบวชคลั่งแห่งแสง',
+    nameEn: 'Gilded Zealot',
+    biome: 9,
+    minFloor: 86,
+    maxFloor: 100,
+    size: 1,
+    preferredRanks: [3, 4],
+    stats: { maxHp: 1420, atk: 150, prot: 22, speed: 19, acc: 16, critRate: 16, critDmg: 175, fireRes: 15, waterRes: -15, iceRes: -10, lightningRes: 10 },
+    expReward: 490,
+    goldReward: 460,
+    skills: [
+      { id: 'zealot_flare', name: 'เปลวสุริยันพิพากษา', element: 'fire', launchRanks: [2, 3, 4], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.12, accuracy: 95, applyAura: 'fire' },
+    ],
+  },
+  fallen_seraph: {
+    id: 'fallen_seraph',
+    name: 'เซราฟิมผู้ร่วงหล่น',
+    nameEn: 'Fallen Seraph',
+    biome: 9,
+    isMiniBoss: true,
+    minFloor: 90,
+    maxFloor: 95,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 7600, atk: 160, prot: 32, speed: 19, acc: 16, critRate: 16, critDmg: 180, fireRes: 15, waterRes: -10, iceRes: -10, lightningRes: 15 },
+    expReward: 2400,
+    goldReward: 2700,
+    skills: [
+      { id: 'fallen_judgment', name: 'ทัณฑ์สวรรค์ร่วงหล่น', element: 'lightning', launchRanks: [1, 2], targetScope: 'enemy_all', targetRanks: [1, 2, 3, 4], multiplier: 1.08, accuracy: 95, applyAura: 'lightning' },
+      { id: 'fallen_aegis', name: 'ปีกทองคำพิทักษ์', element: 'fire', launchRanks: [1, 2], targetScope: 'self', selfShieldRatio: 0.18, protFlat: 10, multiplier: 0, accuracy: 100 },
+    ],
+  },
+  // ★★★ DEADLY SIN BOSS #7 (V2.0 GRAND FINAL BOSS) — FLOOR 100: LUCIFER (PRIDE) ★★★
+  sin_lucifer: {
+    id: 'sin_lucifer',
+    name: 'ลูซิเฟอร์ · ราชันย์แห่งอัตตา',
+    nameEn: 'Lucifer, Sovereign of Pride',
+    biome: 9,
+    isBoss: true,
+    sinBossId: 'lucifer',
+    sinTitle: 'จอมปีศาจบาปที่ 7 · อัตตา (Pride) — Grand Final Boss',
+    artifactId: 'artifact_f100_lucifer_crown',
+    minFloor: 100,
+    maxFloor: 100,
+    size: 2,
+    preferredRanks: [1],
+    stats: { maxHp: 11200, atk: 172, prot: 34, speed: 20, acc: 18, critRate: 18, critDmg: 185, fireRes: 10, waterRes: -10, iceRes: -10, lightningRes: 15 },
+    expReward: 8000,
+    goldReward: 10000,
+    skills: [
+      { id: 'lucifer_morningstar', name: 'ดาวประกายพรึกพิพากษา (Morningstar)', element: 'fire', launchRanks: [1, 2], targetScope: 'enemy_all', targetRanks: [1, 2, 3, 4], multiplier: 1.12, accuracy: 96, selfShieldRatio: 0.16, applyAura: 'fire' },
+      { id: 'lucifer_pride_edict', name: 'ประกาศิตอัตตา (Sovereign Edict)', element: 'lightning', launchRanks: [1, 2], targetScope: 'enemy_pair', targetRanks: [1, 2, 3, 4], multiplier: 1.28, accuracy: 96, applyAura: 'lightning', applyShackleTurns: 2 },
+      { id: 'lucifer_dawn_cleave', name: 'ดาบแสงอรุณสะบั้นฟ้า', element: 'physical', launchRanks: [1, 2], targetScope: 'enemy_single', targetRanks: [1, 2, 3, 4], multiplier: 1.42, accuracy: 97, critMod: 12 },
     ],
   },
 };

@@ -35,6 +35,20 @@ export function computeGenshinResMultiplier(resPct: number): number {
   return 1 / (1 + 4 * res);
 }
 
+/**
+ * Piecewise PROT Mitigation:
+ * - 0%..50%: linear `1 - prot / 100` (classic Darkest Dungeon feel)
+ * - >50%..82%: smooth hyperbolic diminishing return `50 / (50 + prot)`
+ *   so every +1% PROT above 50% adds constant +2% effective HP instead of exploding.
+ */
+export function computeProtMitigation(protPct: number): number {
+  const clamped = clamp(protPct, 0, 82);
+  if (clamped <= 50) {
+    return 1 - clamped / 100;
+  }
+  return 50 / (50 + clamped);
+}
+
 export function getEffectiveItemBaseStats(
   item: EquipmentItem,
   upgradeOverride?: number

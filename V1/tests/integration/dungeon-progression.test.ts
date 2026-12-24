@@ -183,6 +183,100 @@ describe('Integration: V0.5 10-Floor Progression, Events, Checkpoint 5 & Boss Fl
     expect(state.activeRun!.bag.items.some((i) => i.id === armor1.id)).toBe(true);
     expect(state.activeRun!.bag.items.some((i) => i.id === armor2.id)).toBe(false);
     expect(computeHeroStats(updatedTank).maxHp).toBeGreaterThan(oldMaxHp);
-    expect(state.activeRun!.heroSnapshots[tank.id].hp).toBeGreaterThan(oldMaxHp);
+    expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(oldMaxHp);
+  });
+
+  it('prevents free infinite healing when swapping +HP armor repeatedly and preserves Death\'s Door at 0 HP', () => {
+    const rng = createSeededRng(77777);
+    let state = createInitialGameState(rng);
+    const tank = state.roster[0];
+    const baseMaxHp = computeHeroStats(tank).maxHp;
+
+    state = startDungeonRun(state, 1, rng);
+
+    const lowArmor = {
+      ...generateEquipment(2, { forcedRarity: 'common', forcedSlot: 'armor', rng }),
+      id: 'armor_low_hp',
+      baseStats: { hpFlat: 10, prot: 4 },
+      affixes: [],
+    };
+    const highArmor = {
+      ...generateEquipment(8, { forcedRarity: 'epic', forcedSlot: 'armor', rng }),
+      id: 'armor_high_hp',
+      baseStats: { hpFlat: 80, prot: 14 },
+      affixes: [],
+    };
+
+    // Put injured tank (30 HP) in post_room with both armors
+    state = {
+      ...state,
+      activeRun: {
+        ...state.activeRun!,
+        phase: 'post_room',
+        combat: null,
+        heroSnapshots: {
+          ...state.activeRun!.heroSnapshots,
+          [tank.id]: {
+            ...state.activeRun!.heroSnapshots[tank.id],
+            hp: 30,
+            isDeathsDoor: false,
+          },
+        },
+        bag: { ...state.activeRun!.bag, items: [lowArmor, highArmor] },
+        recentDrops: [lowArmor, highArmor],
+      },
+    };
+
+    // Equip lowArmor -> highArmor -> lowArmor -> highArmor repeatedly
+    state = equipRunBagItem(state, tank.id, lowArmor.id);
+    expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(30);
+
+    for (let i = 0; i < 4; i++) {
+      state = equipRunBagItem(state, tank.id, highArmor.id);
+      expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(30);
+      state = equipRunBagItem(state, tank.id, lowArmor.id);
+      expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(30);
+    }
+
+    // Clamps current HP down when dropping maxHp, and swapping back does not heal
+    state = equipRunBagItem(state, tank.id, highArmor.id);
+    const highMaxHp = computeHeroStats(state.roster.find((h) => h.id === tank.id)!).maxHp;
+    expect(highMaxHp).toBe(baseMaxHp + 80);
+
+    state = {
+      ...state,
+      activeRun: {
+        ...state.activeRun!,
+        heroSnapshots: {
+          ...state.activeRun!.heroSnapshots,
+          [tank.id]: { ...state.activeRun!.heroSnapshots[tank.id], hp: highMaxHp },
+        },
+      },
+    };
+    state = equipRunBagItem(state, tank.id, lowArmor.id);
+    const lowMaxHp = computeHeroStats(state.roster.find((h) => h.id === tank.id)!).maxHp;
+    expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(lowMaxHp);
+
+    state = equipRunBagItem(state, tank.id, highArmor.id);
+    expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(lowMaxHp);
+
+    // Death's Door (0 HP) must stay at 0 HP on gear swap
+    state = {
+      ...state,
+      activeRun: {
+        ...state.activeRun!,
+        heroSnapshots: {
+          ...state.activeRun!.heroSnapshots,
+          [tank.id]: {
+            ...state.activeRun!.heroSnapshots[tank.id],
+            hp: 0,
+            isDeathsDoor: true,
+          },
+        },
+      },
+    };
+    state = equipRunBagItem(state, tank.id, lowArmor.id);
+    expect(state.activeRun!.heroSnapshots[tank.id].hp).toBe(0);
+    expect(state.activeRun!.heroSnapshots[tank.id].isDeathsDoor).toBe(true);
   });
 });

@@ -13,36 +13,49 @@ import { createSeededRng } from '../../src/engine/rng';
 import { importSaveJson } from '../../src/engine/storage';
 import { createHero, createInitialGameState } from '../../src/engine/town';
 
-describe('V1.0 50-Floor Cap, 5 Biomes, 5 Item Tiers, Rogue Event & V0.8 Save Migration', () => {
-  it('enforces 50-floor cap across 5 biomes and 10 checkpoints (1..45), with 5 scaling Item Tiers', () => {
-    expect(MAX_DUNGEON_FLOOR).toBe(50);
-    expect(CHECKPOINT_FLOORS).toEqual([1, 5, 10, 15, 20, 25, 30, 35, 40, 45]);
+describe('V2.0 100-Floor Cap, 9 Biomes, 9 Item Tiers, Rogue Event & V0.8 Save Migration', () => {
+  it('enforces 100-floor cap across 9 biomes and 20 checkpoints (1..95), with 9 scaling Item Tiers', () => {
+    expect(MAX_DUNGEON_FLOOR).toBe(100);
+    expect(CHECKPOINT_FLOORS).toEqual([
+      1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95,
+    ]);
 
     expect(getBiomeForFloor(1)).toBe(1);
     expect(getBiomeForFloor(15)).toBe(2);
     expect(getBiomeForFloor(30)).toBe(3);
     expect(getBiomeForFloor(40)).toBe(4);
     expect(getBiomeForFloor(50)).toBe(5);
+    expect(getBiomeForFloor(60)).toBe(6);
+    expect(getBiomeForFloor(75)).toBe(7);
+    expect(getBiomeForFloor(85)).toBe(8);
+    expect(getBiomeForFloor(100)).toBe(9);
 
     expect(getItemTierForFloor(1)).toBe(1);
     expect(getItemTierForFloor(15)).toBe(2);
     expect(getItemTierForFloor(25)).toBe(3);
     expect(getItemTierForFloor(35)).toBe(4);
     expect(getItemTierForFloor(50)).toBe(5);
+    expect(getItemTierForFloor(60)).toBe(6);
+    expect(getItemTierForFloor(75)).toBe(7);
+    expect(getItemTierForFloor(85)).toBe(8);
+    expect(getItemTierForFloor(100)).toBe(9);
 
     const rng = createSeededRng(88);
     const wT1 = generateEquipment(1, { forcedSlot: 'weapon', forcedRarity: 'epic', rng });
     const wT5 = generateEquipment(50, { forcedSlot: 'weapon', forcedRarity: 'epic', rng });
+    const wT9 = generateEquipment(100, { forcedSlot: 'weapon', forcedRarity: 'epic', rng });
     expect(wT5.baseStats.atkFlat!).toBeGreaterThan(wT1.baseStats.atkFlat! * 2);
+    expect(wT9.baseStats.atkFlat!).toBeGreaterThan(wT5.baseStats.atkFlat! * 1.4);
 
-    // Entering floor 55 clamps to MAX_DUNGEON_FLOOR (50) — Floors 51-100 not open in V1.0!
+    // Entering floor 120 clamps to MAX_DUNGEON_FLOOR (100)
     let state = createInitialGameState(rng);
-    state = { ...state, unlockedCheckpoint: 45 };
-    state = startDungeonRun(state, 45, rng);
-    state = enterFloor(state, 55, { rng });
-    expect(state.activeRun!.currentFloor).toBe(50);
+    state = { ...state, unlockedCheckpoint: 95 };
+    state = startDungeonRun(state, 95, rng);
+    state = enterFloor(state, 120, { rng });
+    expect(state.activeRun!.currentFloor).toBe(100);
 
-    // Clearing Floor 50 ends in victory_v1 and does not open Floor 51
+    // Clearing Floor 50 still awards victory_v1 and unlocks Checkpoint 50 for Floors 51-100
+    state = enterFloor(state, 50, { rng });
     state = resolveCombatAftermath(
       {
         ...state,
@@ -59,6 +72,26 @@ describe('V1.0 50-Floor Cap, 5 Biomes, 5 Item Tiers, Rogue Event & V0.8 Save Mig
     );
     expect(state.v1Cleared).toBe(true);
     expect(state.activeRun!.phase).toBe('victory_v1');
+
+    // Clearing Floor 100 awards victory_v2 and v2Cleared
+    state = enterFloor(state, 100, { rng });
+    state = resolveCombatAftermath(
+      {
+        ...state,
+        activeRun: {
+          ...state.activeRun!,
+          combat: {
+            ...state.activeRun!.combat!,
+            status: 'victory',
+            enemies: state.activeRun!.combat!.enemies.map((e) => ({ ...e, hp: 0, isDead: true })),
+          },
+        },
+      },
+      rng
+    );
+    expect(state.v2Cleared).toBe(true);
+    expect(state.highestFloorCleared).toBe(100);
+    expect(state.activeRun!.phase).toBe('victory_v2');
   });
 
   it('supports Rogue 100% trap disarm on Mysterious Chest event', () => {

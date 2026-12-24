@@ -1,3 +1,4 @@
+import { defaultRng, makeId, type RngFn } from '../engine/rng';
 import type { BossArtifactDef, EquipmentItem } from '../types/game';
 
 /**
@@ -128,6 +129,58 @@ export const BOSS_ARTIFACTS: Record<string, BossArtifactDef> = {
     reforgeGoldCost: 1200,
     reforgeShardCost: 30,
   },
+  artifact_f60_satan_brand: {
+    id: 'artifact_f60_satan_brand',
+    bossId: 'sin_satan',
+    floor: 60,
+    sinLabel: 'บาปแห่งโทสะ (Wrath)',
+    name: 'ตราสุริยันแห่งโทสะ',
+    nameEn: "Satan's Brand of Wrath",
+    lore: 'ตราเพลิงอเวจีที่หลอมรวมความโกรธเกรี้ยวแห่งชั้นที่ 60',
+    uniqueEffectSummary: 'Sin Relic: +22% ATK · +25% โบนัสไฟ · +12% CRIT RATE · +20% CRIT DMG',
+    baseStats: { atkFlat: 40, atkPct: 22, fireDmgPct: 25, critRate: 12, critDmg: 20, fireRes: 25 },
+    reforgeGoldCost: 1450,
+    reforgeShardCost: 34,
+  },
+  artifact_f75_leviathan_mirror: {
+    id: 'artifact_f75_leviathan_mirror',
+    bossId: 'sin_leviathan',
+    floor: 75,
+    sinLabel: 'บาปแห่งริษยา (Envy)',
+    name: 'กระจกวารีแห่งริษยา',
+    nameEn: "Leviathan's Mirror",
+    lore: 'กระจกน้ำแข็งสะท้อนพลังศัตรูจากห้องโถงแห่งความริษยา',
+    uniqueEffectSummary: 'Sin Relic: +25% คอมโบธาตุ · +22% โบนัสน้ำ/น้ำแข็ง · +20% ต้านทุกธาตุ',
+    baseStats: { atkPct: 18, waterDmgPct: 22, iceDmgPct: 22, reactionDmgPct: 25, waterRes: 20, iceRes: 20, fireRes: 20, lightningRes: 20 },
+    reforgeGoldCost: 1650,
+    reforgeShardCost: 38,
+  },
+  artifact_f85_belphegor_hourglass: {
+    id: 'artifact_f85_belphegor_hourglass',
+    bossId: 'sin_belphegor',
+    floor: 85,
+    sinLabel: 'บาปแห่งเกียจคร้าน (Sloth)',
+    name: 'นาฬิกาทรายแห่งนิทรา',
+    nameEn: "Belphegor's Hourglass",
+    lore: 'นาฬิกาทรายต้องคำสาปที่ชะลอเวลาและฟื้นคืนพลังชีวิตไม่รู้จบ',
+    uniqueEffectSummary: 'Sin Relic: +24% Max HP · +14% PROT · +25% พลังฮีล · +4 SPD',
+    baseStats: { hpFlat: 130, hpPct: 24, prot: 14, healBonusPct: 25, speed: 4 },
+    reforgeGoldCost: 1850,
+    reforgeShardCost: 42,
+  },
+  artifact_f100_lucifer_crown: {
+    id: 'artifact_f100_lucifer_crown',
+    bossId: 'sin_lucifer',
+    floor: 100,
+    sinLabel: 'บาปแห่งอัตตา (Pride)',
+    name: 'มงกุฎอรุณรุ่งแห่งอัตตา',
+    nameEn: "Lucifer's Crown of Dawn",
+    lore: 'มงกุฎทองคำบริสุทธิ์ของผู้ปกครองยอดหอคอย Radiant Spire ชั้นที่ 100',
+    uniqueEffectSummary: 'Grand Sin Relic: +28% ATK · +22% Max HP · +15% CRIT RATE · +35% CRIT DMG · +5 SPD',
+    baseStats: { atkFlat: 54, atkPct: 28, hpFlat: 140, hpPct: 22, critRate: 15, critDmg: 35, speed: 5 },
+    reforgeGoldCost: 2400,
+    reforgeShardCost: 50,
+  },
 };
 
 export const BOSS_ARTIFACT_LIST = Object.values(BOSS_ARTIFACTS).sort(
@@ -140,12 +193,13 @@ export function getArtifactByBossId(bossId: string): BossArtifactDef | undefined
 
 export function createArtifactEquipmentItem(
   artifactId: string,
-  instanceId?: string
+  instanceId?: string,
+  rng: RngFn = defaultRng
 ): EquipmentItem | null {
   const def = BOSS_ARTIFACTS[artifactId];
   if (!def) return null;
   return {
-    id: instanceId ?? `relic_${def.id}_${Math.random().toString(36).slice(2, 7)}`,
+    id: instanceId ?? makeId(`relic_${def.id}`, rng),
     name: def.name,
     slot: 'artifact',
     rarity: 'artifact',

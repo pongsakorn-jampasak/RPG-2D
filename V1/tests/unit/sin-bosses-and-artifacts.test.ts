@@ -151,8 +151,8 @@ describe('V1.0 First 3 Deadly Sin Bosses (F30 Asmodeus · F40 Beelzebub · F50 M
     expect(shackledEff.prot).toBeLessThanOrEqual(normalEff.prot);
   });
 
-  it('drops each of the 10 Boss Artifacts ONLY ONCE per save, registers into Relic Vault, and allows Reforge if lost', () => {
-    expect(BOSS_ARTIFACT_LIST).toHaveLength(10);
+  it('drops each of the 14 Boss Artifacts ONLY ONCE per save, registers into Relic Vault, and allows Reforge if lost', () => {
+    expect(BOSS_ARTIFACT_LIST).toHaveLength(14);
     const rng = createSeededRng(7070);
     let state = createInitialGameState(rng);
     state = { ...state, gold: 2000, shards: 50, unlockedCheckpoint: 30 };

@@ -370,14 +370,38 @@ export const RunModals: React.FC = () => {
     );
   }
 
+  if (run.phase === 'victory_v2') {
+    return (
+      <section className="modal-stage" data-testid="modal-victory-v2">
+        <div className="result-card result-gold">
+          <h2>👑 พิชิตลูซิเฟอร์ ชั้นที่ 100 สำเร็จ! (Radiant Spire Grand Finale Clear)</h2>
+          <p className="muted-text">
+            คุณได้โค่นจอมปีศาจแห่งบาปทั้ง 7 ตนครบถ้วนและพิชิตยอดหอคอย Radiant Spire ชั้นที่ 100 แล้ว!
+          </p>
+          <pre className="result-summary">{run.lastRoomSummary}</pre>
+          <div className="result-actions">
+            <button
+              type="button"
+              className="btn btn-gold"
+              onClick={() => dispatch({ type: 'RETREAT_TO_TOWN', isSafeReturn: true })}
+              data-testid="btn-victory-v2-return-town"
+            >
+              นำมงกุฎลูซิเฟอร์และของรางวัลกลับสู่เมือง
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (run.phase === 'victory_v1') {
     return (
       <section className="modal-stage" data-testid="modal-victory-v1">
         <div className="result-card result-gold">
-          <h2>👑 พิชิตแมมมอน ชั้นที่ 50 สำเร็จ! (Radiant Spire V1.0 Clear)</h2>
+          <h2>👑 พิชิตแมมมอน ชั้นที่ 50 สำเร็จ! (ปลดล็อกประตูสู่ชั้น 51–100!)</h2>
           <p className="muted-text">
-            คุณได้โค่นจอมปีศาจแห่งบาปทั้ง 3 ตนแรก (แอสโมเดียส · เบลเซบับ · แมมมอน) ครบถ้วนแล้ว!
-            (ชั้น 51–100 และบาปตัวที่ 4–7 จะเปิดในแพตช์ถัดไป)
+            คุณได้โค่นจอมปีศาจแห่งบาปทั้ง 3 ตนแรก (แอสโมเดียส · เบลเซบับ · แมมมอน) และปลดล็อก Checkpoint ชั้น 50 แล้ว —
+            พร้อมท้าทายบาปอีก 4 ตน (ซาตาน · เลวีอาธาน · เบลเฟกอร์ · ลูซิเฟอร์) ในชั้น 51–100!
           </p>
           <pre className="result-summary">{run.lastRoomSummary}</pre>
           <div className="result-actions">
@@ -387,7 +411,15 @@ export const RunModals: React.FC = () => {
               onClick={() => dispatch({ type: 'RETREAT_TO_TOWN', isSafeReturn: true })}
               data-testid="btn-victory-return-town"
             >
-              นำของรางวัลและ Boss Artifact กลับสู่เมือง
+              นำของรางวัลและ Boss Artifact กลับสู่เมือง (เซฟชั้น 50)
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => dispatch({ type: 'PROCEED_NEXT_FLOOR' })}
+              data-testid="btn-victory-continue-51"
+            >
+              🔥 ลุยต่อชั้นที่ 51 ทันที!
             </button>
           </div>
         </div>
